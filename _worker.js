@@ -1,5 +1,5 @@
 // ============================================================================
-// ourLight v35 (ourlight.alongwithyou.app) — Cloudflare Pages Sync & Quick Photo Drop Worker
+// ourBeam v37 (ourbeam.alongwithyou.app) — Cloudflare Pages Sync & Quick Photo Drop Worker
 // Works IMMEDIATELY out-of-the-box via Cloudflare Edge Cache + Memory, and
 // upgrades automatically to permanent storage if LASERPAINT_KV is bound!
 // ============================================================================
@@ -229,6 +229,6 @@ export default {
       }
       return assetResp;
     }
-    return new Response("ourLight Worker Active", { status: 200 });
+    return new Response("ourBeam Worker Active", { status: 200 });
   }
 };

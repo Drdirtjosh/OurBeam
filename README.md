@@ -1,17 +1,10 @@
-# ourLight (v35) — Family & Shop Laser Studio + ourLight 3D
+# ourBeam (v37) — Family & Shop Laser Studio + Dual-Engine 3D Relief & Detail
 
-Shared laser design, 5-layer 3D relief carving, and USB / Wi-Fi machine control studio built for **`https://ourlight.alongwithyou.app`**.
+Laser design, 5-layer 3D relief + visual detail carving, and USB / Wi-Fi machine control studio running on **`https://ourbeam.alongwithyou.app`**.
 
-## Included in This Repository
-- **`index.html`** — Main `ourLight` studio (Pro Mode + Apprentice Mode, USB Web Serial, local Wi-Fi bridge support, defragged small-screen layout, and built-in **`🗿 3D`** drawer).
-- **`3d.html`** — Built-in **`ourLight 3D`** automatic border-trim & 5-layer cool-step perspective relief builder (`⚡ Send to ourLight` and `➕ Add to Canvas`).
-- **`_worker.js`** — Cloudflare Pages Advanced Mode Worker powering instant Cloud Sync (`/api/sync/*`) across phone and shop laptop (`drdirt` room) plus zero-stale-cache HTML headers.
-- **`manifest.json` & `sw.js`** — Installable PWA config and offline-capable service worker.
-- **`icon-512.png`, `icon-maskable-512.png`, `icon-192.png`, `apple-touch-icon.png`, `favicon.ico`** — Dual-beam `ourLight` app icons.
-
-## Cloudflare Pages Build Settings
-- **Production branch:** `main`
-- **Framework preset:** `None`
-- **Build command:** *(leave blank)*
-- **Build output directory:** `/`
-- **Custom domain:** `ourlight.alongwithyou.app`
+## What's New in v37
+- **Dual-Engine `ourBeam 3D` ("Both" Mode Default):**
+  - **Depths 1–4:** Smooth, organic rounded physical 3D relief from AI perspective without hollowing out dark hair, eyes, or volcanic rock into trenches.
+  - **Depth 5:** High-resolution (12 LPM) crisp visual shading & fine edge detail pass etched directly onto the sculpted 3D wood surface.
+- **1-Click `⇄ Invert 3D` & `◐ Flip Shading` Right on the 3D Stage:** Instantly flip between **Raised 3D (`🗿`)** and **Inverted Hollow 3D (`🥣`)** while spinning the wood preview, or flip light/dark visual tones independently.
+- **Full `ourBeam` Branding:** Unified across `index.html`, `3d.html`, `manifest.json`, `sw.js`, and `_worker.js`.

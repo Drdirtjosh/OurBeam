@@ -1,12 +1,12 @@
-const CACHE_NAME = "ourlight-online-v35";
+const CACHE_NAME = "ourbeam-online-v37";
 const ASSETS = [
-  "/3d.html?embed=1&v=35",
-  "/manifest.json?v=35",
-  "/apple-touch-icon.png?v=35",
-  "/icon-192.png?v=35",
-  "/icon-512.png?v=35",
-  "/icon-maskable-512.png?v=35",
-  "/favicon.ico?v=35"
+  "/3d.html?embed=1&v=37",
+  "/manifest.json?v=37",
+  "/apple-touch-icon.png?v=37",
+  "/icon-192.png?v=37",
+  "/icon-512.png?v=37",
+  "/icon-maskable-512.png?v=37",
+  "/favicon.ico?v=37"
 ];
 self.addEventListener("install", e => {
   self.skipWaiting();
@@ -32,7 +32,7 @@ self.addEventListener("fetch", e => {
           caches.open(CACHE_NAME).then(c => c.put(e.request, cp)).catch(() => {});
         }
         return r;
-      }).catch(() => caches.match(e.request).then(m => m || (u.pathname.endsWith("3d.html") ? caches.match("/3d.html?embed=1&v=35") : (caches.match("/index.html") || caches.match("/")))))
+      }).catch(() => caches.match(e.request).then(m => m || (u.pathname.endsWith("3d.html") ? caches.match("/3d.html?embed=1&v=37") : (caches.match("/index.html") || caches.match("/")))))
     );
     return;
   }
