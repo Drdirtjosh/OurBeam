@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="ourLight 3D" />
+<meta name="application-name" content="ourLight 3D" />
+<meta name="theme-color" content="#0a1222" />
+<link rel="icon" type="image/x-icon" href="favicon.ico?v=35" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=35" />
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=35" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=35" />
+<link rel="manifest" href="manifest.json?v=35" />
+<title>ourLight 3D — Auto Border Trim &amp; Perspective Relief Studio</title>
+<style>
+  :root {
+    --bg-app: #111319;
+    --bg-bar: #191d27;
+    --bg-card: #222836;
+    --bg-stage: #0b0d12;
+    --border: #323b50;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #f97316;
+    --accent-glow: rgba(249, 115, 22, 0.36);
+  }
+  * { box-sizing: border-box; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    width: 100%; height: 100%; height: 100dvh;
+    background: var(--bg-app); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow: hidden; overscroll-behavior: none;
+  }
+
+  .app-shell {
+    position: fixed; inset: 0;
+    display: flex; flex-direction: column;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    overflow: hidden;
+  }
+
+  .topbar {
+    flex: 0 0 auto;
+    background: var(--bg-bar);
+    border-bottom: 1px solid var(--border);
+    padding: 9px 14px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap;
+    z-index: 30;
+  }
+
+  .brand { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .brand-orb {
+    width: 36px; height: 36px; border-radius: 11px;
+    background: radial-gradient(circle at 30% 28%, #fed7aa, #f97316 56%, #7c2d12);
+    box-shadow: 0 0 18px var(--accent-glow);
+    border: 1.5px solid #fdba74;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 900; color: #fff;
+  }
+  .brand-name { font-size: 16px; font-weight: 900; letter-spacing: 0.2px; }
+  .brand-tag { font-size: 11px; color: var(--muted); font-weight: 600; }
+
+  .center-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+  .mode-switch {
+    display: inline-flex;
+    background: var(--bg-app);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 3px; gap: 3px;
+  }
+  .mode-btn {
+    background: transparent; color: var(--muted);
+    border: none; border-radius: 9px;
+    padding: 8px 15px; font-size: 13.5px; font-weight: 900;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    transition: all 0.14s ease; white-space: nowrap;
+  }
+  .mode-btn:hover { color: #fff; }
+  .mode-btn.active {
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    color: #fff;
+    box-shadow: 0 0 14px var(--accent-glow);
+  }
+
+  .mat-strip {
+    display: inline-flex;
+    background: var(--bg-app);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 3px; gap: 3px;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .mat-strip::-webkit-scrollbar { display: none; }
+  .mat-pill {
+    background: transparent; color: var(--muted);
+    border: none; border-radius: 8px;
+    padding: 7px 11px; font-size: 12px; font-weight: 800;
+    cursor: pointer; white-space: nowrap;
+    transition: all 0.12s ease;
+  }
+  .mat-pill:hover { color: #e2e8f0; }
+  .mat-pill.active {
+    background: var(--bg-card);
+    color: #fed7aa;
+    box-shadow: inset 0 0 0 1.5px #fb923c;
+  }
+
+  .action-cluster { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  .btn {
+    background: var(--bg-card); color: var(--text);
+    border: 1px solid var(--border); border-radius: 11px;
+    padding: 9px 14px; font-size: 13px; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    transition: transform 0.08s, background 0.14s, border-color 0.14s, opacity 0.14s;
+    white-space: nowrap;
+  }
+  .btn:hover:not(:disabled) { background: #2c3447; border-color: #4f5e7f; }
+  .btn:active:not(:disabled) { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+
+  .btn-upload {
+    background: rgba(249, 115, 22, 0.16);
+    border-color: #fb923c; color: #ffedd5;
+  }
+  .btn-upload:hover:not(:disabled) { background: rgba(249, 115, 22, 0.28); }
+
+  .btn-trimmed-on {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: #34d399; color: #d1fae5;
+  }
+
+  .btn-export {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    border-color: #86efac; color: #fff;
+    font-size: 13.5px; font-weight: 900;
+    box-shadow: 0 0 16px rgba(22, 163, 74, 0.34);
+  }
+  .btn-export:hover:not(:disabled) { filter: brightness(1.07); }
+
+  .stage {
+    flex: 1 1 0%;
+    min-height: 0;
+    position: relative;
+    background: radial-gradient(circle at 50% 45%, #161a24, #090b10 75%);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+
+  .upload-hero {
+    width: min(460px, 90vw);
+    background: rgba(25, 29, 39, 0.88);
+    border: 2px dashed rgba(251, 146, 60, 0.65);
+    border-radius: 22px;
+    padding: 36px 26px;
+    text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    cursor: pointer;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 36px rgba(249, 115, 22, 0.08);
+    transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    z-index: 15;
+  }
+  .upload-hero:hover {
+    transform: translateY(-2px);
+    border-color: #fdba74;
+    background: rgba(31, 37, 50, 0.94);
+  }
+  .hero-orb {
+    width: 68px; height: 68px; border-radius: 20px;
+    background: radial-gradient(circle at 32% 30%, #fed7aa, #f97316 58%, #9a3412);
+    box-shadow: 0 0 26px var(--accent-glow);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+  }
+  .hero-title { font-size: 20px; font-weight: 900; color: #fff; }
+  .hero-sub { font-size: 13.5px; color: var(--muted); line-height: 1.45; max-width: 355px; }
+
+  .view-pill-bar {
+    position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+    z-index: 22;
+    background: rgba(17, 19, 25, 0.9);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px;
+    display: none; gap: 4px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 26px rgba(0,0,0,0.6);
+  }
+  .view-pill-bar.visible { display: inline-flex; }
+  .view-btn {
+    background: transparent; color: var(--muted);
+    border: none; border-radius: 999px;
+    padding: 6px 14px; font-size: 12.5px; font-weight: 800;
+    cursor: pointer; white-space: nowrap;
+  }
+  .view-btn.active {
+    background: var(--accent); color: #fff;
+    box-shadow: 0 0 12px var(--accent-glow);
+  }
+
+  #threeStage {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    display: none;
+  }
+  #templateCanvas {
+    max-width: 90%; max-height: 82%;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    box-shadow: 0 20px 55px rgba(0,0,0,0.8);
+    display: none;
+    background: #141821;
+  }
+
+  .color-footer {
+    position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+    z-index: 22;
+    background: rgba(17, 19, 25, 0.92);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 7px 16px;
+    display: none; align-items: center; gap: 14px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 26px rgba(0,0,0,0.65);
+    max-width: 95vw; overflow-x: auto; scrollbar-width: none;
+  }
+  .color-footer.visible { display: inline-flex; }
+  .color-footer::-webkit-scrollbar { display: none; }
+  .c-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11.5px; font-weight: 800; color: #e2e8f0; white-space: nowrap;
+  }
+  .c-dot {
+    width: 13px; height: 13px; border-radius: 4px;
+    border: 1.5px solid rgba(255,255,255,0.65); flex-shrink: 0;
+  }
+
+  .busy-pill {
+    position: absolute; top: 62px; left: 50%; transform: translateX(-50%);
+    z-index: 25;
+    background: rgba(15, 23, 42, 0.94);
+    border: 1.5px solid #fb923c;
+    border-radius: 999px;
+    padding: 7px 16px;
+    font-size: 12.5px; font-weight: 800; color: #ffedd5;
+    display: none; align-items: center; gap: 9px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.7);
+    white-space: nowrap;
+  }
+  .busy-pill.active { display: inline-flex; }
+  .spinner {
+    width: 13px; height: 13px; border-radius: 50%;
+    border: 2.2px solid rgba(253, 186, 116, 0.3);
+    border-top-color: #fb923c;
+    animation: spin 0.75s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .drop-veil {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(11, 13, 18, 0.9);
+    border: 4px dashed var(--accent);
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    gap: 10px; pointer-events: none;
+  }
+  .drop-veil.active { display: flex; }
+
+  .toast {
+    position: fixed; bottom: 68px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #fff; border: 1.5px solid var(--accent);
+    padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 800;
+    z-index: 250; opacity: 0; pointer-events: none; transition: opacity 0.18s;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.75); white-space: nowrap;
+  }
+  .toast.show { opacity: 1; }
+
+
+  .btn-back-studio {
+    background: rgba(56, 189, 248, 0.14);
+    border-color: #38bdf8;
+    color: #e0f2fe;
+    padding: 8px 12px;
+  }
+  .btn-back-studio:hover:not(:disabled) {
+    background: rgba(56, 189, 248, 0.26);
+    border-color: #7dd3fc;
+  }
+  .btn-canvas-grab {
+    background: rgba(168, 85, 247, 0.18);
+    border-color: #c084fc;
+    color: #f3e8ff;
+  }
+  .btn-canvas-grab:hover:not(:disabled) {
+    background: rgba(168, 85, 247, 0.3);
+  }
+  .btn-append {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: #34d399;
+    color: #d1fae5;
+  }
+  .btn-append:hover:not(:disabled) {
+    background: rgba(16, 185, 129, 0.28);
+  }
+  .sync-pill-wrap {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--bg-app); border: 1px solid var(--border);
+    border-radius: 10px; padding: 5px 9px; font-size: 11.5px; color: var(--muted);
+  }
+  .sync-pill-input {
+    background: transparent; border: none; color: #bae6fd;
+    font-weight: 800; font-size: 12px; width: 72px; outline: none;
+  }
+
+  @media (max-width: 860px) {
+    .topbar { padding: 8px 10px; justify-content: center; }
+    .brand { width: 100%; justify-content: space-between; }
+    .center-controls { width: 100%; justify-content: center; }
+    .action-cluster { width: 100%; justify-content: center; }
+    .btn-export { flex: 1; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="drop-veil" id="dropVeil">
+  <div style="font-size:48px;">📸</div>
+  <div style="font-size:22px;font-weight:900;color:#ffedd5;">Drop Picture (.JPG, .PNG, or iPhone .HEIC)</div>
+</div>
+
+<div class="toast" id="toastEl">Ready</div>
+
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <button class="btn btn-back-studio" id="backToOurLightBtn" title="Return to ourLight Laser Studio">← ourLight</button>
+      <div style="display:flex;align-items:center;gap:9px;">
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCABIAEgDASIAAhEBAxEB/8QAHQAAAgICAwEAAAAAAAAAAAAAAAgHCQQGAQIFA//EADgQAAEDAgQEBAMFCAMAAAAAAAECAwQFEQAGEiEHEzFBCCJRYRQycSNCgZGhFVJiscHR4fBygqL/xAAcAQACAgMBAQAAAAAAAAAAAAAGBwAFAQQIAgP/xAAxEQABAgQCBwcEAwAAAAAAAAABAgMABAURITEGEhNRYdHwIkFxgaHB8RQykbEjYrL/2gAMAwEAAhEDEQA/AJkgzaD4ochqiu6WMxMI8tyCsqA2+p9D94bHcYSzihw2mZdnzKPUWi06hXkWRsD91Q9j/fH14XcTZOWqrGqdIlKSUKGpPcfwqH++2HErdLonilyJ+0ICW2M2Q29TjVxd3bf63/z1uMIJAf0dmu8tE+YPP/Q/t9zKUW59rj16frwyqpzdSnGgVrRpejqKHE+1/wCh/njVsNBxV4XPQEvyXIykOsEsTGlDcDoFH+X5YWqq01ylTXo7gN0KsD6jsfyw+KNUW55m6D11+4Xk/KLlnO0IxMGOL4yIEJdQlNsIHzm1/QdzgjAvgIqVKCQVHKN14c5SenxJlaXGblQYKmlOx3HC3z0lYHLBG41b79gNt8M3lvgW1CyvS22Iom1uuctyE1zCEs6jqOpPUgJF9R6i1vfwuEnB1CqCqfLdMiKQAyxAd1h1zo3uNiu6tISRsCom3dsKXQaV4actRX5ceNOzpIbbSgsqBWwxZPMcLjpASoXIFxpG3XbF422WgABiQYVFUqSZp1QSvAKHx6H3jWcxU6keGLI6G6e63OzpNZUp7kbqjJtdakjfRYEAqPyjbqTgxAPFPN9DkQ6vLqfxrNdfku8ovLStxQ5hITZJslOhW4AsTvfBj7h3ZgBRxjSZpyZm7mzOfG3lvhbcv5w5Mptxt0w5N7bnyq9v8HDQ8EuMEikVaJKhyDTqu0QQNVm3x6fX/ffCUdR0viS+C1CzZnbMbFHy7BcqZ1J1hZs2yn94r+7bc/h0wqa5Rpeal1KUQLb+fOOhabPOtuhAF7xZvnHLVK475VezRQ46G67Ha01alAbuotutI7/7+FfPGbhS5S6q0tIWiPrCFvBpSylonZRCdzpNwcWJ8CuGx4biLNqFafkVZCdN2zpSPVJH3xiXqllyj1KBImQqbEWu/wBs22ylakKPfp8pP5HY9sJem1N2hzJ1DrJ6x6HHLI1m5ZEygIcFuO7h14eNEq8s1UjWimzVsXsHUxnNJ/G2Jj8P/CmRmOoy3n1Nwi0yQEy2blSVXBslXT/l2NjizOPVI8StMRhQH5KFOiOUrjpCS6U/LsfXp69Ou2JNpuWcuRaXCmVWhQ1PNqUqPHfipC3HAdza19KbYeFF0hXOqDimeyM8cuOVoWekdI2LBZaespWWAx4Z3+e+F+yblihcHMuQcyVSkqXWuQVUuinSkpJADanAL3IPQnc7nYDC98R83TKnKqNXkVWOzmFK3WZPOlt8tSg5dOvUo6bX2ISRf064a7jnw+XnGqCqUitoarTTbostpKm1azugqG9hYAEnyjYYqt46U3OuV80SaTmyIunuKecfbQgfZO6iNS0qHUGw/TbBkxXpSZUWkK/kGaeXv6wr2dDJ9lYeexazCrZ77jPwvhujLzFxkfcoM+jBiPLkynlKkVEhK3Vp1A6Nen5bja2/9DETpODHlbq1m5MHDMiwwnVQmAAq2AJPYDucWq+GDhZB4U8KacENa6lOQJMmQpIC1FVrJ9tyB9LYqzpjpj1GI6LakPIUL+ygcXBcMa3HzVw7pElhxKhyEsrKDfStIH9gf+pwtNMXXEtNNp+0kk+Vre8MLRxtBU44cxYeRveOlbzW09V2IEkvGKy0ZD6IKftlt3VYA9k7Ekm2xAuLnGycL8zz6ZKiFtDHwT+othToDYbvunVsHOoG2r02640HNdNZi1MT5DJMQt8uQpBKVsAFVl3TvpspSVdgQkkWvjHyrm4xIzKkkPMH7UvNRObraJtdzTsk2sSkAE22UThWuMhxsED5g7UkKSUnIw3zXDCik/t9cbp9v8PpBN9NtPW39fe+ID4u5tn1WTIUtpgRWCnmaHwWy1e4Tq3DZsNO+nfY3vfGa9xtfFJchNVRhUbmWDi5QS0WdPzlWm4R/D83b3xGOcsxO2fbkJMQMqK7vw+XobT5SE6vKVablIsSL31Ane/bqS25dMrLJ1U9/E8uEDrVJCn/AKiaOsRlwEevRcwtGsCGy5KS2pgSGvixpdSjbUD6p8wKTc7Ai5sMaV4muDFK4l8Lqm43GKKvDT8U3KuVuko7Ekm4v29CfTGy5TpbMyombGZUiEGi0w44SpbwVYFd1b6bJCU9vmIFgL+xxPzFGytw5rMtxWuzLjWkbalHqB/6+m2K9t9xqZS40bKBH5i7caQpvZrxBFvKKeikpVYixGxB7HBjKqTpkVSY6bArecUQPdRODHQwNwCYTRFjaMa5BuDYjocNX4evEVU8nQy0whp+K4tIkx13IbUpVuZYdexA9yL4VTGXS6pJpExuVEdLbqFBXsqxvZQ7j2xV1KnoqDOzVmMosqfOqkndYZHOLfcoZroefqYiRTqkifIsCsBQbeQq37na3tvbqcdJOSkIfUuM5IguE6rxV8sX9S2QU3+gGK4spcY4oElcqQuiTiStt5nWU3tYeYbjfsR+OJsy54i82R8vxHYWYW6hqbvZ5Yd0kXG+/ra97dcKWaoczLKNsBx55GGNL1Fl8dhV+vzDRJ4eywqwq0osFznfDqbb5evurTbrfe3S+9r49VGT1zpQeqEl6pPDSAZbmseUWT5EgJNgBa4PTC0I8U2dUNstqNPW8psKVaLaxPvc++NRzh4l83OSZkZ/MrcNlNilLJS1dHc+vpjUTTZpxWrh14CNlU02gaxMOPmvOuX+HFNcmVmoMx9G/LJCnFnpsn+/64SHxIeIuVnVbzLDpjUttspjRu63CT5j6jYEn/GInzdxVanx7tSn6pPWolbr5UUDzX6nc/hiNKpVZNXlmRKc1uEWFhYJHoB2GDOkaOFtYef7t/L3gXqNZSEltk3J74xCSpVybk73wYEjfBhkQCxx064MGDEiRyPpjiwBNh9TgwYxEj6CQ8kCzrgtsLLO3646fNudz6nqcGDGIlzB/PBgwYzEjslNzgwYMYiR/9k=" alt="ourLight 3D" style="width:36px;height:36px;border-radius:10px;border:1.5px solid #38bdf8;box-shadow:0 0 14px rgba(56,189,248,0.4);object-fit:cover;" />
+        <div>
+          <div class="brand-name">ourLight <span style="color:#fb923c;">3D</span></div>
+          <div class="brand-tag" id="aiReadyTag">Auto Trim &amp; Cool-Step 3D</div>
+        </div>
+      </div>
+      <button class="btn btn-upload" id="uploadTopBtn">📸 Upload Picture</button>
+      <button class="btn btn-canvas-grab" id="grabCanvasImgBtn" style="display:none;" title="Sculpt the picture currently on your ourLight canvas!">🖼️ Use Canvas Photo</button>
+      <button class="btn" id="rotate90Btn" style="display:none;padding:9px 11px;" title="Rotate picture 90° before solving 3D perspective">↻ Turn</button>
+      <button class="btn btn-trimmed-on" id="trimToggleBtn" style="display:none;padding:9px 11px;" title="Outer wall/carpet border was trimmed automatically — tap to switch between Trimmed and Full Photo">✂️ Border Trimmed</button>
+      <input type="file" id="fileInput" accept="image/*,.heic,.heif" style="display:none;" />
+    </div>
+
+    <div class="center-controls">
+      <div class="mode-switch" role="group" aria-label="Carve Style">
+        <button class="mode-btn active" id="btnSculpted">🗿 Sculpted</button>
+        <button class="mode-btn" id="btnInverted">🥣 Inverted</button>
+      </div>
+
+      <div class="mat-strip" id="materialStrip">
+        <button class="mat-pill active" data-mat="basswood">Basswood</button>
+        <button class="mat-pill" data-mat="hardwood">Hardwood</button>
+        <button class="mat-pill" data-mat="pencil">Pencil</button>
+        <button class="mat-pill" data-mat="slate">Dark Slate</button>
+        <button class="mat-pill" data-mat="leather">Leather</button>
+      </div>
+    </div>
+
+    <div class="action-cluster">
+      <span class="sync-pill-wrap" id="standaloneSyncWrap" title="Shared Cloud Sync word with ourLight">
+        <span>☁️</span>
+        <input id="syncRoom3dInput" class="sync-pill-input" value="drdirt" aria-label="Sync Word" />
+      </span>
+      <button class="btn" id="saveColorPngBtn" disabled title="Save the 5-color ourLight template image">🎨 Color PNG</button>
+      <button class="btn" id="downloadJsonFallbackBtn" disabled title="Download .ourlight.json project file">⬇ File</button>
+      <button class="btn btn-append" id="appendOurLightBtn" disabled title="Add these 5 3D layers onto your current ourLight canvas without clearing other items">➕ Add to Canvas</button>
+      <button class="btn btn-export" id="sendOurLightBtn" disabled title="Send all 5 3D layers &amp; speeds straight to ourLight!">⚡ Send to ourLight</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="upload-hero" id="uploadHeroCard">
+      <div class="hero-orb">📸</div>
+      <div class="hero-title">Upload a Picture for ourLight 3D</div>
+      <div class="hero-sub">
+        Prints on carpet or paintings on walls trim &amp; straighten automatically. Pick <strong>Sculpted</strong> or <strong>Inverted</strong>—your <strong>ourLight</strong> 3D layers build automatically and beam straight to your canvas in 1 tap.
+      </div>
+      <button type="button" class="btn btn-canvas-grab" id="heroGrabCanvasBtn" style="display:none;margin-top:4px;">🖼️ Sculpt Current ourLight Canvas Picture</button>
+    </div>
+
+    <div class="busy-pill" id="busyPill">
+      <span class="spinner"></span>
+      <span id="busyText">Reading 3D perspective...</span>
+    </div>
+
+    <div class="view-pill-bar" id="viewPillBar">
+      <button class="view-btn active" data-view="ourlight">🎨 ourLight Color Template</button>
+      <button class="view-btn" data-view="3d">🪵 Spin 3D Carving</button>
+      <button class="view-btn" data-view="orig">🖼️ Original</button>
+    </div>
+
+    <div id="threeStage"></div>
+    <canvas id="templateCanvas" width="680" height="680"></canvas>
+
+    <div class="color-footer" id="colorFooter">
+      <span class="c-chip"><span class="c-dot" style="background:#f8f0e0;"></span>High Peak</span>
+      <span class="c-chip"><span class="c-dot" style="background:#0284c7;"></span>Depth 1</span>
+      <span class="c-chip"><span class="c-dot" style="background:#16a34a;"></span>Depth 2</span>
+      <span class="c-chip"><span class="c-dot" style="background:#d97706;"></span>Depth 3</span>
+      <span class="c-chip"><span class="c-dot" style="background:#dc2626;"></span>Depth 4</span>
+      <span class="c-chip"><span class="c-dot" style="background:#7c3aed;"></span>Depth 5</span>
+    </div>
+  </main>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const OURLIGHT_PALETTE = [
+  { id: 0, hex: "#f8f0e0", rgb: [248, 240, 224] },
+  { id: 1, hex: "#0284c7", rgb: [2, 132, 199] },
+  { id: 2, hex: "#16a34a", rgb: [22, 163, 74] },
+  { id: 3, hex: "#d97706", rgb: [217, 119, 6] },
+  { id: 4, hex: "#dc2626", rgb: [220, 38, 38] },
+  { id: 5, hex: "#7c3aed", rgb: [124, 58, 237] }
+];
+
+const AUTO_MATERIALS = {
+  basswood: {
+    ourLightPreset: "pencil",
+    targetLongSideMm: 85,
+    reliefMm: 0.95,
+    cumulative: true,
+    breathableBg: true,
+    woodHex: 0xe4bf96,
+    burnHex: 0x422613,
+    depths: [
+      { id: 1, name: "Depth 1", label: "Light Shade",       color: "#0284c7", mode: "fill", speed: 2250, power: 16, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 2, name: "Depth 2", label: "Standard Engrave",  color: "#16a34a", mode: "fill", speed: 2000, power: 20, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 3, name: "Depth 3", label: "Medium Carve",      color: "#d97706", mode: "fill", speed: 1800, power: 24, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 4, name: "Depth 4", label: "Deep 3D Carve",     color: "#dc2626", mode: "fill", speed: 1600, power: 28, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 5, name: "Depth 5", label: "Background Recess", color: "#7c3aed", mode: "fill", speed: 1450, power: 32, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 6, name: "Depth 6", label: "Cut Through",       color: "#111827", mode: "line", speed: 160,  power: 95, passes: 3, lpm: 10, laserCmd: "M3" }
+    ]
+  },
+  hardwood: {
+    ourLightPreset: "hardwood",
+    targetLongSideMm: 85,
+    reliefMm: 0.85,
+    cumulative: true,
+    breathableBg: true,
+    woodHex: 0xc89361,
+    burnHex: 0x2c170a,
+    depths: [
+      { id: 1, name: "Depth 1", label: "Light Shade",       color: "#0284c7", mode: "fill", speed: 2050, power: 19, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 2, name: "Depth 2", label: "Standard Engrave",  color: "#16a34a", mode: "fill", speed: 1850, power: 24, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 3, name: "Depth 3", label: "Medium Carve",      color: "#d97706", mode: "fill", speed: 1650, power: 28, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 4, name: "Depth 4", label: "Deep 3D Carve",     color: "#dc2626", mode: "fill", speed: 1480, power: 33, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 5, name: "Depth 5", label: "Background Recess", color: "#7c3aed", mode: "fill", speed: 1320, power: 37, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 6, name: "Depth 6", label: "Cut Through",       color: "#111827", mode: "line", speed: 140,  power: 98, passes: 4, lpm: 10, laserCmd: "M3" }
+    ]
+  },
+  pencil: {
+    ourLightPreset: "pencil",
+    targetShortSideMm: 8,
+    targetLongSideMm: 28,
+    reliefMm: 0.45,
+    cumulative: true,
+    breathableBg: true,
+    woodHex: 0xebd2b5,
+    burnHex: 0x462814,
+    depths: [
+      { id: 1, name: "Depth 1", label: "Light Shade",       color: "#0284c7", mode: "fill", speed: 2450, power: 14, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 2, name: "Depth 2", label: "Standard Engrave",  color: "#16a34a", mode: "fill", speed: 2250, power: 17, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 3, name: "Depth 3", label: "Medium Carve",      color: "#d97706", mode: "fill", speed: 2050, power: 20, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 4, name: "Depth 4", label: "Deep 3D Carve",     color: "#dc2626", mode: "fill", speed: 1850, power: 23, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 5, name: "Depth 5", label: "Background Recess", color: "#7c3aed", mode: "fill", speed: 1650, power: 26, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 6, name: "Depth 6", label: "Cut Through",       color: "#111827", mode: "line", speed: 180,  power: 92, passes: 2, lpm: 10, laserCmd: "M3" }
+    ]
+  },
+  slate: {
+    ourLightPreset: "slate",
+    targetLongSideMm: 90,
+    reliefMm: 0.20,
+    cumulative: false,
+    breathableBg: false,
+    woodHex: 0x232730,
+    burnHex: 0xf1f5f9,
+    depths: [
+      { id: 1, name: "Depth 1", label: "Soft Frost",        color: "#0284c7", mode: "fill", speed: 2400, power: 17, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 2, name: "Depth 2", label: "Light Frost",       color: "#16a34a", mode: "fill", speed: 2050, power: 25, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 3, name: "Depth 3", label: "Crisp White Etch",  color: "#d97706", mode: "fill", speed: 1700, power: 33, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 4, name: "Depth 4", label: "Bold White Etch",   color: "#dc2626", mode: "fill", speed: 1450, power: 41, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 5, name: "Depth 5", label: "Peak Bright Frost", color: "#7c3aed", mode: "fill", speed: 1250, power: 48, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 6, name: "Depth 6", label: "Border Score",      color: "#111827", mode: "line", speed: 750,  power: 55, passes: 1, lpm: 10, laserCmd: "M3" }
+    ]
+  },
+  leather: {
+    ourLightPreset: "leather",
+    targetLongSideMm: 80,
+    reliefMm: 0.65,
+    cumulative: true,
+    breathableBg: true,
+    woodHex: 0xb57f50,
+    burnHex: 0x29170b,
+    depths: [
+      { id: 1, name: "Depth 1", label: "Light Shade",       color: "#0284c7", mode: "fill", speed: 2350, power: 13, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 2, name: "Depth 2", label: "Standard Stamp",    color: "#16a34a", mode: "fill", speed: 2100, power: 16, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 3, name: "Depth 3", label: "Medium Stamp",      color: "#d97706", mode: "fill", speed: 1900, power: 20, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 4, name: "Depth 4", label: "Deep Stamp",        color: "#dc2626", mode: "fill", speed: 1700, power: 24, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 5, name: "Depth 5", label: "Background Recess", color: "#7c3aed", mode: "fill", speed: 1550, power: 28, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 6, name: "Depth 6", label: "Cut Through",       color: "#111827", mode: "line", speed: 280,  power: 90, passes: 2, lpm: 10, laserCmd: "M3" }
+    ]
+  }
+};
+
+const state = {
+  hasPhoto: false,
+  hasAutoTrim: false,
+  useAutoTrim: true,
+  title: "3D Portrait",
+  mode: "sculpted",
+  material: "basswood",
+  view: "ourlight",
+  w: 680,
+  h: 680,
+  fullUncroppedCanvas: document.createElement("canvas"),
+  trimmedPrintCanvas: document.createElement("canvas"),
+  masterCanvas: document.createElement("canvas"),
+  origRGBA: null,
+  rawAiDepth: null,
+  heightNorm: null,
+  tierMap: null,
+  isBgPlane: null,
+  alphaMask: null,
+  colorTemplateCanvas: document.createElement("canvas")
+};
+
+function showToast(msg) {
+  const el = document.getElementById("toastEl");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove("show"), 2800);
+}
+
+function setBusy(active, msg = "Building 3D template...") {
+  const pill = document.getElementById("busyPill");
+  document.getElementById("busyText").textContent = msg;
+  pill.classList.toggle("active", active);
+}
+
+/* ============================================================================
+   1. AUTOMATIC PHYSICAL PRINT & WALL-CANVAS BORDER DETECTOR + CURL RECTIFIER
+   Detects 4-sided physical prints on carpet/tables or paintings on walls (even
+   tilted +-15 deg or bowed/curled), strips outer surround & clips, and leaves
+   normal camera portraits/landscapes and transparent PNG cutouts untouched.
+   ============================================================================ */
+function boxBlur2D(src, W, H, rx, ry) {
+  const tmp = new Float32Array(W * H);
+  const dst = new Float32Array(W * H);
+  for (let y = 0; y < H; y++) {
+    const row = y * W;
+    for (let x = 0; x < W; x++) {
+      const x0 = Math.max(0, x - rx), x1 = Math.min(W - 1, x + rx);
+      let sum = 0;
+      for (let k = x0; k <= x1; k++) sum += src[row + k];
+      tmp[row + x] = sum / (x1 - x0 + 1);
+    }
+  }
+  for (let y = 0; y < H; y++) {
+    const y0 = Math.max(0, y - ry), y1 = Math.min(H - 1, y + ry);
+    const cnt = y1 - y0 + 1;
+    const row = y * W;
+    for (let x = 0; x < W; x++) {
+      let sum = 0;
+      for (let k = y0; k <= y1; k++) sum += tmp[k * W + x];
+      dst[row + x] = sum / cnt;
+    }
+  }
+  return dst;
+}
+
+function autoDetectAndRectifyPhysicalPrint(srcCanvas) {
+  const W0 = srcCanvas.width, H0 = srcCanvas.height;
+  const maxDim = 360;
+  const sc = maxDim / Math.max(W0, H0);
+  const W = Math.max(64, Math.round(W0 * sc));
+  const H = Math.max(64, Math.round(H0 * sc));
+
+  const smCan = document.createElement("canvas");
+  smCan.width = W; smCan.height = H;
+  const smCtx = smCan.getContext("2d");
+  smCtx.drawImage(srcCanvas, 0, 0, W, H);
+  const rgba = smCtx.getImageData(0, 0, W, H).data;
+
+  const N = W * H;
+  let transparentCount = 0;
+  const luma = new Float32Array(N);
+  const rg = new Float32Array(N);
+  const by = new Float32Array(N);
+
+  for (let p = 0; p < N; p++) {
+    const i4 = p * 4;
+    if (rgba[i4 + 3] < 200) transparentCount++;
+    const r = rgba[i4], g = rgba[i4 + 1], b = rgba[i4 + 2];
+    luma[p] = 0.299 * r + 0.587 * g + 0.114 * b;
+    rg[p] = r - g;
+    by[p] = 0.5 * (r + g) - b;
+  }
+  // Skip already cut-out transparent PNGs
+  if (transparentCount > N * 0.03) return null;
+
+  const lumaBlur2 = boxBlur2D(luma, W, H, 2, 2);
+  const texDiff = new Float32Array(N);
+  for (let p = 0; p < N; p++) texDiff[p] = Math.abs(luma[p] - lumaBlur2[p]);
+  const tex = boxBlur2D(texDiff, W, H, 4, 4);
+
+  const sLuma = boxBlur2D(luma, W, H, 1, 1);
+  const sRg = boxBlur2D(rg, W, H, 1, 1);
+  const sBy = boxBlur2D(by, W, H, 1, 1);
+
+  const d = 4;
+  const sharpY = new Float32Array(N);
+  const sharpX = new Float32Array(N);
+  for (let y = 1; y < H - 1; y++) {
+    const row = y * W;
+    for (let x = 0; x < W; x++) {
+      const p = row + x;
+      sharpY[p] = Math.abs(luma[p + W] - luma[p - W]) + 0.9 * Math.hypot(rg[p + W] - rg[p - W], by[p + W] - by[p - W]);
+    }
+  }
+  for (let y = 0; y < H; y++) {
+    const row = y * W;
+    for (let x = 1; x < W - 1; x++) {
+      const p = row + x;
+      sharpX[p] = Math.abs(luma[p + 1] - luma[p - 1]) + 0.9 * Math.hypot(rg[p + 1] - rg[p - 1], by[p + 1] - by[p - 1]);
+    }
+  }
+
+  const noiseY = boxBlur2D(sharpY, W, H, 1, 7);
+  const noiseX = boxBlur2D(sharpX, W, H, 7, 1);
+  const edgeH = new Float32Array(N);
+  const edgeV = new Float32Array(N);
+
+  for (let y = d; y < H - d; y++) {
+    const row = y * W;
+    const dOff = d * W;
+    for (let x = 0; x < W; x++) {
+      const p = row + x;
+      const dyLum = Math.abs(sLuma[p + dOff] - sLuma[p - dOff]);
+      const dyChr = Math.hypot(sRg[p + dOff] - sRg[p - dOff], sBy[p + dOff] - sBy[p - dOff]);
+      const dyTex = Math.abs(tex[p + dOff] - tex[p - dOff]);
+      const crisp = Math.min(2.4, sharpY[p] / (noiseY[p] + 5.5));
+      edgeH[p] = (dyLum + 1.45 * dyChr + 1.25 * dyTex) * crisp;
+    }
+  }
+
+  for (let y = 0; y < H; y++) {
+    const row = y * W;
+    for (let x = d; x < W - d; x++) {
+      const p = row + x;
+      const dxLum = Math.abs(sLuma[p + d] - sLuma[p - d]);
+      const dxChr = Math.hypot(sRg[p + d] - sRg[p - d], sBy[p + d] - sBy[p - d]);
+      const dxTex = Math.abs(tex[p + d] - tex[p - d]);
+      const crisp = Math.min(2.4, sharpX[p] / (noiseX[p] + 5.5));
+      edgeV[p] = (dxLum + 1.45 * dxChr + 1.25 * dxTex) * crisp;
+    }
+  }
+
+  const cx = W * 0.5, cy = H * 0.5;
+
+  function evalHCurve(yMid, slope, bowPx, x0, x1) {
+    const xa = Math.max(2, Math.floor(x0)), xb = Math.min(W - 2, Math.floor(x1));
+    const span = xb - xa;
+    if (span < W * 0.35) return { sc: 0, cont: 0, mhalf: 0 };
+    const smid = 0.5 * (x0 + x1), shalf = Math.max(10, 0.5 * (x1 - x0));
+    const midIdx = xa + (span >> 1);
+    let validCnt = 0, valSum = 0, hit1 = 0, cnt1 = 0, hit2 = 0, cnt2 = 0;
+    for (let x = xa; x < xb; x++) {
+      const nu = (x - smid) / shalf;
+      const y = Math.round(yMid + slope * (x - cx) + bowPx * nu * nu);
+      if (y >= d && y < H - d) {
+        validCnt++;
+        const v = Math.min(90, edgeH[y * W + x]);
+        valSum += v;
+        const h = v >= 19 ? 1 : 0;
+        if (x < midIdx) { hit1 += h; cnt1++; } else { hit2 += h; cnt2++; }
+      }
+    }
+    if (validCnt < span * 0.55) return { sc: 0, cont: 0, mhalf: 0 };
+    const cont = (hit1 + hit2) / validCnt;
+    const mhalf = (cnt1 > 4 && cnt2 > 4) ? Math.min(hit1 / cnt1, hit2 / cnt2) : cont;
+    return { sc: (valSum / validCnt) * (0.35 + 0.65 * cont), cont, mhalf };
+  }
+
+  function evalVCurve(xMid, slopeV, bowPx, y0, y1) {
+    const ya = Math.max(2, Math.floor(y0)), yb = Math.min(H - 2, Math.floor(y1));
+    const span = yb - ya;
+    if (span < H * 0.35) return { sc: 0, cont: 0, mhalf: 0 };
+    const smid = 0.5 * (y0 + y1), shalf = Math.max(10, 0.5 * (y1 - y0));
+    const midIdx = ya + (span >> 1);
+    let validCnt = 0, valSum = 0, hit1 = 0, cnt1 = 0, hit2 = 0, cnt2 = 0;
+    for (let y = ya; y < yb; y++) {
+      const nv = (y - smid) / shalf;
+      const x = Math.round(xMid + slopeV * (y - cy) + bowPx * nv * nv);
+      if (x >= d && x < W - d) {
+        validCnt++;
+        const v = Math.min(90, edgeV[y * W + x]);
+        valSum += v;
+        const h = v >= 19 ? 1 : 0;
+        if (y < midIdx) { hit1 += h; cnt1++; } else { hit2 += h; cnt2++; }
+      }
+    }
+    if (validCnt < span * 0.55) return { sc: 0, cont: 0, mhalf: 0 };
+    const cont = (hit1 + hit2) / validCnt;
+    const mhalf = (cnt1 > 4 && cnt2 > 4) ? Math.min(hit1 / cnt1, hit2 / cnt2) : cont;
+    return { sc: (valSum / validCnt) * (0.35 + 0.65 * cont), cont, mhalf };
+  }
+
+  let bestAng = 0, bestTot = -1;
+  let yT0 = 2, yB0 = H - 3, xL0 = 2, xR0 = W - 3;
+  for (let ang = -15; ang <= 15; ang += 1) {
+    const sl = Math.tan((ang * Math.PI) / 180);
+    let btSc = 0, btY = 2;
+    for (let ym = d; ym < Math.floor(H * 0.35); ym += 2) {
+      const r = evalHCurve(ym, sl, 0, W * 0.06, W * 0.92);
+      if (r.sc > btSc) { btSc = r.sc; btY = ym; }
+    }
+    let bbSc = 0, bbY = H - 3;
+    for (let ym = Math.floor(H * 0.65); ym < H - d; ym += 2) {
+      const r = evalHCurve(ym, sl, 0, W * 0.06, W * 0.92);
+      if (r.sc > bbSc) { bbSc = r.sc; bbY = ym; }
+    }
+    let blSc = 0, blX = 2;
+    for (let xm = d; xm < Math.floor(W * 0.35); xm += 2) {
+      const r = evalVCurve(xm, -sl, 0, H * 0.08, H * 0.92);
+      if (r.sc > blSc) { blSc = r.sc; blX = xm; }
+    }
+    let brSc = 0, brX = W - 3;
+    for (let xm = Math.floor(W * 0.65); xm < W - d; xm += 2) {
+      const r = evalVCurve(xm, -sl, 0, H * 0.08, H * 0.92);
+      if (r.sc > brSc) { brSc = r.sc; brX = xm; }
+    }
+    const s4 = [btSc, bbSc, blSc, brSc].sort((a, b) => b - a);
+    const tot = s4[0] + s4[1] + s4[2] + 0.4 * s4[3];
+    if (tot > bestTot) {
+      bestTot = tot;
+      bestAng = ang;
+      yT0 = btSc >= 28 ? btY : 2;
+      yB0 = bbSc >= 28 ? bbY : H - 3;
+      xL0 = blSc >= 28 ? blX : 2;
+      xR0 = brSc >= 28 ? brX : W - 3;
+    }
+  }
+
+  function refineH(yStart, yEnd, baseAng, x0, x1, preferSmall) {
+    const recs = [];
+    const dAngs = [-2, -1, 0, 1, 2];
+    const bows = [-7, -4.5, -2, 0, 2, 4.5, 7];
+    for (const da of dAngs) {
+      const sl = Math.tan(((baseAng + da) * Math.PI) / 180);
+      for (const bow of bows) {
+        for (let ym = yStart; ym < yEnd; ym++) {
+          const r = evalHCurve(ym, sl, bow, x0, x1);
+          if (r.cont >= 0.72 && r.mhalf >= 0.52 && r.sc >= 32) {
+            recs.push({ m: ym, sc: r.sc, sl, bow, eff: ym + 0.33 * bow });
+          }
+        }
+      }
+    }
+    if (!recs.length) return null;
+    let maxSc = 0;
+    for (const r of recs) if (r.sc > maxSc) maxSc = r.sc;
+    const strong = recs.filter(r => r.sc >= maxSc * 0.84);
+    let outer = strong[0].eff;
+    for (const r of strong) {
+      if (preferSmall ? r.eff < outer : r.eff > outer) outer = r.eff;
+    }
+    let best = null;
+    for (const r of strong) {
+      if (Math.abs(r.eff - outer) <= 4.5 && (!best || r.sc > best.sc)) best = r;
+    }
+    return best;
+  }
+
+  function refineV(xStart, xEnd, baseAng, y0, y1, preferSmall) {
+    const recs = [];
+    const dAngs = [-2, -1, 0, 1, 2];
+    const bows = [-4, -2, 0, 2, 4];
+    for (const da of dAngs) {
+      const slV = -Math.tan(((baseAng + da) * Math.PI) / 180);
+      for (const bow of bows) {
+        for (let xm = xStart; xm < xEnd; xm++) {
+          const r = evalVCurve(xm, slV, bow, y0, y1);
+          if (r.cont >= 0.72 && r.mhalf >= 0.52 && r.sc >= 32) {
+            recs.push({ m: xm, sc: r.sc, sl: slV, bow, eff: xm + 0.33 * bow });
+          }
+        }
+      }
+    }
+    if (!recs.length) return null;
+    let maxSc = 0;
+    for (const r of recs) if (r.sc > maxSc) maxSc = r.sc;
+    const strong = recs.filter(r => r.sc >= maxSc * 0.84);
+    let outer = strong[0].eff;
+    for (const r of strong) {
+      if (preferSmall ? r.eff < outer : r.eff > outer) outer = r.eff;
+    }
+    let best = null;
+    for (const r of strong) {
+      if (Math.abs(r.eff - outer) <= 4.5 && (!best || r.sc > best.sc)) best = r;
+    }
+    return best;
+  }
+
+  let fl = refineV(d, Math.floor(W * 0.36), bestAng, yT0 + 3, yB0 - 3, true);
+  let fr = refineV(Math.floor(W * 0.64), W - d, bestAng, yT0 + 3, yB0 - 3, false);
+  const xLs = fl ? fl.m : 2;
+  const xRs = fr ? fr.m : W - 3;
+  const ft = refineH(d, Math.floor(H * 0.36), bestAng, xLs + 3, xRs - 3, true);
+  const fb = refineH(Math.floor(H * 0.64), H - d, bestAng, xLs + 3, xRs - 3, false);
+  const yTs = ft ? ft.m : 2;
+  const yBs = fb ? fb.m : H - 3;
+  fl = refineV(d, Math.floor(W * 0.36), bestAng, yTs + 3, yBs - 3, true);
+  fr = refineV(Math.floor(W * 0.64), W - d, bestAng, yTs + 3, yBs - 3, false);
+
+  const validSides = [ft, fr, fb, fl].filter(Boolean);
+  const hasHV = Boolean((ft || fb) && (fl || fr));
+  const meanSc = validSides.length ? validSides.reduce((a, b) => a + b.sc, 0) / validSides.length : 0;
+
+  if (validSides.length < 3 || !hasHV || meanSc < 42) {
+    return null;
+  }
+
+  const inT = ft ? Math.max(4.8, H * 0.019) : 0;
+  const inB = fb ? Math.max(3.6, H * 0.015) : 0;
+  const inL = fl ? Math.max(3.6, W * 0.013) : 0;
+  const inR = fr ? Math.max(3.6, W * 0.013) : 0;
+
+  const yTm = ft ? ft.m + inT : 0, slT = ft ? ft.sl : 0, bowT = ft ? ft.bow : 0;
+  const yBm = fb ? fb.m - inB : H - 1, slB = fb ? fb.sl : 0, bowB = fb ? fb.bow : 0;
+  const xLm = fl ? fl.m + inL : 0, slL = fl ? fl.sl : 0, bowL = fl ? fl.bow : 0;
+  const xRm = fr ? fr.m - inR : W - 1, slR = fr ? fr.sl : 0, bowR = fr ? fr.bow : 0;
+
+  const spanWpx = Math.hypot(((xRm - xLm) / W) * W0, ((0.5 * (slT + slB) * (xRm - xLm)) / H) * H0);
+  const spanHpx = Math.hypot(((0.5 * (slL + slR) * (yBm - yTm)) / W) * W0, ((yBm - yTm) / H) * H0);
+  const areaFrac = (spanWpx * spanHpx) / Math.max(1, W0 * H0);
+
+  if (areaFrac > 0.93 || areaFrac < 0.18) {
+    return null;
+  }
+
+  const scale680 = Math.min(1, 680 / Math.max(1, spanWpx, spanHpx));
+  const outW = Math.max(96, Math.round(spanWpx * scale680));
+  const outH = Math.max(96, Math.round(spanHpx * scale680));
+
+  const srcData = srcCanvas.getContext("2d").getImageData(0, 0, W0, H0).data;
+  const outCan = document.createElement("canvas");
+  outCan.width = outW; outCan.height = outH;
+  const outCtx = outCan.getContext("2d");
+  const outImg = outCtx.createImageData(outW, outH);
+  const od = outImg.data;
+
+  for (let oy = 0; oy < outH; oy++) {
+    const v = oy / Math.max(1, outH - 1);
+    const nv = v * 2 - 1;
+    for (let ox = 0; ox < outW; ox++) {
+      const u = ox / Math.max(1, outW - 1);
+      const nu = u * 2 - 1;
+
+      let xEst = xLm + u * (xRm - xLm);
+      let yEst = yTm + v * (yBm - yTm);
+      for (let it = 0; it < 2; it++) {
+        const yTopU = yTm + slT * (xEst - cx) + bowT * nu * nu;
+        const yBotU = yBm + slB * (xEst - cx) + bowB * nu * nu;
+        const xLftV = xLm + slL * (yEst - cy) + bowL * nv * nv;
+        const xRgtV = xRm + slR * (yEst - cy) + bowR * nv * nv;
+        xEst = xLftV + u * (xRgtV - xLftV);
+        yEst = yTopU + v * (yBotU - yTopU);
+      }
+
+      const sx = Math.max(0, Math.min(W0 - 1.001, (xEst / W) * (W0 - 1)));
+      const sy = Math.max(0, Math.min(H0 - 1.001, (yEst / H) * (H0 - 1)));
+      const x0i = Math.floor(sx), y0i = Math.floor(sy);
+      const fx = sx - x0i, fy = sy - y0i;
+
+      const i00 = (y0i * W0 + x0i) * 4;
+      const i10 = i00 + 4;
+      const i01 = i00 + W0 * 4;
+      const i11 = i01 + 4;
+      const w00 = (1 - fx) * (1 - fy), w10 = fx * (1 - fy), w01 = (1 - fx) * fy, w11 = fx * fy;
+
+      const dstIdx = (oy * outW + ox) * 4;
+      od[dstIdx]     = Math.round(srcData[i00] * w00 + srcData[i10] * w10 + srcData[i01] * w01 + srcData[i11] * w11);
+      od[dstIdx + 1] = Math.round(srcData[i00 + 1] * w00 + srcData[i10 + 1] * w10 + srcData[i01 + 1] * w01 + srcData[i11 + 1] * w11);
+      od[dstIdx + 2] = Math.round(srcData[i00 + 2] * w00 + srcData[i10 + 2] * w10 + srcData[i01 + 2] * w01 + srcData[i11 + 2] * w11);
+      od[dstIdx + 3] = 255;
+    }
+  }
+  outCtx.putImageData(outImg, 0, 0);
+  return outCan;
+}
+
+/* ============================================================================
+   2. PRE-WARMED BACKGROUND WEB WORKER FOR DEPTH-ANYTHING-V2
+   ============================================================================ */
+let depthWorker = null;
+let jobSeq = 0;
+const pendingJobs = new Map();
+
+function startBackgroundAiWorker() {
+  const code = `
+    let estimator = null;
+    let loading = null;
+    async function ensureLoaded() {
+      if (estimator) return estimator;
+      if (loading) return loading;
+      loading = (async () => {
+        const { pipeline, env } = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.3.3");
+        env.allowLocalModels = false;
+        const hasGpu = Boolean(self.navigator && self.navigator.gpu);
+        try {
+          estimator = await pipeline("depth-estimation", "onnx-community/depth-anything-v2-small", {
+            device: hasGpu ? "webgpu" : "wasm",
+            dtype: hasGpu ? "fp16" : "q8"
+          });
+        } catch (_) {
+          estimator = await pipeline("depth-estimation", "onnx-community/depth-anything-v2-small", {
+            device: "wasm"
+          });
+        }
+        self.postMessage({ type: "ready" });
+        return estimator;
+      })();
+      return loading;
+    }
+    ensureLoaded().catch(() => {});
+
+    self.onmessage = async (e) => {
+      const { id, dataUrl } = e.data;
+      try {
+        const pipe = await ensureLoaded();
+        const res = await pipe(dataUrl);
+        const d = res.depth;
+        self.postMessage({
+          type: "result",
+          id,
+          width: d.width,
+          height: d.height,
+          channels: Math.max(1, Math.round(d.data.length / (d.width * d.height))),
+          buffer: d.data.buffer
+        }, [d.data.buffer]);
+      } catch (err) {
+        self.postMessage({ type: "error", id, err: String(err) });
+      }
+    };
+  `;
+  try {
+    depthWorker = new Worker(URL.createObjectURL(new Blob([code], { type: "application/javascript" })), { type: "module" });
+    depthWorker.onmessage = (e) => {
+      const m = e.data;
+      if (m.type === "ready" || m.type === "result") {
+        document.getElementById("aiReadyTag").textContent = "Auto Trim & 3D AI Ready";
+      }
+      if (m.type === "result") {
+        const cb = pendingJobs.get(m.id);
+        if (cb) { pendingJobs.delete(m.id); cb(m); }
+      } else if (m.type === "error") {
+        const cb = pendingJobs.get(m.id);
+        if (cb) { pendingJobs.delete(m.id); cb(null); }
+      }
+    };
+  } catch (_) {
+    depthWorker = null;
+  }
+}
+
+function inferTruePerspectiveDepth(dataUrl) {
+  if (!depthWorker) return Promise.resolve(null);
+  const id = ++jobSeq;
+  return new Promise(resolve => {
+    pendingJobs.set(id, resolve);
+    depthWorker.postMessage({ id, dataUrl });
+  });
+}
+
+/* ============================================================================
+   3. SCAN-VERIFIED COOL-STEP RELIEF SOLVER
+   ============================================================================ */
+function boxMean(src, w, h, radius) {
+  const r = Math.max(1, Math.round(radius));
+  return boxBlur2D(src, w, h, r, r);
+}
+
+function guidedFilter(guideI, inputP, w, h, r, eps) {
+  const N = w * h;
+  const meanI = boxMean(guideI, w, h, r);
+  const meanP = boxMean(inputP, w, h, r);
+  const II = new Float32Array(N);
+  const IP = new Float32Array(N);
+  for (let i = 0; i < N; i++) {
+    II[i] = guideI[i] * guideI[i];
+    IP[i] = guideI[i] * inputP[i];
+  }
+  const corrI = boxMean(II, w, h, r);
+  const corrIP = boxMean(IP, w, h, r);
+  const a = new Float32Array(N);
+  const b = new Float32Array(N);
+  for (let i = 0; i < N; i++) {
+    const varI = Math.max(0, corrI[i] - meanI[i] * meanI[i]);
+    const covIP = corrIP[i] - meanI[i] * meanP[i];
+    a[i] = covIP / (varI + eps);
+    b[i] = meanP[i] - a[i] * meanI[i];
+  }
+  const meanA = boxMean(a, w, h, r);
+  const meanB = boxMean(b, w, h, r);
+  const out = new Float32Array(N);
+  for (let i = 0; i < N; i++) out[i] = meanA[i] * guideI[i] + meanB[i];
+  return out;
+}
+
+function computeOtsuThreshold01(floatArr, mask) {
+  const hist = new Int32Array(256);
+  let total = 0;
+  for (let i = 0; i < floatArr.length; i++) {
+    if (!mask[i]) continue;
+    hist[Math.max(0, Math.min(255, Math.round(floatArr[i] * 255)))]++;
+    total++;
+  }
+  if (total < 50) return 0.25;
+  let sumAll = 0;
+  for (let b = 0; b < 256; b++) sumAll += b * hist[b];
+  let sumB = 0, wB = 0, maxVar = -1, bestT = 64;
+  for (let t = 0; t < 256; t++) {
+    wB += hist[t];
+    if (wB === 0) continue;
+    const wF = total - wB;
+    if (wF === 0) break;
+    sumB += t * hist[t];
+    const mB = sumB / wB;
+    const mF = (sumAll - sumB) / wF;
+    const between = wB * wF * (mB - mF) * (mB - mF);
+    if (between > maxVar) { maxVar = between; bestT = t; }
+  }
+  return bestT / 255;
+}
+
+function computePercentile(arr, pct01) {
+  if (!arr.length) return 0;
+  const sorted = Float32Array.from(arr).sort();
+  return sorted[Math.max(0, Math.min(sorted.length - 1, Math.floor(pct01 * (sorted.length - 1))))];
+}
+
+function autoDeLightAndChroma(rgba, w, h) {
+  const N = w * h;
+  const rawLum = new Float32Array(N);
+  const rgOpp = new Float32Array(N);
+  const byOpp = new Float32Array(N);
+  const logL = new Float32Array(N);
+
+  for (let i = 0; i < N; i++) {
+    const i4 = i * 4;
+    const r = rgba[i4], g = rgba[i4 + 1], b = rgba[i4 + 2];
+    const l = (0.33 * r + 0.55 * g + 0.12 * b) / 255;
+    rawLum[i] = l;
+    rgOpp[i] = (r - g) / 255;
+    byOpp[i] = (0.5 * (r + g) - b) / 255;
+    logL[i] = Math.log(l + 0.04);
+  }
+
+  const illumField = boxMean(logL, w, h, Math.max(16, Math.round(Math.min(w, h) * 0.085)));
+  let meanIll = 0, cnt = 0;
+  for (let y = Math.floor(h * 0.12); y < Math.floor(h * 0.85); y += 2) {
+    for (let x = Math.floor(w * 0.15); x < Math.floor(w * 0.85); x += 2) {
+      meanIll += illumField[y * w + x];
+      cnt++;
+    }
+  }
+  meanIll /= Math.max(1, cnt);
+  let varIll = 0;
+  for (let y = Math.floor(h * 0.12); y < Math.floor(h * 0.85); y += 2) {
+    for (let x = Math.floor(w * 0.15); x < Math.floor(w * 0.85); x += 2) {
+      const diff = illumField[y * w + x] - meanIll;
+      varIll += diff * diff;
+    }
+  }
+  const stdIll = Math.sqrt(varIll / Math.max(1, cnt));
+  const autoStr = Math.max(0.48, Math.min(0.86, 0.42 + stdIll * 1.65));
+
+  const refl = new Float32Array(N);
+  for (let i = 0; i < N; i++) {
+    let v = Math.exp(logL[i] - autoStr * (illumField[i] - meanIll));
+    if (v > 0.86) v = 0.86 + (v - 0.86) * 0.38;
+    refl[i] = v;
+  }
+  const pLo = computePercentile(refl, 0.005);
+  const pHi = Math.max(pLo + 1e-4, computePercentile(refl, 0.995));
+  const deLit = new Float32Array(N);
+  for (let i = 0; i < N; i++) deLit[i] = Math.max(0, Math.min(1, (refl[i] - pLo) / (pHi - pLo)));
+
+  return { rawLum, deLit, rgOpp, byOpp };
+}
+
+function fastFallbackPerspective(rgba, w, h) {
+  const { deLit } = autoDeLightAndChroma(rgba, w, h);
+  const smooth = boxMean(deLit, w, h, Math.max(16, Math.round(Math.min(w, h) * 0.08)));
+  const out = new Float32Array(w * h);
+  let mn = Infinity, mx = -Infinity;
+  for (let y = 0; y < h; y++) {
+    const ny = (y / (h - 1)) * 2 - 1;
+    for (let x = 0; x < w; x++) {
+      const nx = (x / (w - 1)) * 2 - 1;
+      const dome = Math.max(0, 1 - (nx * nx * 0.60 + ny * ny * 0.50));
+      const p = y * w + x;
+      const v = smooth[p] * 0.62 + dome * 0.38;
+      out[p] = v;
+      if (v < mn) mn = v;
+      if (v > mx) mx = v;
+    }
+  }
+  const sp = Math.max(1e-4, mx - mn);
+  for (let p = 0; p < out.length; p++) out[p] = (out[p] - mn) / sp;
+  return out;
+}
+
+function buildAuto3dTemplate() {
+  if (!state.hasPhoto || !state.origRGBA || !state.rawAiDepth) return;
+  const { w, h, origRGBA, rawAiDepth } = state;
+  const N = w * h;
+
+  const mask = new Uint8Array(N);
+  for (let p = 0; p < N; p++) mask[p] = origRGBA[p * 4 + 3] >= 24 ? 1 : 0;
+  state.alphaMask = mask;
+
+  const { rawLum, deLit, rgOpp, byOpp } = autoDeLightAndChroma(origRGBA, w, h);
+  const edgeDepth = guidedFilter(rawLum, rawAiDepth, w, h, 5, 0.002);
+
+  const taperedDepth = new Float32Array(N);
+  for (let y = 0; y < h; y++) {
+    const ny = (y / Math.max(1, h - 1)) * 2 - 1;
+    for (let x = 0; x < w; x++) {
+      const nx = (x / Math.max(1, w - 1)) * 2 - 1;
+      const lowerCorner = Math.max(0, ny - 0.18) * (0.45 + 0.55 * nx * nx);
+      const p = y * w + x;
+      taperedDepth[p] = edgeDepth[p] * (1 - 0.28 * lowerCorner);
+    }
+  }
+
+  const otsuVal = computeOtsuThreshold01(taperedDepth, mask);
+  const borderSamples = [];
+  const centerSamples = [];
+  for (let y = 0; y < h; y++) {
+    const ny = y / h;
+    for (let x = 0; x < w; x++) {
+      const p = y * w + x;
+      if (!mask[p]) continue;
+      const nx = x / w;
+      if (ny < 0.06 || (ny < 0.45 && (nx < 0.06 || nx > 0.94))) borderSamples.push(taperedDepth[p]);
+      if (ny >= 0.15 && ny <= 0.75 && nx >= 0.22 && nx <= 0.78) centerSamples.push(taperedDepth[p]);
+    }
+  }
+  const borderMed = computePercentile(borderSamples, 0.50);
+  const centerMed = computePercentile(centerSamples, 0.55);
+  const hasBgPlane = (centerMed - borderMed) > 0.18;
+  const bgCutoff = hasBgPlane ? Math.min(otsuVal * 0.92, (borderMed + centerMed) * 0.46) : -1.0;
+
+  const isFg = new Uint8Array(N);
+  const isBgPlane = new Uint8Array(N);
+  const fgDepthList = [];
+  for (let p = 0; p < N; p++) {
+    if (!mask[p]) continue;
+    if (taperedDepth[p] > bgCutoff) {
+      isFg[p] = 1;
+      fgDepthList.push(taperedDepth[p]);
+    } else {
+      isBgPlane[p] = 1;
+    }
+  }
+  if (fgDepthList.length < N * 0.12) {
+    fgDepthList.length = 0;
+    for (let p = 0; p < N; p++) {
+      if (mask[p]) { isFg[p] = 1; isBgPlane[p] = 0; fgDepthList.push(taperedDepth[p]); }
+    }
+  }
+  state.isBgPlane = isBgPlane;
+
+  const broadSmooth = guidedFilter(deLit, deLit, w, h, 16, 0.018);
+  const macroSmooth = boxMean(broadSmooth, w, h, 26);
+  const fineSmooth2 = boxMean(deLit, w, h, 2);
+  const razorSmooth1 = boxMean(deLit, w, h, 1);
+  const rgSmooth = boxMean(rgOpp, w, h, 2);
+  const bySmooth = boxMean(byOpp, w, h, 2);
+
+  const fgLo = computePercentile(fgDepthList, 0.04);
+  const fgHi = Math.max(fgLo + 0.10, computePercentile(fgDepthList, 0.992));
+
+  const rawSculpt = new Float32Array(N);
+  const fgSculptVals = [];
+
+  for (let p = 0; p < N; p++) {
+    if (!mask[p]) continue;
+    const fgDome = Math.pow(Math.max(0, Math.min(1, (taperedDepth[p] - fgLo) / (fgHi - fgLo))), 0.88);
+    const meso = broadSmooth[p] - macroSmooth[p];
+    const mid = deLit[p] - broadSmooth[p];
+    const fine2 = deLit[p] - fineSmooth2[p];
+    const razor1 = deLit[p] - razorSmooth1[p];
+    const chromaEdge = Math.hypot(rgOpp[p] - rgSmooth[p], byOpp[p] - bySmooth[p]);
+
+    const broadDarkGuard = 0.38 + 0.62 * broadSmooth[p];
+    const guardedMid = mid < 0 ? Math.max(-0.14, mid * broadDarkGuard) : Math.min(0.20, mid);
+    const sharpFine = Math.max(-0.36, Math.min(0.28, razor1 * 1.45 + fine2 * 1.65)) - Math.min(0.12, chromaEdge * 0.45);
+
+    const sc = fgDome * 0.66 + meso * 0.55 + guardedMid * 0.42 + sharpFine * 0.52;
+    rawSculpt[p] = sc;
+    if (isFg[p]) fgSculptVals.push(sc);
+  }
+
+  const sLo = computePercentile(fgSculptVals, 0.012);
+  const sHi = Math.max(sLo + 1e-4, computePercentile(fgSculptVals, 0.992));
+
+  const cdfHist = new Int32Array(512);
+  let fgTotal = 0;
+  for (let i = 0; i < fgSculptVals.length; i++) {
+    const b = Math.max(0, Math.min(511, Math.round(((fgSculptVals[i] - sLo) / (sHi - sLo)) * 511)));
+    cdfHist[b]++;
+    fgTotal++;
+  }
+  const cdfLut = new Float32Array(512);
+  let runAcc = 0;
+  for (let b = 0; b < 512; b++) {
+    runAcc += cdfHist[b];
+    cdfLut[b] = runAcc / Math.max(1, fgTotal);
+  }
+
+  const heightNorm = new Float32Array(N);
+  const isSlate = state.material === "slate";
+  const burnBuf = new Float32Array(N);
+
+  for (let p = 0; p < N; p++) {
+    if (!mask[p]) continue;
+    let hn;
+    if (isFg[p]) {
+      const lin = Math.max(0, Math.min(1, (rawSculpt[p] - sLo) / (sHi - sLo)));
+      const eq = cdfLut[Math.max(0, Math.min(511, Math.round(lin * 511)))];
+      hn = 0.13 + 0.87 * (0.65 * lin + 0.35 * eq);
+    } else {
+      hn = 0.03;
+    }
+    if (state.mode === "inverted") hn = 1.0 - hn;
+    heightNorm[p] = hn;
+
+    if (isSlate) {
+      burnBuf[p] = hn * 5.0;
+    } else if (state.mode === "sculpted") {
+      burnBuf[p] = isFg[p] ? ((1.0 - (hn - 0.13) / 0.87) * 4.35) : 4.92;
+    } else {
+      burnBuf[p] = (1.0 - hn) * 4.92;
+    }
+  }
+  state.heightNorm = heightNorm;
+
+  const tierMap = new Uint8Array(N);
+  state.colorTemplateCanvas.width = w;
+  state.colorTemplateCanvas.height = h;
+  const ctx = state.colorTemplateCanvas.getContext("2d");
+  const imgD = ctx.createImageData(w, h);
+
+  const jKernel = [
+    [1, 0, 7/48], [2, 0, 5/48],
+    [-2, 1, 3/48], [-1, 1, 5/48], [0, 1, 7/48], [1, 1, 5/48], [2, 1, 3/48],
+    [-2, 2, 1/48], [-1, 2, 3/48], [0, 2, 5/48], [1, 2, 3/48], [2, 2, 1/48]
+  ];
+
+  for (let y = 0; y < h; y++) {
+    const serp = (y & 1) === 1;
+    const xStart = serp ? (w - 1) : 0;
+    const xEnd = serp ? -1 : w;
+    const xStep = serp ? -1 : 1;
+
+    for (let x = xStart; x !== xEnd; x += xStep) {
+      const p = y * w + x;
+      const i4 = p * 4;
+      if (!mask[p]) {
+        tierMap[p] = 255;
+        imgD.data[i4 + 3] = 0;
+        continue;
+      }
+
+      const rawVal = Math.max(0, Math.min(5, burnBuf[p]));
+      const tier = Math.max(0, Math.min(5, Math.round(rawVal)));
+      tierMap[p] = tier;
+
+      const err = (rawVal - tier) * 0.74;
+      if (Math.abs(err) > 0.008) {
+        for (let k = 0; k < 12; k++) {
+          const nx = x + (serp ? -jKernel[k][0] : jKernel[k][0]);
+          const ny = y + jKernel[k][1];
+          if (nx >= 0 && nx < w && ny < h && mask[ny * w + nx]) {
+            burnBuf[ny * w + nx] += err * jKernel[k][2];
+          }
+        }
+      }
+
+      const rgb = OURLIGHT_PALETTE[tier].rgb;
+      imgD.data[i4] = rgb[0];
+      imgD.data[i4 + 1] = rgb[1];
+      imgD.data[i4 + 2] = rgb[2];
+      imgD.data[i4 + 3] = 255;
+    }
+  }
+
+  state.tierMap = tierMap;
+  ctx.putImageData(imgD, 0, 0);
+
+  rebuild3dWoodMesh();
+  syncActiveStageView();
+}
+
+/* ============================================================================
+   4. THREE.JS INTERACTIVE 3D WOOD CARVING PREVIEW
+   ============================================================================ */
+let scene, camera, renderer, controls, reliefMesh;
+
+function initThreePreview() {
+  const wrap = document.getElementById("threeStage");
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0b0d12);
+
+  camera = new THREE.PerspectiveCamera(35, Math.max(1, window.innerWidth) / Math.max(1, window.innerHeight - 60), 0.1, 1000);
+  camera.position.set(0, -24, 90);
+
+  renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight - 58);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.08;
+  wrap.appendChild(renderer.domElement);
+
+  controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.07;
+  controls.minDistance = 24;
+  controls.maxDistance = 210;
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.50));
+  const key = new THREE.DirectionalLight(0xfff3e0, 2.15);
+  key.position.set(-48, 52, 46);
+  scene.add(key);
+
+  const rim = new THREE.DirectionalLight(0xfed7aa, 0.58);
+  rim.position.set(46, -36, 34);
+  scene.add(rim);
+
+  const onResize = () => {
+    const cw = wrap.clientWidth || window.innerWidth;
+    const ch = wrap.clientHeight || (window.innerHeight - 58);
+    if (cw > 20 && ch > 20) {
+      camera.aspect = cw / ch;
+      camera.updateProjectionMatrix();
+      renderer.setSize(cw, ch);
+    }
+  };
+  window.addEventListener("resize", onResize);
+  if (window.ResizeObserver) new ResizeObserver(onResize).observe(wrap);
+
+  function loop() {
+    requestAnimationFrame(loop);
+    if (state.hasPhoto && state.view === "3d") {
+      controls.update();
+      renderer.render(scene, camera);
+    }
+  }
+  loop();
+}
+
+function rebuild3dWoodMesh() {
+  if (!scene || !state.heightNorm) return;
+  if (reliefMesh) {
+    scene.remove(reliefMesh);
+    reliefMesh.geometry.dispose();
+    reliefMesh.material.dispose();
+    reliefMesh = null;
+  }
+
+  const { w, h, heightNorm, alphaMask } = state;
+  const segW = Math.min(300, w - 1);
+  const segH = Math.min(300, h - 1);
+  const aspect = w / Math.max(1, h);
+  const planeH = 54;
+  const planeW = planeH * aspect;
+
+  const matCfg = AUTO_MATERIALS[state.material] || AUTO_MATERIALS.basswood;
+  const zDepth = matCfg.reliefMm * 4.2;
+
+  const geo = new THREE.PlaneGeometry(planeW, planeH, segW, segH);
+  const pos = geo.attributes.position;
+  const colors = new Float32Array(pos.count * 3);
+
+  const cWood = new THREE.Color(matCfg.woodHex);
+  const cBurn = new THREE.Color(matCfg.burnHex);
+  const tmp = new THREE.Color();
+
+  for (let i = 0; i < pos.count; i++) {
+    const ix = i % (segW + 1);
+    const iy = Math.floor(i / (segW + 1));
+    const px = Math.min(w - 1, Math.round((ix / segW) * (w - 1)));
+    const py = Math.min(h - 1, Math.round((iy / segH) * (h - 1)));
+    const p = py * w + px;
+    const valid = alphaMask ? alphaMask[p] : 1;
+    const hn = valid ? heightNorm[p] : 0;
+
+    pos.setZ(i, valid ? hn * zDepth : -0.4);
+
+    if (!valid) {
+      colors[i * 3] = 0.07; colors[i * 3 + 1] = 0.08; colors[i * 3 + 2] = 0.11;
+      continue;
+    }
+
+    const burnAmt = state.material === "slate" ? hn : (1.0 - hn);
+    tmp.copy(cWood).lerp(cBurn, Math.pow(burnAmt, 0.88) * 0.86);
+    const grain = state.material === "slate" ? 0 : Math.sin(py * 0.6 + Math.sin(px * 0.07) * 2.1) * 0.018;
+    colors[i * 3] = Math.max(0, Math.min(1, tmp.r + grain));
+    colors[i * 3 + 1] = Math.max(0, Math.min(1, tmp.g + grain));
+    colors[i * 3 + 2] = Math.max(0, Math.min(1, tmp.b + grain));
+  }
+
+  geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+  geo.computeVertexNormals();
+
+  reliefMesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
+    vertexColors: true,
+    roughness: state.material === "slate" ? 0.58 : 0.75,
+    metalness: 0.04,
+    side: THREE.DoubleSide
+  }));
+  scene.add(reliefMesh);
+}
+
+function syncActiveStageView() {
+  const hero = document.getElementById("uploadHeroCard");
+  const pillBar = document.getElementById("viewPillBar");
+  const footer = document.getElementById("colorFooter");
+  const threeEl = document.getElementById("threeStage");
+  const c2d = document.getElementById("templateCanvas");
+  const rotBtn = document.getElementById("rotate90Btn");
+  const trimBtn = document.getElementById("trimToggleBtn");
+
+  if (!state.hasPhoto) {
+    hero.style.display = "flex";
+    rotBtn.style.display = "none";
+    trimBtn.style.display = "none";
+    pillBar.classList.remove("visible");
+    footer.classList.remove("visible");
+    threeEl.style.display = "none";
+    c2d.style.display = "none";
+    return;
+  }
+
+  hero.style.display = "none";
+  rotBtn.style.display = "inline-flex";
+  trimBtn.style.display = state.hasAutoTrim ? "inline-flex" : "none";
+  trimBtn.classList.toggle("btn-trimmed-on", state.useAutoTrim);
+  trimBtn.textContent = state.useAutoTrim ? "✂️ Border Trimmed" : "▭ Full Photo";
+
+  pillBar.classList.add("visible");
+  footer.classList.add("visible");
+
+  if (state.view === "3d") {
+    c2d.style.display = "none";
+    threeEl.style.display = "block";
+    window.dispatchEvent(new Event("resize"));
+    return;
+  }
+
+  threeEl.style.display = "none";
+  c2d.style.display = "block";
+  const src = state.view === "orig" ? state.masterCanvas : state.colorTemplateCanvas;
+  const sw = src.width || 680;
+  const sh = src.height || 680;
+  c2d.width = sw;
+  c2d.height = sh;
+  const g = c2d.getContext("2d");
+  g.clearRect(0, 0, sw, sh);
+  g.drawImage(src, 0, 0, sw, sh);
+}
+
+/* ============================================================================
+   5. BREATHABLE ANTI-CHAR LAYER EXPORTER FOR OURLIGHT
+   ============================================================================ */
+function buildLayerPngForOurLight(layerId, cumulative, breathableBg) {
+  const { w, h, tierMap, alphaMask, isBgPlane } = state;
+  const c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  const g = c.getContext("2d");
+  const imgD = g.createImageData(w, h);
+  const d = imgD.data;
+
+  const isDeepInteriorBg = (x, y) => {
+    if (!isBgPlane) return false;
+    if (x < 3 || y < 3 || x >= w - 3 || y >= h - 3) return true;
+    return isBgPlane[y * w + x] &&
+           isBgPlane[y * w + (x - 3)] && isBgPlane[y * w + (x + 3)] &&
+           isBgPlane[(y - 3) * w + x] && isBgPlane[(y + 3) * w + x];
+  };
+
+  for (let y = 0; y < h; y++) {
+    const row = y * w;
+    for (let x = 0; x < w; x++) {
+      const p = row + x;
+      if (!alphaMask[p]) continue;
+      const t = tierMap[p];
+      if (t === 0 || t === 255) continue;
+      let active = cumulative ? (t >= layerId) : (t === layerId);
+
+      if (active && breathableBg && layerId >= 4 && isDeepInteriorBg(x, y)) {
+        const porePhase = layerId === 4 ? ((x & 3) === 0 && (y & 3) === 0) : (((x + 2) & 3) === 0 && ((y + 2) & 3) === 0);
+        if (porePhase) active = false;
+      }
+
+      if (active) {
+        const i4 = p * 4;
+        d[i4] = 18; d[i4 + 1] = 18; d[i4 + 2] = 18; d[i4 + 3] = 255;
+      }
+    }
+  }
+  g.putImageData(imgD, 0, 0);
+  return c.toDataURL("image/png");
+}
+
+const OURLIGHT_CLOUD_ORIGIN = "https://ourlight.alongwithyou.app";
+const IS_EMBEDDED_IN_OURLIGHT = (window.parent && window.parent !== window) || new URLSearchParams(location.search).get("embed") === "1";
+let pendingCanvasPhotoFromParent = null;
+
+function getSharedSyncRoom3d() {
+  const inp = document.getElementById("syncRoom3dInput");
+  const clean = String(inp?.value || localStorage.getItem("laserpaint_sync_room") || "drdirt")
+    .trim().toLowerCase().replace(/[^a-z0-9_\-]/g, "") || "drdirt";
+  localStorage.setItem("laserpaint_sync_room", clean);
+  if (inp && inp.value !== clean) inp.value = clean;
+  return clean;
+}
+
+function makeCompactThumbDataUrl() {
+  const src = state.colorTemplateCanvas;
+  const maxS = 280;
+  const sc = Math.min(1, maxS / Math.max(1, src.width, src.height));
+  const tc = document.createElement("canvas");
+  tc.width = Math.max(32, Math.round(src.width * sc));
+  tc.height = Math.max(32, Math.round(src.height * sc));
+  const tg = tc.getContext("2d");
+  tg.fillStyle = "#141821";
+  tg.fillRect(0, 0, tc.width, tc.height);
+  tg.drawImage(src, 0, 0, tc.width, tc.height);
+  return tc.toDataURL("image/jpeg", 0.86);
+}
+
+function buildOurLight3dProjectObject() {
+  if (!state.hasPhoto || !state.tierMap) return null;
+  const matCfg = AUTO_MATERIALS[state.material] || AUTO_MATERIALS.basswood;
+  const aspect = state.w / Math.max(1, state.h);
+
+  let artW, artH;
+  if (state.material === "pencil") {
+    if (aspect >= 1) {
+      artH = 8;
+      artW = Math.min(120, +(8 * aspect).toFixed(1));
+    } else {
+      artW = 8;
+      artH = Math.min(120, +(8 / aspect).toFixed(1));
+    }
+  } else {
+    const longMm = matCfg.targetLongSideMm || 85;
+    if (aspect >= 1) {
+      artW = longMm;
+      artH = +(longMm / aspect).toFixed(1);
+    } else {
+      artH = longMm;
+      artW = +(longMm * aspect).toFixed(1);
+    }
+  }
+
+  const padMm = state.material === "pencil" ? 1 : 5;
+  const sheetW = Math.max(8, Math.min(130, Math.ceil(artW + padMm * 2)));
+  const sheetH = Math.max(8, Math.min(140, Math.ceil(artH + padMm * 2)));
+  const artX = +((sheetW - artW) / 2).toFixed(2);
+  const artY = +((sheetH - artH) / 2).toFixed(2);
+
+  const now = Date.now();
+  const group3dId = `grp3d_${now}`;
+  const items = [];
+  for (let layerId = 1; layerId <= 5; layerId++) {
+    const dMeta = matCfg.depths[layerId - 1];
+    items.push({
+      id: `it_3d_L${layerId}_${now}`,
+      group3dId,
+      type: "image",
+      name: `🗿 3D ${dMeta.name} (${dMeta.label})`,
+      src: buildLayerPngForOurLight(layerId, matCfg.cumulative, matCfg.breathableBg),
+      depth: layerId,
+      imgMode: "bw",
+      is3D: false,
+      itemPasses: 1,
+      x: artX,
+      y: artY,
+      w: artW,
+      h: artH,
+      rot: 0,
+      shapeMask: "none",
+      threshold: 175,
+      invert: false,
+      removeBg: false,
+      bgTolerance: 28,
+      bgPickSeeds: [],
+      bgKeepStrokes: [],
+      eraseStrokes: []
+    });
+  }
+
+  return {
+    id: `job_3d_${now}`,
+    title: `${state.title} (${state.mode === "inverted" ? "Inverted" : "Sculpted"} 3D)`,
+    updatedAt: now,
+    materialPreset: matCfg.ourLightPreset,
+    strengthMult: 1.0,
+    speedMult: 1.0,
+    customDepthTuned: true,
+    sheetW,
+    sheetH,
+    crosshair: { x: +(sheetW / 2).toFixed(1), y: +(sheetH / 2).toFixed(1) },
+    depths: JSON.parse(JSON.stringify(matCfg.depths)),
+    items,
+    thumb: makeCompactThumbDataUrl()
+  };
+}
+
+async function sendProjectToOurLight(mode = "replace") {
+  const project = buildOurLight3dProjectObject();
+  if (!project) return;
+
+  // 1. Direct Instant Canvas Injection when opened from ourLight's built-in 🗿 3D button!
+  if (window.parent && window.parent !== window) {
+    window.parent.postMessage({ type: "OURLIGHT_3D_PROJECT", project, mode }, "*");
+    showToast(mode === "append" ? "➕ Added 3D relief onto ourLight canvas!" : "⚡ Sent straight to ourLight canvas!");
+    return;
+  }
+
+  const room = getSharedSyncRoom3d();
+  setBusy(true, `Syncing "${project.title}" to ourLight (${room})...`);
+
+  // 2. Same-browser BroadcastChannel + localStorage handoff (works offline & across open tabs!)
+  let gotTabAck = false;
+  try {
+    localStorage.setItem("ourlight_pending_3d_handoff", JSON.stringify({ project, mode, ts: Date.now() }));
+  } catch (_) {}
+  try {
+    const bc = new BroadcastChannel("ourlight_3d_bridge");
+    bc.onmessage = ev => {
+      if (ev.data?.type === "OURLIGHT_3D_ACK" && ev.data?.jobId === project.id) gotTabAck = true;
+    };
+    bc.postMessage({ type: "OURLIGHT_3D_PROJECT", project, mode });
+    await new Promise(r => setTimeout(r, 140));
+    bc.close();
+  } catch (_) {}
+
+  // 3. Cloud Sync Push to ourLight (works both on same domain AND across separate Cloudflare apps!)
+  const sameHostHasStudio = (location.pathname.endsWith("/3d.html") || location.hostname === "localhost" || location.hostname === "127.0.0.1" || location.hostname.includes("ourlight"));
+  const apiBase = sameHostHasStudio ? "" : OURLIGHT_CLOUD_ORIGIN;
+  let cloudOk = false;
+  try {
+    const res = await fetch(`${apiBase}/api/sync/push-job?room=${encodeURIComponent(room)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ job: project })
+    });
+    const data = await res.json().catch(() => null);
+    cloudOk = Boolean(data && data.ok);
+  } catch (_) {}
+
+  setBusy(false);
+  if (gotTabAck) {
+    showToast("⚡ Sent straight to your open ourLight tab!");
+    return;
+  }
+  const studioBase = sameHostHasStudio ? "./" : `${OURLIGHT_CLOUD_ORIGIN}/`;
+  const launchUrl = `${studioBase}?autoload_job=${encodeURIComponent(project.id)}&mode=${encodeURIComponent(mode)}&room=${encodeURIComponent(room)}`;
+  window.location.href = launchUrl;
+  if (cloudOk) showToast("☁️ Synced & opening in ourLight!");
+}
+
+function downloadOurLightProjectFile() {
+  const project = buildOurLight3dProjectObject();
+  if (!project) return;
+  const safe = state.title.replace(/[^a-z0-9_\-]+/gi, "_") || "3D_Engraving";
+  const blob = new Blob([JSON.stringify(project, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${safe}_ourLight_3D.ourlight.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  showToast("⬇ Saved .ourlight.json file (open anytime with 📂 Open)");
+}
+
+function downloadColorTemplatePng() {
+  if (!state.hasPhoto) return;
+  const safe = state.title.replace(/[^a-z0-9_\-]+/gi, "_") || "3D_Engraving";
+  const a = document.createElement("a");
+  a.href = state.colorTemplateCanvas.toDataURL("image/png");
+  a.download = `${safe}_ourLight_Colors.png`;
+  a.click();
+  showToast("🎨 Saved 5-Color ourLight Template PNG");
+}
+
+/* ============================================================================
+   6. PHOTO DECODER (.JPG / .PNG / WINDOWS .HEIC) + AUTO TRIM + PRE-AI TURN
+   ============================================================================ */
+let heicLibPromise = null;
+async function convertHeicBlobIfNeeded(file) {
+  const low = (file.name || "").toLowerCase();
+  const isHeic = low.endsWith(".heic") || low.endsWith(".heif") || file.type === "image/heic" || file.type === "image/heif";
+  if (!isHeic) return file;
+
+  const nativeUrl = URL.createObjectURL(file);
+  const nativeOk = await new Promise(res => {
+    const im = new Image();
+    im.onload = () => res(true);
+    im.onerror = () => res(false);
+    im.src = nativeUrl;
+  });
+  URL.revokeObjectURL(nativeUrl);
+  if (nativeOk) return file;
+
+  setBusy(true, "Converting iPhone .HEIC photo for Windows...");
+  if (!heicLibPromise) {
+    heicLibPromise = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js";
+      s.onload = () => resolve(window.heic2any);
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+  const heic2any = await heicLibPromise;
+  const converted = await heic2any({ blob: file, toType: "image/jpeg", quality: 0.94 });
+  return Array.isArray(converted) ? converted[0] : converted;
+}
+
+function syncMasterFromTrimChoice() {
+  const activeSrc = (state.hasAutoTrim && state.useAutoTrim) ? state.trimmedPrintCanvas : state.fullUncroppedCanvas;
+  state.masterCanvas.width = activeSrc.width;
+  state.masterCanvas.height = activeSrc.height;
+  state.masterCanvas.getContext("2d").drawImage(activeSrc, 0, 0);
+}
+
+async function solveAiDepthFromMasterCanvas() {
+  setBusy(true, "Reading 3D perspective & building cool-step layers...");
+  const w = state.masterCanvas.width;
+  const h = state.masterCanvas.height;
+  state.w = w;
+  state.h = h;
+  state.origRGBA = state.masterCanvas.getContext("2d").getImageData(0, 0, w, h).data;
+
+  const aiCan = document.createElement("canvas");
+  const aiSc = Math.min(1, 518 / Math.max(w, h));
+  aiCan.width = Math.round(w * aiSc);
+  aiCan.height = Math.round(h * aiSc);
+  aiCan.getContext("2d").drawImage(state.masterCanvas, 0, 0, aiCan.width, aiCan.height);
+
+  const aiRes = await inferTruePerspectiveDepth(aiCan.toDataURL("image/jpeg", 0.92));
+  if (aiRes && aiRes.buffer) {
+    const raw = new Uint8Array(aiRes.buffer);
+    const dw = aiRes.width, dh = aiRes.height, ch = aiRes.channels;
+    const dc = document.createElement("canvas");
+    dc.width = dw; dc.height = dh;
+    const dg = dc.getContext("2d");
+    const dImg = dg.createImageData(dw, dh);
+    for (let p = 0; p < dw * dh; p++) {
+      const v = raw[p * ch];
+      dImg.data[p * 4] = v; dImg.data[p * 4 + 1] = v; dImg.data[p * 4 + 2] = v; dImg.data[p * 4 + 3] = 255;
+    }
+    dg.putImageData(dImg, 0, 0);
+
+    const uc = document.createElement("canvas");
+    uc.width = w; uc.height = h;
+    const ug = uc.getContext("2d");
+    ug.imageSmoothingEnabled = true;
+    ug.imageSmoothingQuality = "high";
+    ug.drawImage(dc, 0, 0, w, h);
+    const uData = ug.getImageData(0, 0, w, h).data;
+
+    const aiFloat = new Float32Array(w * h);
+    let mn = 255, mx = 0;
+    for (let p = 0; p < w * h; p++) {
+      const v = uData[p * 4];
+      if (v < mn) mn = v;
+      if (v > mx) mx = v;
+    }
+    const sp = Math.max(1, mx - mn);
+    for (let p = 0; p < w * h; p++) aiFloat[p] = (uData[p * 4] - mn) / sp;
+    state.rawAiDepth = aiFloat;
+  } else {
+    state.rawAiDepth = fastFallbackPerspective(state.origRGBA, w, h);
+  }
+
+  buildAuto3dTemplate();
+  setBusy(false);
+}
+
+async function loadUserPictureFile(file) {
+  if (!file) return;
+  const lowName = (file.name || "").toLowerCase();
+  if (!file.type.startsWith("image/") && !lowName.endsWith(".heic") && !lowName.endsWith(".heif")) return;
+
+  const cleanTitle = (file.name || "Portrait").replace(/\.[^.]+$/, "") || "Portrait";
+  setBusy(true, "Checking for outer photo/wall border...");
+
+  try {
+    const readyBlob = await convertHeicBlobIfNeeded(file);
+    const dataUrl = await new Promise(res => {
+      const r = new FileReader();
+      r.onload = () => res(r.result);
+      r.readAsDataURL(readyBlob);
+    });
+
+    const img = await new Promise(res => {
+      const im = new Image();
+      im.onload = () => res(im);
+      im.onerror = () => res(null);
+      im.src = dataUrl;
+    });
+    if (!img) {
+      setBusy(false);
+      return showToast("Could not decode that image—try JPG or PNG");
+    }
+
+    state.title = cleanTitle;
+    state.hasPhoto = true;
+
+    const natW = img.naturalWidth || img.width || 560;
+    const natH = img.naturalHeight || img.height || 560;
+
+    // 1. High-res working buffer (<=1400px) so auto-trimming a print inside a wide shot keeps full 680px detail
+    const hiSc = Math.min(1, 1400 / Math.max(1, natW, natH));
+    const hiCan = document.createElement("canvas");
+    hiCan.width = Math.max(96, Math.round(natW * hiSc));
+    hiCan.height = Math.max(96, Math.round(natH * hiSc));
+    hiCan.getContext("2d").drawImage(img, 0, 0, hiCan.width, hiCan.height);
+
+    // 2. Store uncropped 680px fallback canvas
+    const fullSc = Math.min(1, 680 / Math.max(1, natW, natH));
+    state.fullUncroppedCanvas.width = Math.max(96, Math.round(natW * fullSc));
+    state.fullUncroppedCanvas.height = Math.max(96, Math.round(natH * fullSc));
+    state.fullUncroppedCanvas.getContext("2d").drawImage(img, 0, 0, state.fullUncroppedCanvas.width, state.fullUncroppedCanvas.height);
+
+    // 3. Run Automatic Physical Print / Wall-Canvas Border Detector & Curl Straightener
+    const trimmed = autoDetectAndRectifyPhysicalPrint(hiCan);
+    if (trimmed) {
+      state.hasAutoTrim = true;
+      state.useAutoTrim = true;
+      state.trimmedPrintCanvas.width = trimmed.width;
+      state.trimmedPrintCanvas.height = trimmed.height;
+      state.trimmedPrintCanvas.getContext("2d").drawImage(trimmed, 0, 0);
+    } else {
+      state.hasAutoTrim = false;
+      state.useAutoTrim = false;
+    }
+
+    syncMasterFromTrimChoice();
+
+    document.getElementById("sendOurLightBtn").disabled = false;
+    document.getElementById("appendOurLightBtn").disabled = false;
+    document.getElementById("downloadJsonFallbackBtn").disabled = false;
+    document.getElementById("saveColorPngBtn").disabled = false;
+
+    await solveAiDepthFromMasterCanvas();
+    showToast(state.hasAutoTrim ? "✂️ Outer border trimmed & 3D layers ready!" : "✨ 3D Template Ready!");
+  } catch (_) {
+    setBusy(false);
+    showToast("Could not open that file—try a JPG or PNG photo");
+  }
+}
+
+function rotateCanvasInPlace90(can) {
+  if (!can || !can.width || !can.height) return;
+  const ow = can.width, oh = can.height;
+  const tmp = document.createElement("canvas");
+  tmp.width = ow; tmp.height = oh;
+  tmp.getContext("2d").drawImage(can, 0, 0);
+  can.width = oh; can.height = ow;
+  const g = can.getContext("2d");
+  g.save();
+  g.translate(oh / 2, ow / 2);
+  g.rotate(Math.PI / 2);
+  g.drawImage(tmp, -ow / 2, -oh / 2);
+  g.restore();
+}
+
+async function rotateMasterPicture90() {
+  if (!state.hasPhoto) return;
+  rotateCanvasInPlace90(state.fullUncroppedCanvas);
+  if (state.hasAutoTrim) rotateCanvasInPlace90(state.trimmedPrintCanvas);
+  syncMasterFromTrimChoice();
+  await solveAiDepthFromMasterCanvas();
+  showToast("↻ Rotated 90° & Re-Solved 3D Perspective!");
+}
+
+async function toggleAutoTrimChoice() {
+  if (!state.hasPhoto || !state.hasAutoTrim) return;
+  state.useAutoTrim = !state.useAutoTrim;
+  syncMasterFromTrimChoice();
+  await solveAiDepthFromMasterCanvas();
+  showToast(state.useAutoTrim ? "✂️ Using Auto-Trimmed Print" : "▭ Using Full Uncropped Photo");
+}
+
+/* ============================================================================
+   7. EVENT WIRING
+   ============================================================================ */
+initThreePreview();
+startBackgroundAiWorker();
+
+const openPicker = () => document.getElementById("fileInput").click();
+document.getElementById("uploadTopBtn").addEventListener("click", openPicker);
+document.getElementById("uploadHeroCard").addEventListener("click", openPicker);
+document.getElementById("rotate90Btn").addEventListener("click", rotateMasterPicture90);
+document.getElementById("trimToggleBtn").addEventListener("click", toggleAutoTrimChoice);
+
+document.getElementById("fileInput").addEventListener("change", e => {
+  const f = e.target.files && e.target.files[0];
+  e.target.value = "";
+  if (f) loadUserPictureFile(f);
+});
+
+window.addEventListener("dragover", e => { e.preventDefault(); document.getElementById("dropVeil").classList.add("active"); });
+window.addEventListener("dragleave", e => { if (!e.relatedTarget) document.getElementById("dropVeil").classList.remove("active"); });
+window.addEventListener("drop", e => {
+  e.preventDefault();
+  document.getElementById("dropVeil").classList.remove("active");
+  const f = e.dataTransfer?.files?.[0];
+  if (f) loadUserPictureFile(f);
+});
+window.addEventListener("paste", e => {
+  const items = e.clipboardData?.items || [];
+  for (const it of items) {
+    if (it.kind === "file") {
+      const f = it.getAsFile();
+      if (f) { loadUserPictureFile(f); break; }
+    }
+  }
+});
+
+document.getElementById("btnSculpted").addEventListener("click", () => {
+  state.mode = "sculpted";
+  document.getElementById("btnSculpted").classList.add("active");
+  document.getElementById("btnInverted").classList.remove("active");
+  buildAuto3dTemplate();
+});
+document.getElementById("btnInverted").addEventListener("click", () => {
+  state.mode = "inverted";
+  document.getElementById("btnInverted").classList.add("active");
+  document.getElementById("btnSculpted").classList.remove("active");
+  buildAuto3dTemplate();
+});
+
+document.querySelectorAll("#materialStrip .mat-pill").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.material = btn.dataset.mat;
+    document.querySelectorAll("#materialStrip .mat-pill").forEach(b => b.classList.toggle("active", b === btn));
+    buildAuto3dTemplate();
+  });
+});
+
+document.querySelectorAll("#viewPillBar .view-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.view = btn.dataset.view;
+    document.querySelectorAll("#viewPillBar .view-btn").forEach(b => b.classList.toggle("active", b === btn));
+    syncActiveStageView();
+  });
+});
+
+document.getElementById("sendOurLightBtn").addEventListener("click", () => sendProjectToOurLight("replace"));
+document.getElementById("appendOurLightBtn").addEventListener("click", () => sendProjectToOurLight("append"));
+document.getElementById("downloadJsonFallbackBtn").addEventListener("click", downloadOurLightProjectFile);
+document.getElementById("saveColorPngBtn").addEventListener("click", downloadColorTemplatePng);
+
+const syncInp3d = document.getElementById("syncRoom3dInput");
+if (syncInp3d) {
+  syncInp3d.value = localStorage.getItem("laserpaint_sync_room") || "drdirt";
+  syncInp3d.addEventListener("change", () => {
+    const r = getSharedSyncRoom3d();
+    showToast(`☁️ Sync Word set to "${r}"`);
+  });
+}
+if (IS_EMBEDDED_IN_OURLIGHT) {
+  const sw = document.getElementById("standaloneSyncWrap");
+  if (sw) sw.style.display = "none";
+}
+
+document.getElementById("backToOurLightBtn").addEventListener("click", () => {
+  if (window.parent && window.parent !== window) {
+    window.parent.postMessage({ type: "OURLIGHT_3D_CLOSE" }, "*");
+  } else {
+    const sameHost = (location.pathname.endsWith("/3d.html") || location.hostname === "localhost" || location.hostname === "127.0.0.1" || location.hostname.includes("ourlight"));
+    window.location.href = sameHost ? "./" : OURLIGHT_CLOUD_ORIGIN;
+  }
+});
+
+async function loadDataUrlInto3dBuilder(dataUrl, title = "Canvas Picture") {
+  if (!dataUrl) return;
+  try {
+    const res = await fetch(dataUrl);
+    const blob = await res.blob();
+    const file = new File([blob], `${title || "Canvas_Picture"}.png`, { type: blob.type || "image/png" });
+    await loadUserPictureFile(file);
+  } catch (_) {
+    showToast("Could not load canvas image—upload directly instead");
+  }
+}
+
+function armIncomingCanvasPicture(src, title, autoSculpt = false) {
+  if (!src) return;
+  pendingCanvasPhotoFromParent = { src, title: title || "Canvas Picture" };
+  const topGrab = document.getElementById("grabCanvasImgBtn");
+  const heroGrab = document.getElementById("heroGrabCanvasBtn");
+  if (topGrab) topGrab.style.display = "inline-flex";
+  if (heroGrab && !state.hasPhoto) heroGrab.style.display = "inline-flex";
+  if (autoSculpt) {
+    loadDataUrlInto3dBuilder(src, title || "Canvas Picture");
+  }
+}
+
+document.getElementById("grabCanvasImgBtn")?.addEventListener("click", (e) => {
+  e.stopPropagation();
+  if (pendingCanvasPhotoFromParent) {
+    loadDataUrlInto3dBuilder(pendingCanvasPhotoFromParent.src, pendingCanvasPhotoFromParent.title);
+  }
+});
+document.getElementById("heroGrabCanvasBtn")?.addEventListener("click", (e) => {
+  e.stopPropagation();
+  if (pendingCanvasPhotoFromParent) {
+    loadDataUrlInto3dBuilder(pendingCanvasPhotoFromParent.src, pendingCanvasPhotoFromParent.title);
+  }
+});
+
+window.addEventListener("message", e => {
+  const d = e.data;
+  if (!d || typeof d !== "object") return;
+  if (d.type === "OURLIGHT_CANVAS_IMAGE" && d.src) {
+    armIncomingCanvasPicture(d.src, d.title, Boolean(d.autoSculpt));
+  }
+});
+
+if (window.parent && window.parent !== window) {
+  window.parent.postMessage({ type: "OURLIGHT_3D_READY" }, "*");
+}
+</script>
+</body>
+</html>
