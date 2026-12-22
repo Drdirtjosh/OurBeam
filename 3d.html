@@ -6,15 +6,15 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="ourLight 3D" />
-<meta name="application-name" content="ourLight 3D" />
+<meta name="apple-mobile-web-app-title" content="ourBeam 3D" />
+<meta name="application-name" content="ourBeam 3D" />
 <meta name="theme-color" content="#0a1222" />
-<link rel="icon" type="image/x-icon" href="favicon.ico?v=35" />
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=35" />
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=35" />
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=35" />
-<link rel="manifest" href="manifest.json?v=35" />
-<title>ourLight 3D — Auto Border Trim &amp; Perspective Relief Studio</title>
+<link rel="icon" type="image/x-icon" href="favicon.ico?v=36" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=36" />
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=36" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=36" />
+<link rel="manifest" href="manifest.json?v=36" />
+<title>ourBeam 3D v36 — Smooth 3D Relief + Crisp Visual Detail Studio</title>
 <style>
   :root {
     --bg-app: #111319;
@@ -48,60 +48,57 @@
     flex: 0 0 auto;
     background: var(--bg-bar);
     border-bottom: 1px solid var(--border);
-    padding: 9px 14px;
+    padding: 6px 10px;
     display: flex; align-items: center; justify-content: space-between;
-    gap: 10px; flex-wrap: wrap;
+    gap: 6px 8px; flex-wrap: wrap;
     z-index: 30;
   }
 
-  .brand { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .brand-orb {
-    width: 36px; height: 36px; border-radius: 11px;
-    background: radial-gradient(circle at 30% 28%, #fed7aa, #f97316 56%, #7c2d12);
-    box-shadow: 0 0 18px var(--accent-glow);
-    border: 1.5px solid #fdba74;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 14px; font-weight: 900; color: #fff;
-  }
-  .brand-name { font-size: 16px; font-weight: 900; letter-spacing: 0.2px; }
-  .brand-tag { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .brand-name { font-size: 15px; font-weight: 900; letter-spacing: 0.2px; line-height: 1.1; }
+  .brand-tag { font-size: 10.5px; color: var(--muted); font-weight: 600; line-height: 1.1; }
 
-  .center-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .center-controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 
   .mode-switch {
     display: inline-flex;
     background: var(--bg-app);
     border: 1.5px solid var(--border);
-    border-radius: 12px;
-    padding: 3px; gap: 3px;
+    border-radius: 10px;
+    padding: 2px; gap: 2px;
   }
   .mode-btn {
     background: transparent; color: var(--muted);
-    border: none; border-radius: 9px;
-    padding: 8px 15px; font-size: 13.5px; font-weight: 900;
-    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    border: none; border-radius: 8px;
+    padding: 6px 11px; font-size: 12px; font-weight: 900;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
     transition: all 0.14s ease; white-space: nowrap;
   }
   .mode-btn:hover { color: #fff; }
   .mode-btn.active {
     background: linear-gradient(135deg, #f97316, #ea580c);
     color: #fff;
-    box-shadow: 0 0 14px var(--accent-glow);
+    box-shadow: 0 0 12px var(--accent-glow);
+  }
+  .mode-btn.blend-active {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: #fff;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.32);
   }
 
   .mat-strip {
     display: inline-flex;
     background: var(--bg-app);
     border: 1px solid var(--border);
-    border-radius: 11px;
-    padding: 3px; gap: 3px;
+    border-radius: 10px;
+    padding: 2px; gap: 2px;
     overflow-x: auto; scrollbar-width: none;
   }
   .mat-strip::-webkit-scrollbar { display: none; }
   .mat-pill {
     background: transparent; color: var(--muted);
-    border: none; border-radius: 8px;
-    padding: 7px 11px; font-size: 12px; font-weight: 800;
+    border: none; border-radius: 7px;
+    padding: 6px 9px; font-size: 11.5px; font-weight: 800;
     cursor: pointer; white-space: nowrap;
     transition: all 0.12s ease;
   }
@@ -112,13 +109,13 @@
     box-shadow: inset 0 0 0 1.5px #fb923c;
   }
 
-  .action-cluster { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .action-cluster { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
   .btn {
     background: var(--bg-card); color: var(--text);
-    border: 1px solid var(--border); border-radius: 11px;
-    padding: 9px 14px; font-size: 13px; font-weight: 800;
-    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid var(--border); border-radius: 9px;
+    padding: 7px 11px; font-size: 12px; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
     transition: transform 0.08s, background 0.14s, border-color 0.14s, opacity 0.14s;
     white-space: nowrap;
   }
@@ -126,24 +123,53 @@
   .btn:active:not(:disabled) { transform: scale(0.97); }
   .btn:disabled { opacity: 0.42; cursor: not-allowed; }
 
+  .btn-back-studio {
+    background: rgba(56, 189, 248, 0.14);
+    border-color: #38bdf8;
+    color: #e0f2fe;
+  }
+  .btn-back-studio:hover:not(:disabled) {
+    background: rgba(56, 189, 248, 0.26);
+    border-color: #7dd3fc;
+  }
   .btn-upload {
     background: rgba(249, 115, 22, 0.16);
     border-color: #fb923c; color: #ffedd5;
   }
   .btn-upload:hover:not(:disabled) { background: rgba(249, 115, 22, 0.28); }
-
+  .btn-canvas-grab {
+    background: rgba(168, 85, 247, 0.18);
+    border-color: #c084fc;
+    color: #f3e8ff;
+  }
+  .btn-canvas-grab:hover:not(:disabled) { background: rgba(168, 85, 247, 0.3); }
   .btn-trimmed-on {
     background: rgba(16, 185, 129, 0.16);
     border-color: #34d399; color: #d1fae5;
   }
-
+  .btn-append {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: #34d399;
+    color: #d1fae5;
+  }
+  .btn-append:hover:not(:disabled) { background: rgba(16, 185, 129, 0.28); }
   .btn-export {
     background: linear-gradient(135deg, #16a34a, #15803d);
     border-color: #86efac; color: #fff;
-    font-size: 13.5px; font-weight: 900;
-    box-shadow: 0 0 16px rgba(22, 163, 74, 0.34);
+    font-size: 12.5px; font-weight: 900;
+    box-shadow: 0 0 14px rgba(22, 163, 74, 0.34);
   }
   .btn-export:hover:not(:disabled) { filter: brightness(1.07); }
+
+  .sync-pill-wrap {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: var(--bg-app); border: 1px solid var(--border);
+    border-radius: 9px; padding: 4px 8px; font-size: 11px; color: var(--muted);
+  }
+  .sync-pill-input {
+    background: transparent; border: none; color: #bae6fd;
+    font-weight: 800; font-size: 11.5px; width: 64px; outline: none;
+  }
 
   .stage {
     flex: 1 1 0%;
@@ -155,11 +181,11 @@
   }
 
   .upload-hero {
-    width: min(460px, 90vw);
+    width: min(470px, 90vw);
     background: rgba(25, 29, 39, 0.88);
     border: 2px dashed rgba(251, 146, 60, 0.65);
     border-radius: 22px;
-    padding: 36px 26px;
+    padding: 34px 26px;
     text-align: center;
     display: flex; flex-direction: column; align-items: center; gap: 12px;
     cursor: pointer;
@@ -173,36 +199,61 @@
     background: rgba(31, 37, 50, 0.94);
   }
   .hero-orb {
-    width: 68px; height: 68px; border-radius: 20px;
+    width: 64px; height: 64px; border-radius: 18px;
     background: radial-gradient(circle at 32% 30%, #fed7aa, #f97316 58%, #9a3412);
     box-shadow: 0 0 26px var(--accent-glow);
     display: flex; align-items: center; justify-content: center;
-    font-size: 32px;
+    font-size: 30px;
   }
-  .hero-title { font-size: 20px; font-weight: 900; color: #fff; }
-  .hero-sub { font-size: 13.5px; color: var(--muted); line-height: 1.45; max-width: 355px; }
+  .hero-title { font-size: 19px; font-weight: 900; color: #fff; }
+  .hero-sub { font-size: 13px; color: var(--muted); line-height: 1.45; max-width: 370px; }
 
   .view-pill-bar {
-    position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+    position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
     z-index: 22;
-    background: rgba(17, 19, 25, 0.9);
+    background: rgba(17, 19, 25, 0.92);
     border: 1px solid var(--border);
     border-radius: 999px;
-    padding: 4px;
-    display: none; gap: 4px;
+    padding: 4px 6px;
+    display: none; align-items: center; gap: 4px;
     backdrop-filter: blur(8px);
-    box-shadow: 0 8px 26px rgba(0,0,0,0.6);
+    box-shadow: 0 8px 26px rgba(0,0,0,0.65);
+    max-width: 96vw; overflow-x: auto; scrollbar-width: none;
   }
   .view-pill-bar.visible { display: inline-flex; }
+  .view-pill-bar::-webkit-scrollbar { display: none; }
+  .view-sep { width: 1px; height: 18px; background: var(--border); margin: 0 3px; flex-shrink: 0; }
   .view-btn {
     background: transparent; color: var(--muted);
-    border: none; border-radius: 999px;
-    padding: 6px 14px; font-size: 12.5px; font-weight: 800;
-    cursor: pointer; white-space: nowrap;
+    border: 1px solid transparent; border-radius: 999px;
+    padding: 6px 12px; font-size: 12px; font-weight: 800;
+    cursor: pointer; white-space: nowrap; transition: all 0.12s ease;
   }
+  .view-btn:hover { color: #fff; }
   .view-btn.active {
     background: var(--accent); color: #fff;
     box-shadow: 0 0 12px var(--accent-glow);
+  }
+  .view-btn.invert-pill {
+    background: rgba(245, 158, 11, 0.13);
+    border-color: rgba(251, 191, 36, 0.48);
+    color: #fde68a;
+  }
+  .view-btn.invert-pill.is-inverted {
+    background: linear-gradient(135deg, #d97706, #b45309);
+    border-color: #fef08a;
+    color: #fff;
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
+  }
+  .view-btn.shade-pill {
+    background: rgba(56, 189, 248, 0.12);
+    border-color: rgba(56, 189, 248, 0.42);
+    color: #bae6fd;
+  }
+  .view-btn.shade-pill.is-flipped {
+    background: #0284c7;
+    border-color: #e0f2fe;
+    color: #fff;
   }
 
   #threeStage {
@@ -210,7 +261,7 @@
     display: none;
   }
   #templateCanvas {
-    max-width: 90%; max-height: 82%;
+    max-width: 92%; max-height: 82%;
     border-radius: 12px;
     border: 1.5px solid var(--border);
     box-shadow: 0 20px 55px rgba(0,0,0,0.8);
@@ -219,36 +270,36 @@
   }
 
   .color-footer {
-    position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+    position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
     z-index: 22;
     background: rgba(17, 19, 25, 0.92);
     border: 1px solid var(--border);
     border-radius: 999px;
-    padding: 7px 16px;
-    display: none; align-items: center; gap: 14px;
+    padding: 6px 15px;
+    display: none; align-items: center; gap: 12px;
     backdrop-filter: blur(8px);
     box-shadow: 0 8px 26px rgba(0,0,0,0.65);
-    max-width: 95vw; overflow-x: auto; scrollbar-width: none;
+    max-width: 96vw; overflow-x: auto; scrollbar-width: none;
   }
   .color-footer.visible { display: inline-flex; }
   .color-footer::-webkit-scrollbar { display: none; }
   .c-chip {
-    display: inline-flex; align-items: center; gap: 6px;
-    font-size: 11.5px; font-weight: 800; color: #e2e8f0; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11px; font-weight: 800; color: #e2e8f0; white-space: nowrap;
   }
   .c-dot {
-    width: 13px; height: 13px; border-radius: 4px;
+    width: 12px; height: 12px; border-radius: 4px;
     border: 1.5px solid rgba(255,255,255,0.65); flex-shrink: 0;
   }
 
   .busy-pill {
-    position: absolute; top: 62px; left: 50%; transform: translateX(-50%);
+    position: absolute; top: 58px; left: 50%; transform: translateX(-50%);
     z-index: 25;
     background: rgba(15, 23, 42, 0.94);
     border: 1.5px solid #fb923c;
     border-radius: 999px;
     padding: 7px 16px;
-    font-size: 12.5px; font-weight: 800; color: #ffedd5;
+    font-size: 12px; font-weight: 800; color: #ffedd5;
     display: none; align-items: center; gap: 9px;
     box-shadow: 0 10px 28px rgba(0,0,0,0.7);
     white-space: nowrap;
@@ -272,53 +323,16 @@
   .drop-veil.active { display: flex; }
 
   .toast {
-    position: fixed; bottom: 68px; left: 50%; transform: translateX(-50%);
+    position: fixed; bottom: 62px; left: 50%; transform: translateX(-50%);
     background: #0f172a; color: #fff; border: 1.5px solid var(--accent);
-    padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 800;
+    padding: 8px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
     z-index: 250; opacity: 0; pointer-events: none; transition: opacity 0.18s;
     box-shadow: 0 10px 30px rgba(0,0,0,0.75); white-space: nowrap;
   }
   .toast.show { opacity: 1; }
 
-
-  .btn-back-studio {
-    background: rgba(56, 189, 248, 0.14);
-    border-color: #38bdf8;
-    color: #e0f2fe;
-    padding: 8px 12px;
-  }
-  .btn-back-studio:hover:not(:disabled) {
-    background: rgba(56, 189, 248, 0.26);
-    border-color: #7dd3fc;
-  }
-  .btn-canvas-grab {
-    background: rgba(168, 85, 247, 0.18);
-    border-color: #c084fc;
-    color: #f3e8ff;
-  }
-  .btn-canvas-grab:hover:not(:disabled) {
-    background: rgba(168, 85, 247, 0.3);
-  }
-  .btn-append {
-    background: rgba(16, 185, 129, 0.16);
-    border-color: #34d399;
-    color: #d1fae5;
-  }
-  .btn-append:hover:not(:disabled) {
-    background: rgba(16, 185, 129, 0.28);
-  }
-  .sync-pill-wrap {
-    display: inline-flex; align-items: center; gap: 5px;
-    background: var(--bg-app); border: 1px solid var(--border);
-    border-radius: 10px; padding: 5px 9px; font-size: 11.5px; color: var(--muted);
-  }
-  .sync-pill-input {
-    background: transparent; border: none; color: #bae6fd;
-    font-weight: 800; font-size: 12px; width: 72px; outline: none;
-  }
-
   @media (max-width: 860px) {
-    .topbar { padding: 8px 10px; justify-content: center; }
+    .topbar { padding: 6px 8px; justify-content: center; }
     .brand { width: 100%; justify-content: space-between; }
     .center-controls { width: 100%; justify-content: center; }
     .action-cluster { width: 100%; justify-content: center; }
@@ -338,25 +352,31 @@
 <div class="app-shell">
   <header class="topbar">
     <div class="brand">
-      <button class="btn btn-back-studio" id="backToOurLightBtn" title="Return to ourLight Laser Studio">← ourLight</button>
-      <div style="display:flex;align-items:center;gap:9px;">
-        <img src="data:image/jpeg;base64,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" alt="ourLight 3D" style="width:36px;height:36px;border-radius:10px;border:1.5px solid #38bdf8;box-shadow:0 0 14px rgba(56,189,248,0.4);object-fit:cover;" />
+      <button class="btn btn-back-studio" id="backToStudioBtn" title="Return to ourBeam Laser Studio">← ourBeam</button>
+      <div style="display:flex;align-items:center;gap:7px;">
+        <img src="data:image/jpeg;base64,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" alt="ourBeam 3D" style="width:32px;height:32px;border-radius:9px;border:1.5px solid #38bdf8;box-shadow:0 0 12px rgba(56,189,248,0.4);object-fit:cover;" />
         <div>
-          <div class="brand-name">ourLight <span style="color:#fb923c;">3D</span></div>
-          <div class="brand-tag" id="aiReadyTag">Auto Trim &amp; Cool-Step 3D</div>
+          <div class="brand-name">ourBeam <span style="color:#fb923c;">3D</span></div>
+          <div class="brand-tag" id="aiReadyTag">3D Relief + Visual Detail</div>
         </div>
       </div>
-      <button class="btn btn-upload" id="uploadTopBtn">📸 Upload Picture</button>
-      <button class="btn btn-canvas-grab" id="grabCanvasImgBtn" style="display:none;" title="Sculpt the picture currently on your ourLight canvas!">🖼️ Use Canvas Photo</button>
-      <button class="btn" id="rotate90Btn" style="display:none;padding:9px 11px;" title="Rotate picture 90° before solving 3D perspective">↻ Turn</button>
-      <button class="btn btn-trimmed-on" id="trimToggleBtn" style="display:none;padding:9px 11px;" title="Outer wall/carpet border was trimmed automatically — tap to switch between Trimmed and Full Photo">✂️ Border Trimmed</button>
+      <button class="btn btn-upload" id="uploadTopBtn">📸 Upload</button>
+      <button class="btn btn-canvas-grab" id="grabCanvasImgBtn" style="display:none;" title="Sculpt the picture currently on your ourBeam canvas!">🖼️ Canvas Photo</button>
+      <button class="btn" id="rotate90Btn" style="display:none;padding:7px 9px;" title="Rotate picture 90° before solving 3D perspective">↻ Turn</button>
+      <button class="btn btn-trimmed-on" id="trimToggleBtn" style="display:none;padding:7px 9px;" title="Outer wall/carpet border was trimmed automatically — tap to switch between Trimmed and Full Photo">✂️ Trimmed</button>
       <input type="file" id="fileInput" accept="image/*,.heic,.heif" style="display:none;" />
     </div>
 
     <div class="center-controls">
-      <div class="mode-switch" role="group" aria-label="Carve Style">
-        <button class="mode-btn active" id="btnSculpted">🗿 Sculpted</button>
-        <button class="mode-btn" id="btnInverted">🥣 Inverted</button>
+      <div class="mode-switch" role="group" aria-label="3D Relief Direction">
+        <button class="mode-btn active" id="btnSculpted" title="Raised 3D Relief: Foreground pops outward, distant sky/background recesses">🗿 Raised 3D</button>
+        <button class="mode-btn" id="btnInverted" title="Inverted Hollow 3D: Subject carves inward like an intaglio dish/mold">🥣 Inverted 3D</button>
+      </div>
+
+      <div class="mode-switch" role="group" aria-label="Relief + Detail Balance">
+        <button class="mode-btn blend-active" data-blend="both" title="Both: Smooth physical 3D carved relief (Depths 1–4) + crisp facial, hair &amp; shading detail on top (Depth 5)">⚡ Both</button>
+        <button class="mode-btn" data-blend="relief" title="Pure 3D Relief: Deep physical 3D contours with light structural outlines only">🗿 Relief</button>
+        <button class="mode-btn" data-blend="visual" title="Visual Pop: Gentle 3D cushion + rich high-contrast woodburn detail">🎨 Visual</button>
       </div>
 
       <div class="mat-strip" id="materialStrip">
@@ -369,25 +389,25 @@
     </div>
 
     <div class="action-cluster">
-      <span class="sync-pill-wrap" id="standaloneSyncWrap" title="Shared Cloud Sync word with ourLight">
+      <span class="sync-pill-wrap" id="standaloneSyncWrap" title="Shared Cloud Sync word with ourBeam">
         <span>☁️</span>
         <input id="syncRoom3dInput" class="sync-pill-input" value="drdirt" aria-label="Sync Word" />
       </span>
-      <button class="btn" id="saveColorPngBtn" disabled title="Save the 5-color ourLight template image">🎨 Color PNG</button>
-      <button class="btn" id="downloadJsonFallbackBtn" disabled title="Download .ourlight.json project file">⬇ File</button>
-      <button class="btn btn-append" id="appendOurLightBtn" disabled title="Add these 5 3D layers onto your current ourLight canvas without clearing other items">➕ Add to Canvas</button>
-      <button class="btn btn-export" id="sendOurLightBtn" disabled title="Send all 5 3D layers &amp; speeds straight to ourLight!">⚡ Send to ourLight</button>
+      <button class="btn" id="saveColorPngBtn" disabled title="Save the 5-color ourBeam template image">🎨 PNG</button>
+      <button class="btn" id="downloadJsonFallbackBtn" disabled title="Download .ourbeam.json project file">⬇ File</button>
+      <button class="btn btn-append" id="appendStudioBtn" disabled title="Add these 5 3D layers onto your current ourBeam canvas without clearing other items">➕ Add</button>
+      <button class="btn btn-export" id="sendStudioBtn" disabled title="Send all 5 3D layers &amp; tuned speeds straight to ourBeam!">⚡ Send to ourBeam</button>
     </div>
   </header>
 
   <main class="stage">
     <div class="upload-hero" id="uploadHeroCard">
       <div class="hero-orb">📸</div>
-      <div class="hero-title">Upload a Picture for ourLight 3D</div>
+      <div class="hero-title">Upload a Picture for ourBeam 3D</div>
       <div class="hero-sub">
-        Prints on carpet or paintings on walls trim &amp; straighten automatically. Pick <strong>Sculpted</strong> or <strong>Inverted</strong>—your <strong>ourLight</strong> 3D layers build automatically and beam straight to your canvas in 1 tap.
+        Builds <strong>Both</strong> at once: smooth rounded <strong>3D Relief</strong> (Depths 1–4) without hollowing out dark hair or rocks, plus a crisp <strong>Visual Detail</strong> pass (Depth 5) for faces, eyes, waves &amp; shading.
       </div>
-      <button type="button" class="btn btn-canvas-grab" id="heroGrabCanvasBtn" style="display:none;margin-top:4px;">🖼️ Sculpt Current ourLight Canvas Picture</button>
+      <button type="button" class="btn btn-canvas-grab" id="heroGrabCanvasBtn" style="display:none;margin-top:4px;">🖼️ Sculpt Current ourBeam Canvas Picture</button>
     </div>
 
     <div class="busy-pill" id="busyPill">
@@ -396,21 +416,24 @@
     </div>
 
     <div class="view-pill-bar" id="viewPillBar">
-      <button class="view-btn active" data-view="ourlight">🎨 ourLight Color Template</button>
-      <button class="view-btn" data-view="3d">🪵 Spin 3D Carving</button>
+      <button class="view-btn" data-view="ourbeam">🎨 Color Layers</button>
+      <button class="view-btn active" data-view="3d">🪵 Spin 3D Carving</button>
       <button class="view-btn" data-view="orig">🖼️ Original</button>
+      <span class="view-sep"></span>
+      <button class="view-btn invert-pill" id="stageInvert3dBtn" title="Flip the 3D wood relief between Raised (outward) and Inverted (hollow inward)">⇄ Invert 3D: Raised 🗿</button>
+      <button class="view-btn shade-pill" id="stageFlipShadeBtn" title="Flip light/dark visual shading tones independently of 3D height">◐ Flip Shading</button>
     </div>
 
     <div id="threeStage"></div>
     <canvas id="templateCanvas" width="680" height="680"></canvas>
 
     <div class="color-footer" id="colorFooter">
-      <span class="c-chip"><span class="c-dot" style="background:#f8f0e0;"></span>High Peak</span>
-      <span class="c-chip"><span class="c-dot" style="background:#0284c7;"></span>Depth 1</span>
-      <span class="c-chip"><span class="c-dot" style="background:#16a34a;"></span>Depth 2</span>
-      <span class="c-chip"><span class="c-dot" style="background:#d97706;"></span>Depth 3</span>
-      <span class="c-chip"><span class="c-dot" style="background:#dc2626;"></span>Depth 4</span>
-      <span class="c-chip"><span class="c-dot" style="background:#7c3aed;"></span>Depth 5</span>
+      <span class="c-chip"><span class="c-dot" style="background:#f8f0e0;"></span>High Peak (Raw Wood)</span>
+      <span class="c-chip"><span class="c-dot" style="background:#0284c7;"></span>D1 Shallow 3D</span>
+      <span class="c-chip"><span class="c-dot" style="background:#16a34a;"></span>D2 Mid 3D</span>
+      <span class="c-chip"><span class="c-dot" style="background:#d97706;"></span>D3 Deep 3D</span>
+      <span class="c-chip"><span class="c-dot" style="background:#dc2626;"></span>D4 Background Recess</span>
+      <span class="c-chip"><span class="c-dot" style="background:#7c3aed;"></span>D5 Crisp Visual Detail</span>
     </div>
   </main>
 </div>
@@ -428,7 +451,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
-const OURLIGHT_PALETTE = [
+const OURBEAM_PALETTE = [
   { id: 0, hex: "#f8f0e0", rgb: [248, 240, 224] },
   { id: 1, hex: "#0284c7", rgb: [2, 132, 199] },
   { id: 2, hex: "#16a34a", rgb: [22, 163, 74] },
@@ -437,91 +460,101 @@ const OURLIGHT_PALETTE = [
   { id: 5, hex: "#7c3aed", rgb: [124, 58, 237] }
 ];
 
+/* ============================================================================
+   DUAL-ENGINE MATERIAL RECIPES:
+   - Depths 1–4 = Cumulative Cool-Step Physical 3D Relief Carving (Smooth Rounded Depth)
+   - Depth 5    = 12 LPM Crisp Visual Pop & Fine Facial/Hair/Edge Detail Kiss on Top!
+   ============================================================================ */
 const AUTO_MATERIALS = {
   basswood: {
-    ourLightPreset: "pencil",
+    studioPreset: "pencil",
     targetLongSideMm: 85,
-    reliefMm: 0.95,
+    reliefMm: 0.92,
     cumulative: true,
     breathableBg: true,
-    woodHex: 0xe4bf96,
-    burnHex: 0x422613,
+    woodHex: 0xe7c49a,
+    carveTanHex: 0xb98552,
+    burnHex: 0x3b1f0e,
     depths: [
-      { id: 1, name: "Depth 1", label: "Light Shade",       color: "#0284c7", mode: "fill", speed: 2250, power: 16, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 2, name: "Depth 2", label: "Standard Engrave",  color: "#16a34a", mode: "fill", speed: 2000, power: 20, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 3, name: "Depth 3", label: "Medium Carve",      color: "#d97706", mode: "fill", speed: 1800, power: 24, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 4, name: "Depth 4", label: "Deep 3D Carve",     color: "#dc2626", mode: "fill", speed: 1600, power: 28, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 5, name: "Depth 5", label: "Background Recess", color: "#7c3aed", mode: "fill", speed: 1450, power: 32, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 6, name: "Depth 6", label: "Cut Through",       color: "#111827", mode: "line", speed: 160,  power: 95, passes: 3, lpm: 10, laserCmd: "M3" }
+      { id: 1, name: "Depth 1", label: "Shallow 3D Slope",    color: "#0284c7", mode: "fill", speed: 1950, power: 22, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 2, name: "Depth 2", label: "Mid 3D Contour",      color: "#16a34a", mode: "fill", speed: 1750, power: 27, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 3, name: "Depth 3", label: "Deep 3D Relief",      color: "#d97706", mode: "fill", speed: 1550, power: 33, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 4, name: "Depth 4", label: "Background Recess",   color: "#dc2626", mode: "fill", speed: 1400, power: 38, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 5, name: "Depth 5", label: "Crisp Visual Detail", color: "#7c3aed", mode: "fill", speed: 1750, power: 34, passes: 1, lpm: 12, laserCmd: "M4" },
+      { id: 6, name: "Depth 6", label: "Cut Through",         color: "#111827", mode: "line", speed: 160,  power: 95, passes: 3, lpm: 10, laserCmd: "M3" }
     ]
   },
   hardwood: {
-    ourLightPreset: "hardwood",
+    studioPreset: "hardwood",
     targetLongSideMm: 85,
     reliefMm: 0.85,
     cumulative: true,
     breathableBg: true,
-    woodHex: 0xc89361,
-    burnHex: 0x2c170a,
+    woodHex: 0xcd9865,
+    carveTanHex: 0x9b6639,
+    burnHex: 0x2a1408,
     depths: [
-      { id: 1, name: "Depth 1", label: "Light Shade",       color: "#0284c7", mode: "fill", speed: 2050, power: 19, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 2, name: "Depth 2", label: "Standard Engrave",  color: "#16a34a", mode: "fill", speed: 1850, power: 24, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 3, name: "Depth 3", label: "Medium Carve",      color: "#d97706", mode: "fill", speed: 1650, power: 28, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 4, name: "Depth 4", label: "Deep 3D Carve",     color: "#dc2626", mode: "fill", speed: 1480, power: 33, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 5, name: "Depth 5", label: "Background Recess", color: "#7c3aed", mode: "fill", speed: 1320, power: 37, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 6, name: "Depth 6", label: "Cut Through",       color: "#111827", mode: "line", speed: 140,  power: 98, passes: 4, lpm: 10, laserCmd: "M3" }
+      { id: 1, name: "Depth 1", label: "Shallow 3D Slope",    color: "#0284c7", mode: "fill", speed: 1750, power: 26, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 2, name: "Depth 2", label: "Mid 3D Contour",      color: "#16a34a", mode: "fill", speed: 1580, power: 32, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 3, name: "Depth 3", label: "Deep 3D Relief",      color: "#d97706", mode: "fill", speed: 1420, power: 38, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 4, name: "Depth 4", label: "Background Recess",   color: "#dc2626", mode: "fill", speed: 1280, power: 44, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 5, name: "Depth 5", label: "Crisp Visual Detail", color: "#7c3aed", mode: "fill", speed: 1550, power: 40, passes: 1, lpm: 12, laserCmd: "M4" },
+      { id: 6, name: "Depth 6", label: "Cut Through",         color: "#111827", mode: "line", speed: 140,  power: 98, passes: 4, lpm: 10, laserCmd: "M3" }
     ]
   },
   pencil: {
-    ourLightPreset: "pencil",
+    studioPreset: "pencil",
     targetShortSideMm: 8,
     targetLongSideMm: 28,
     reliefMm: 0.45,
     cumulative: true,
     breathableBg: true,
     woodHex: 0xebd2b5,
-    burnHex: 0x462814,
+    carveTanHex: 0xc19365,
+    burnHex: 0x412310,
     depths: [
-      { id: 1, name: "Depth 1", label: "Light Shade",       color: "#0284c7", mode: "fill", speed: 2450, power: 14, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 2, name: "Depth 2", label: "Standard Engrave",  color: "#16a34a", mode: "fill", speed: 2250, power: 17, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 3, name: "Depth 3", label: "Medium Carve",      color: "#d97706", mode: "fill", speed: 2050, power: 20, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 4, name: "Depth 4", label: "Deep 3D Carve",     color: "#dc2626", mode: "fill", speed: 1850, power: 23, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 5, name: "Depth 5", label: "Background Recess", color: "#7c3aed", mode: "fill", speed: 1650, power: 26, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 6, name: "Depth 6", label: "Cut Through",       color: "#111827", mode: "line", speed: 180,  power: 92, passes: 2, lpm: 10, laserCmd: "M3" }
+      { id: 1, name: "Depth 1", label: "Shallow 3D Slope",    color: "#0284c7", mode: "fill", speed: 2300, power: 16, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 2, name: "Depth 2", label: "Mid 3D Contour",      color: "#16a34a", mode: "fill", speed: 2100, power: 20, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 3, name: "Depth 3", label: "Deep 3D Relief",      color: "#d97706", mode: "fill", speed: 1900, power: 24, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 4, name: "Depth 4", label: "Background Recess",   color: "#dc2626", mode: "fill", speed: 1700, power: 28, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 5, name: "Depth 5", label: "Crisp Visual Detail", color: "#7c3aed", mode: "fill", speed: 1950, power: 28, passes: 1, lpm: 12, laserCmd: "M4" },
+      { id: 6, name: "Depth 6", label: "Cut Through",         color: "#111827", mode: "line", speed: 180,  power: 92, passes: 2, lpm: 10, laserCmd: "M3" }
     ]
   },
   slate: {
-    ourLightPreset: "slate",
+    studioPreset: "slate",
     targetLongSideMm: 90,
-    reliefMm: 0.20,
+    reliefMm: 0.22,
     cumulative: false,
     breathableBg: false,
-    woodHex: 0x232730,
-    burnHex: 0xf1f5f9,
+    woodHex: 0x22262f,
+    carveTanHex: 0x94a3b8,
+    burnHex: 0xf8fafc,
     depths: [
-      { id: 1, name: "Depth 1", label: "Soft Frost",        color: "#0284c7", mode: "fill", speed: 2400, power: 17, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 2, name: "Depth 2", label: "Light Frost",       color: "#16a34a", mode: "fill", speed: 2050, power: 25, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 3, name: "Depth 3", label: "Crisp White Etch",  color: "#d97706", mode: "fill", speed: 1700, power: 33, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 4, name: "Depth 4", label: "Bold White Etch",   color: "#dc2626", mode: "fill", speed: 1450, power: 41, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 5, name: "Depth 5", label: "Peak Bright Frost", color: "#7c3aed", mode: "fill", speed: 1250, power: 48, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 6, name: "Depth 6", label: "Border Score",      color: "#111827", mode: "line", speed: 750,  power: 55, passes: 1, lpm: 10, laserCmd: "M3" }
+      { id: 1, name: "Depth 1", label: "Soft Frost",          color: "#0284c7", mode: "fill", speed: 2400, power: 17, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 2, name: "Depth 2", label: "Mid Frost",           color: "#16a34a", mode: "fill", speed: 2050, power: 25, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 3, name: "Depth 3", label: "Crisp White Etch",    color: "#d97706", mode: "fill", speed: 1750, power: 33, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 4, name: "Depth 4", label: "Bold White Frost",    color: "#dc2626", mode: "fill", speed: 1500, power: 41, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 5, name: "Depth 5", label: "Fine Highlight Frost",color: "#7c3aed", mode: "fill", speed: 1400, power: 46, passes: 1, lpm: 12, laserCmd: "M4" },
+      { id: 6, name: "Depth 6", label: "Border Score",        color: "#111827", mode: "line", speed: 750,  power: 55, passes: 1, lpm: 10, laserCmd: "M3" }
     ]
   },
   leather: {
-    ourLightPreset: "leather",
+    studioPreset: "leather",
     targetLongSideMm: 80,
-    reliefMm: 0.65,
+    reliefMm: 0.62,
     cumulative: true,
     breathableBg: true,
-    woodHex: 0xb57f50,
-    burnHex: 0x29170b,
+    woodHex: 0xb98252,
+    carveTanHex: 0x8a5830,
+    burnHex: 0x261408,
     depths: [
-      { id: 1, name: "Depth 1", label: "Light Shade",       color: "#0284c7", mode: "fill", speed: 2350, power: 13, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 2, name: "Depth 2", label: "Standard Stamp",    color: "#16a34a", mode: "fill", speed: 2100, power: 16, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 3, name: "Depth 3", label: "Medium Stamp",      color: "#d97706", mode: "fill", speed: 1900, power: 20, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 4, name: "Depth 4", label: "Deep Stamp",        color: "#dc2626", mode: "fill", speed: 1700, power: 24, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 5, name: "Depth 5", label: "Background Recess", color: "#7c3aed", mode: "fill", speed: 1550, power: 28, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 6, name: "Depth 6", label: "Cut Through",       color: "#111827", mode: "line", speed: 280,  power: 90, passes: 2, lpm: 10, laserCmd: "M3" }
+      { id: 1, name: "Depth 1", label: "Shallow Stamp",       color: "#0284c7", mode: "fill", speed: 2250, power: 15, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 2, name: "Depth 2", label: "Mid 3D Stamp",        color: "#16a34a", mode: "fill", speed: 2000, power: 19, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 3, name: "Depth 3", label: "Deep 3D Stamp",       color: "#d97706", mode: "fill", speed: 1800, power: 24, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 4, name: "Depth 4", label: "Background Recess",   color: "#dc2626", mode: "fill", speed: 1600, power: 29, passes: 1, lpm: 10, laserCmd: "M4" },
+      { id: 5, name: "Depth 5", label: "Crisp Visual Detail", color: "#7c3aed", mode: "fill", speed: 1850, power: 27, passes: 1, lpm: 12, laserCmd: "M4" },
+      { id: 6, name: "Depth 6", label: "Cut Through",         color: "#111827", mode: "line", speed: 280,  power: 90, passes: 2, lpm: 10, laserCmd: "M3" }
     ]
   }
 };
@@ -530,10 +563,12 @@ const state = {
   hasPhoto: false,
   hasAutoTrim: false,
   useAutoTrim: true,
-  title: "3D Portrait",
-  mode: "sculpted",
+  title: "3D Carving",
+  mode: "sculpted",       // "sculpted" (Raised 3D) | "inverted" (Hollow 3D)
+  blendMode: "both",      // "both" | "relief" | "visual"
+  invertShading: false,   // Flips visual light/dark shading independently of 3D height
   material: "basswood",
-  view: "ourlight",
+  view: "3d",             // Default straight to interactive 3D Wood Carving view so user sees relief & detail right away!
   w: 680,
   h: 680,
   fullUncroppedCanvas: document.createElement("canvas"),
@@ -542,7 +577,10 @@ const state = {
   origRGBA: null,
   rawAiDepth: null,
   heightNorm: null,
-  tierMap: null,
+  meshSmoothHeight: null,
+  visualBurnNorm: null,
+  reliefTierMap: null,    // 0..4 (Physical 3D relief tiers for Depths 1..4)
+  detailBitMap: null,     // 0/1  (Crisp visual shading & fine facial/line detail for Depth 5)
   isBgPlane: null,
   alphaMask: null,
   colorTemplateCanvas: document.createElement("canvas")
@@ -556,7 +594,7 @@ function showToast(msg) {
   showToast._t = setTimeout(() => el.classList.remove("show"), 2800);
 }
 
-function setBusy(active, msg = "Building 3D template...") {
+function setBusy(active, msg = "Building 3D relief & detail layers...") {
   const pill = document.getElementById("busyPill");
   document.getElementById("busyText").textContent = msg;
   pill.classList.toggle("active", active);
@@ -845,10 +883,10 @@ function autoDetectAndRectifyPhysicalPrint(srcCanvas) {
     return null;
   }
 
-  const inT = ft ? Math.max(4.8, H * 0.019) : 0;
-  const inB = fb ? Math.max(3.6, H * 0.015) : 0;
-  const inL = fl ? Math.max(3.6, W * 0.013) : 0;
-  const inR = fr ? Math.max(3.6, W * 0.013) : 0;
+  const inT = ft ? Math.max(5.8, H * 0.024) : 0;
+  const inB = fb ? Math.max(5.2, H * 0.022) : 0;
+  const inL = fl ? Math.max(4.8, W * 0.019) : 0;
+  const inR = fr ? Math.max(4.8, W * 0.019) : 0;
 
   const yTm = ft ? ft.m + inT : 0, slT = ft ? ft.sl : 0, bowT = ft ? ft.bow : 0;
   const yBm = fb ? fb.m - inB : H - 1, slB = fb ? fb.sl : 0, bowB = fb ? fb.bow : 0;
@@ -1136,6 +1174,12 @@ function fastFallbackPerspective(rgba, w, h) {
   return out;
 }
 
+
+/* ============================================================================
+   3. DUAL-ENGINE "BOTH" SOLVER:
+      - Map A (Depths 1–4): Smooth Rounded 3D Physical Relief (never hollows out dark hair/eyes/rocks!)
+      - Map B (Depth 5):    Crisp Visual Shading & Fine Facial/Hair/Rock Detail Etch!
+   ============================================================================ */
 function buildAuto3dTemplate() {
   if (!state.hasPhoto || !state.origRGBA || !state.rawAiDepth) return;
   const { w, h, origRGBA, rawAiDepth } = state;
@@ -1146,16 +1190,25 @@ function buildAuto3dTemplate() {
   state.alphaMask = mask;
 
   const { rawLum, deLit, rgOpp, byOpp } = autoDeLightAndChroma(origRGBA, w, h);
-  const edgeDepth = guidedFilter(rawLum, rawAiDepth, w, h, 5, 0.002);
+
+  // 1. Edge-aligned AI perspective depth, then cushioned with a 2-pass organic dome filter
+  //    so brushstrokes & hair strands NEVER turn into jagged sandstone cliffs or hollow trenches!
+  const guidedDepth = guidedFilter(rawLum, rawAiDepth, w, h, 7, 0.0045);
+  const domePass1 = boxMean(guidedDepth, w, h, Math.max(3, Math.round(Math.min(w, h) * 0.012)));
+  const smoothAiDepth = boxMean(domePass1, w, h, Math.max(2, Math.round(Math.min(w, h) * 0.007)));
 
   const taperedDepth = new Float32Array(N);
   for (let y = 0; y < h; y++) {
     const ny = (y / Math.max(1, h - 1)) * 2 - 1;
     for (let x = 0; x < w; x++) {
       const nx = (x / Math.max(1, w - 1)) * 2 - 1;
-      const lowerCorner = Math.max(0, ny - 0.18) * (0.45 + 0.55 * nx * nx);
+      // Gentle lower-corner vignette + outer 2.5% corner bezel guard
+      const lowerCorner = Math.max(0, ny - 0.22) * (0.35 + 0.50 * nx * nx);
+      const edgeDistX = Math.min(x, w - 1 - x) / Math.max(1, w);
+      const edgeDistY = Math.min(y, h - 1 - y) / Math.max(1, h);
+      const cornerBezel = (edgeDistX < 0.03 && edgeDistY < 0.06) ? 0.14 : 0;
       const p = y * w + x;
-      taperedDepth[p] = edgeDepth[p] * (1 - 0.28 * lowerCorner);
+      taperedDepth[p] = smoothAiDepth[p] * (1 - 0.20 * lowerCorner - cornerBezel);
     }
   }
 
@@ -1169,13 +1222,13 @@ function buildAuto3dTemplate() {
       if (!mask[p]) continue;
       const nx = x / w;
       if (ny < 0.06 || (ny < 0.45 && (nx < 0.06 || nx > 0.94))) borderSamples.push(taperedDepth[p]);
-      if (ny >= 0.15 && ny <= 0.75 && nx >= 0.22 && nx <= 0.78) centerSamples.push(taperedDepth[p]);
+      if (ny >= 0.15 && ny <= 0.78 && nx >= 0.20 && nx <= 0.80) centerSamples.push(taperedDepth[p]);
     }
   }
   const borderMed = computePercentile(borderSamples, 0.50);
   const centerMed = computePercentile(centerSamples, 0.55);
-  const hasBgPlane = (centerMed - borderMed) > 0.18;
-  const bgCutoff = hasBgPlane ? Math.min(otsuVal * 0.92, (borderMed + centerMed) * 0.46) : -1.0;
+  const hasBgPlane = (centerMed - borderMed) > 0.16;
+  const bgCutoff = hasBgPlane ? Math.min(otsuVal * 0.92, (borderMed + centerMed) * 0.45) : -1.0;
 
   const isFg = new Uint8Array(N);
   const isBgPlane = new Uint8Array(N);
@@ -1197,82 +1250,113 @@ function buildAuto3dTemplate() {
   }
   state.isBgPlane = isBgPlane;
 
-  const broadSmooth = guidedFilter(deLit, deLit, w, h, 16, 0.018);
-  const macroSmooth = boxMean(broadSmooth, w, h, 26);
-  const fineSmooth2 = boxMean(deLit, w, h, 2);
-  const razorSmooth1 = boxMean(deLit, w, h, 1);
+  // Multi-scale smoothers for non-inverting 3D cushion AND crisp visual detail extraction
+  const softForm = boxMean(deLit, w, h, 6);
+  const broadForm = boxMean(softForm, w, h, 20);
+  const fineBlur2 = boxMean(deLit, w, h, 2);
+  const fineBlur5 = boxMean(deLit, w, h, 5);
   const rgSmooth = boxMean(rgOpp, w, h, 2);
   const bySmooth = boxMean(byOpp, w, h, 2);
 
-  const fgLo = computePercentile(fgDepthList, 0.04);
-  const fgHi = Math.max(fgLo + 0.10, computePercentile(fgDepthList, 0.992));
+  const dLo = computePercentile(fgDepthList, 0.03);
+  const dHi = Math.max(dLo + 0.10, computePercentile(fgDepthList, 0.992));
 
-  const rawSculpt = new Float32Array(N);
-  const fgSculptVals = [];
+  const rawRelief = new Float32Array(N);
+  const allReliefVals = [];
 
   for (let p = 0; p < N; p++) {
     if (!mask[p]) continue;
-    const fgDome = Math.pow(Math.max(0, Math.min(1, (taperedDepth[p] - fgLo) / (fgHi - fgLo))), 0.88);
-    const meso = broadSmooth[p] - macroSmooth[p];
-    const mid = deLit[p] - broadSmooth[p];
-    const fine2 = deLit[p] - fineSmooth2[p];
-    const razor1 = deLit[p] - razorSmooth1[p];
-    const chromaEdge = Math.hypot(rgOpp[p] - rgSmooth[p], byOpp[p] - bySmooth[p]);
+    // Smooth macro 3D height across BOTH foreground and background (continuous bas-relief, no hard cliff drop!)
+    const normD = Math.max(0, Math.min(1, (taperedDepth[p] - (hasBgPlane ? bgCutoff * 0.55 : dLo)) / Math.max(0.12, dHi - (hasBgPlane ? bgCutoff * 0.55 : dLo))));
+    const smoothDome = Math.pow(normD, 0.86);
 
-    const broadDarkGuard = 0.38 + 0.62 * broadSmooth[p];
-    const guardedMid = mid < 0 ? Math.max(-0.14, mid * broadDarkGuard) : Math.min(0.20, mid);
-    const sharpFine = Math.max(-0.36, Math.min(0.28, razor1 * 1.45 + fine2 * 1.65)) - Math.min(0.12, chromaEdge * 0.45);
+    // NON-INVERTING rounded form cushion: gently lifts convex mid/light volumes (cheeks, shoulders, wave swells)
+    // while clamping negative values so dark hair, dark eyes, & black lava rocks NEVER carve hollow trenches!
+    const localSwell = Math.max(-0.03, Math.min(0.22, softForm[p] - broadForm[p]));
+    const positiveCushion = localSwell > 0 ? localSwell * 0.52 : localSwell * 0.10;
 
-    const sc = fgDome * 0.66 + meso * 0.55 + guardedMid * 0.42 + sharpFine * 0.52;
-    rawSculpt[p] = sc;
-    if (isFg[p]) fgSculptVals.push(sc);
+    const rVal = smoothDome * 0.86 + positiveCushion;
+    rawRelief[p] = rVal;
+    allReliefVals.push(rVal);
   }
 
-  const sLo = computePercentile(fgSculptVals, 0.012);
-  const sHi = Math.max(sLo + 1e-4, computePercentile(fgSculptVals, 0.992));
-
-  const cdfHist = new Int32Array(512);
-  let fgTotal = 0;
-  for (let i = 0; i < fgSculptVals.length; i++) {
-    const b = Math.max(0, Math.min(511, Math.round(((fgSculptVals[i] - sLo) / (sHi - sLo)) * 511)));
-    cdfHist[b]++;
-    fgTotal++;
-  }
-  const cdfLut = new Float32Array(512);
-  let runAcc = 0;
-  for (let b = 0; b < 512; b++) {
-    runAcc += cdfHist[b];
-    cdfLut[b] = runAcc / Math.max(1, fgTotal);
-  }
+  // Final light polish on rawRelief so 3D surface feels hand-sanded and organic
+  const polishedRelief = boxMean(rawRelief, w, h, 2);
+  const rLo = computePercentile(allReliefVals, 0.02);
+  const rHi = Math.max(rLo + 1e-4, computePercentile(allReliefVals, 0.99));
 
   const heightNorm = new Float32Array(N);
+  const visualBurnNorm = new Float32Array(N);
+  const reliefBurnBuf = new Float32Array(N);
+  const detailBurnBuf = new Float32Array(N);
+
   const isSlate = state.material === "slate";
-  const burnBuf = new Float32Array(N);
+  const isInverted3d = state.mode === "inverted";
+  const flipShade = Boolean(state.invertShading);
+  const blend = state.blendMode || "both"; // "both" | "relief" | "visual"
+
+  // Relief depth strength multiplier by blendMode
+  const reliefStrength = blend === "visual" ? 0.58 : 1.0;
 
   for (let p = 0; p < N; p++) {
     if (!mask[p]) continue;
-    let hn;
-    if (isFg[p]) {
-      const lin = Math.max(0, Math.min(1, (rawSculpt[p] - sLo) / (sHi - sLo)));
-      const eq = cdfLut[Math.max(0, Math.min(511, Math.round(lin * 511)))];
-      hn = 0.13 + 0.87 * (0.65 * lin + 0.35 * eq);
-    } else {
-      hn = 0.03;
-    }
-    if (state.mode === "inverted") hn = 1.0 - hn;
+
+    // A. Physical 3D Height (0 = deepest carved recess, 1 = highest uncarved wood peak)
+    let hn = Math.max(0, Math.min(1, (polishedRelief[p] - rLo) / (rHi - rLo)));
+    // Mild S-curve for smooth sculptural rounding
+    hn = hn * hn * (3 - 2 * hn);
+    if (isInverted3d) hn = 1.0 - hn;
     heightNorm[p] = hn;
 
-    if (isSlate) {
-      burnBuf[p] = hn * 5.0;
-    } else if (state.mode === "sculpted") {
-      burnBuf[p] = isFg[p] ? ((1.0 - (hn - 0.13) / 0.87) * 4.35) : 4.92;
-    } else {
-      burnBuf[p] = (1.0 - hn) * 4.92;
-    }
-  }
-  state.heightNorm = heightNorm;
+    // B. True Visual Shading & Fine Feature Detail (eyes, lips, hair strands, dark rocks, flowers, wave foam)
+    const baseTone = flipShade ? rawLum[p] : (1.0 - rawLum[p]); // 1 = dark pigment (hair/eyes/lava rock), 0 = bright white (flowers/foam)
+    const darkMicroEdge = flipShade
+      ? Math.max(0, rawLum[p] - fineBlur2[p]) * 2.4 + Math.max(0, fineBlur2[p] - fineBlur5[p]) * 1.5
+      : Math.max(0, fineBlur2[p] - rawLum[p]) * 2.4 + Math.max(0, fineBlur5[p] - fineBlur2[p]) * 1.5;
+    const chromaBoundary = Math.hypot(rgOpp[p] - rgSmooth[p], byOpp[p] - bySmooth[p]) * 0.95;
 
-  const tierMap = new Uint8Array(N);
+    let vDetail;
+    if (isSlate) {
+      // On Dark Slate, laser frosting turns stone BRIGHT WHITE -> frost bright highlights & crisp edges!
+      const slateBright = flipShade ? (1.0 - rawLum[p]) : rawLum[p];
+      const slateEdge = Math.abs(deLit[p] - fineBlur2[p]) * 2.1 + chromaBoundary * 0.7;
+      vDetail = Math.max(0, Math.min(1, slateBright * 0.72 + slateEdge * 0.65 - 0.14));
+    } else if (blend === "relief") {
+      // Pure 3D Relief mode: etch only crisp facial/structural edge lines (eyes, lips, hair outlines) on Depth 5
+      vDetail = Math.max(0, Math.min(1, darkMicroEdge * 1.45 + chromaBoundary * 0.75 - 0.08));
+    } else if (blend === "visual") {
+      // Visual Pop mode: rich full-range woodburn contrast + razor micro-detail
+      vDetail = Math.max(0, Math.min(1, Math.pow(baseTone, 1.05) * 0.78 + darkMicroEdge * 1.15 + chromaBoundary * 0.40 - 0.08));
+    } else {
+      // BOTH (Default!): Balanced dark-feature shading (black hair, eyes, dark lava rock) + razor facial/line detail,
+      // while keeping mid-light skin, sunset sky, white flowers & wave foam bright and clean!
+      const richDark = Math.max(0, (baseTone - 0.24) / 0.76);
+      vDetail = Math.max(0, Math.min(1, Math.pow(richDark, 1.12) * 0.68 + darkMicroEdge * 1.35 + chromaBoundary * 0.48));
+    }
+
+    // Protect bright white highlights (flowers, sea foam, eye catchlights) from muddy dither dots unless edges
+    if (!isSlate && !flipShade && rawLum[p] > 0.83 && darkMicroEdge < 0.07) {
+      vDetail *= 0.15;
+    }
+
+    visualBurnNorm[p] = vDetail;
+
+    // Relief burn tiers 0..4 (Depths 1..4)
+    if (isSlate) {
+      reliefBurnBuf[p] = hn * 3.8 * reliefStrength;
+    } else {
+      reliefBurnBuf[p] = (1.0 - hn) * 3.92 * reliefStrength;
+    }
+    detailBurnBuf[p] = vDetail;
+  }
+
+  state.heightNorm = heightNorm;
+  state.meshSmoothHeight = boxMean(heightNorm, w, h, 1);
+  state.visualBurnNorm = visualBurnNorm;
+
+  // Jarvis 12-neighbor dithering for BOTH smooth relief ramps (0..4) AND razor visual detail (Depth 5)
+  const reliefTierMap = new Uint8Array(N);
+  const detailBitMap = new Uint8Array(N);
   state.colorTemplateCanvas.width = w;
   state.colorTemplateCanvas.height = h;
   const ctx = state.colorTemplateCanvas.getContext("2d");
@@ -1284,6 +1368,9 @@ function buildAuto3dTemplate() {
     [-2, 2, 1/48], [-1, 2, 3/48], [0, 2, 5/48], [1, 2, 3/48], [2, 2, 1/48]
   ];
 
+  const rWork = Float32Array.from(reliefBurnBuf);
+  const dWork = Float32Array.from(detailBurnBuf);
+
   for (let y = 0; y < h; y++) {
     const serp = (y & 1) === 1;
     const xStart = serp ? (w - 1) : 0;
@@ -1294,27 +1381,39 @@ function buildAuto3dTemplate() {
       const p = y * w + x;
       const i4 = p * 4;
       if (!mask[p]) {
-        tierMap[p] = 255;
+        reliefTierMap[p] = 255;
+        detailBitMap[p] = 0;
         imgD.data[i4 + 3] = 0;
         continue;
       }
 
-      const rawVal = Math.max(0, Math.min(5, burnBuf[p]));
-      const tier = Math.max(0, Math.min(5, Math.round(rawVal)));
-      tierMap[p] = tier;
+      // 1. Dither Physical 3D Relief Tier (0..4)
+      const rRaw = Math.max(0, Math.min(4, rWork[p]));
+      const rTier = Math.max(0, Math.min(4, Math.round(rRaw)));
+      reliefTierMap[p] = rTier;
+      const rErr = (rRaw - rTier) * 0.62;
 
-      const err = (rawVal - tier) * 0.74;
-      if (Math.abs(err) > 0.008) {
-        for (let k = 0; k < 12; k++) {
-          const nx = x + (serp ? -jKernel[k][0] : jKernel[k][0]);
-          const ny = y + jKernel[k][1];
-          if (nx >= 0 && nx < w && ny < h && mask[ny * w + nx]) {
-            burnBuf[ny * w + nx] += err * jKernel[k][2];
+      // 2. Dither Crisp Visual Detail Pass (Depth 5: 0 or 1)
+      const dRaw = Math.max(0, Math.min(1, dWork[p]));
+      const dBit = dRaw >= 0.48 ? 1 : 0;
+      detailBitMap[p] = dBit;
+      const dErr = (dRaw - dBit) * 0.82;
+
+      for (let k = 0; k < 12; k++) {
+        const nx = x + (serp ? -jKernel[k][0] : jKernel[k][0]);
+        const ny = y + jKernel[k][1];
+        if (nx >= 0 && nx < w && ny < h) {
+          const np = ny * w + nx;
+          if (mask[np]) {
+            rWork[np] += rErr * jKernel[k][2];
+            dWork[np] += dErr * jKernel[k][2];
           }
         }
       }
 
-      const rgb = OURLIGHT_PALETTE[tier].rgb;
+      // Color Template Visualization: show physical 3D tiers (0..4) overlaid with Royal Purple (Depth 5) crisp visual detail!
+      const dispTier = dBit ? 5 : rTier;
+      const rgb = OURBEAM_PALETTE[dispTier].rgb;
       imgD.data[i4] = rgb[0];
       imgD.data[i4 + 1] = rgb[1];
       imgD.data[i4 + 2] = rgb[2];
@@ -1322,15 +1421,17 @@ function buildAuto3dTemplate() {
     }
   }
 
-  state.tierMap = tierMap;
+  state.reliefTierMap = reliefTierMap;
+  state.detailBitMap = detailBitMap;
   ctx.putImageData(imgD, 0, 0);
 
   rebuild3dWoodMesh();
+  syncInvertButtonsUI();
   syncActiveStageView();
 }
 
 /* ============================================================================
-   4. THREE.JS INTERACTIVE 3D WOOD CARVING PREVIEW
+   4. THREE.JS INTERACTIVE 3D WOOD CARVING PREVIEW (TRUE RELIEF + WOODBURN DETAIL)
    ============================================================================ */
 let scene, camera, renderer, controls, reliefMesh;
 
@@ -1339,34 +1440,35 @@ function initThreePreview() {
   scene = new THREE.Scene();
   scene.background = new THREE.Color(0x0b0d12);
 
-  camera = new THREE.PerspectiveCamera(35, Math.max(1, window.innerWidth) / Math.max(1, window.innerHeight - 60), 0.1, 1000);
-  camera.position.set(0, -24, 90);
+  camera = new THREE.PerspectiveCamera(34, Math.max(1, window.innerWidth) / Math.max(1, window.innerHeight - 58), 0.1, 1000);
+  camera.position.set(0, -14, 86);
 
   renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.setSize(window.innerWidth, window.innerHeight - 58);
+  renderer.setSize(window.innerWidth, window.innerHeight - 56);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
+  renderer.toneMappingExposure = 0.96;
   wrap.appendChild(renderer.domElement);
 
   controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
   controls.dampingFactor = 0.07;
-  controls.minDistance = 24;
+  controls.minDistance = 22;
   controls.maxDistance = 210;
 
-  scene.add(new THREE.AmbientLight(0xffffff, 0.50));
-  const key = new THREE.DirectionalLight(0xfff3e0, 2.15);
-  key.position.set(-48, 52, 46);
+  // Natural overhead-left shop raking light so raised 3D shapes pop outward unmistakably without washing out woodburn!
+  scene.add(new THREE.AmbientLight(0xfff8ef, 0.62));
+  const key = new THREE.DirectionalLight(0xfff4e4, 1.34);
+  key.position.set(-42, 50, 66);
   scene.add(key);
 
-  const rim = new THREE.DirectionalLight(0xfed7aa, 0.58);
-  rim.position.set(46, -36, 34);
+  const rim = new THREE.DirectionalLight(0xfed7aa, 0.34);
+  rim.position.set(44, -28, 38);
   scene.add(rim);
 
   const onResize = () => {
     const cw = wrap.clientWidth || window.innerWidth;
-    const ch = wrap.clientHeight || (window.innerHeight - 58);
+    const ch = wrap.clientHeight || (window.innerHeight - 56);
     if (cw > 20 && ch > 20) {
       camera.aspect = cw / ch;
       camera.updateProjectionMatrix();
@@ -1395,23 +1497,28 @@ function rebuild3dWoodMesh() {
     reliefMesh = null;
   }
 
-  const { w, h, heightNorm, alphaMask } = state;
-  const segW = Math.min(300, w - 1);
-  const segH = Math.min(300, h - 1);
+  const { w, h, alphaMask, visualBurnNorm } = state;
+  const hMap = state.meshSmoothHeight || state.heightNorm;
+  const segW = Math.min(340, w - 1);
+  const segH = Math.min(340, h - 1);
   const aspect = w / Math.max(1, h);
-  const planeH = 54;
+  const planeH = 52;
   const planeW = planeH * aspect;
 
   const matCfg = AUTO_MATERIALS[state.material] || AUTO_MATERIALS.basswood;
-  const zDepth = matCfg.reliefMm * 4.2;
+  const blendMult = state.blendMode === "visual" ? 0.62 : 1.0;
+  const zDepth = matCfg.reliefMm * 4.4 * blendMult;
 
   const geo = new THREE.PlaneGeometry(planeW, planeH, segW, segH);
   const pos = geo.attributes.position;
   const colors = new Float32Array(pos.count * 3);
 
   const cWood = new THREE.Color(matCfg.woodHex);
+  const cCarveTan = new THREE.Color(matCfg.carveTanHex || matCfg.woodHex);
   const cBurn = new THREE.Color(matCfg.burnHex);
   const tmp = new THREE.Color();
+
+  const isSlate = state.material === "slate";
 
   for (let i = 0; i < pos.count; i++) {
     const ix = i % (segW + 1);
@@ -1420,18 +1527,27 @@ function rebuild3dWoodMesh() {
     const py = Math.min(h - 1, Math.round((iy / segH) * (h - 1)));
     const p = py * w + px;
     const valid = alphaMask ? alphaMask[p] : 1;
-    const hn = valid ? heightNorm[p] : 0;
+    const hn = valid ? hMap[p] : 0;
 
-    pos.setZ(i, valid ? hn * zDepth : -0.4);
+    pos.setZ(i, valid ? (hn - 0.15) * zDepth : -0.8);
 
     if (!valid) {
       colors[i * 3] = 0.07; colors[i * 3 + 1] = 0.08; colors[i * 3 + 2] = 0.11;
       continue;
     }
 
-    const burnAmt = state.material === "slate" ? hn : (1.0 - hn);
-    tmp.copy(cWood).lerp(cBurn, Math.pow(burnAmt, 0.88) * 0.86);
-    const grain = state.material === "slate" ? 0 : Math.sin(py * 0.6 + Math.sin(px * 0.07) * 2.1) * 0.018;
+    const vBurn = visualBurnNorm ? visualBurnNorm[p] : 0;
+    if (isSlate) {
+      const frost = Math.min(1, hn * 0.42 + vBurn * 0.72);
+      tmp.copy(cWood).lerp(cBurn, frost);
+    } else {
+      // Warm carved wood tan in deeper 3D recesses + rich espresso woodburn where Depth 5 etches visual details!
+      const recessWarmth = Math.pow(1.0 - hn, 0.95) * 0.42 * blendMult;
+      tmp.copy(cWood).lerp(cCarveTan, recessWarmth);
+      tmp.lerp(cBurn, Math.min(0.92, Math.pow(vBurn, 0.88) * 0.88));
+    }
+
+    const grain = isSlate ? 0 : Math.sin(py * 0.55 + Math.sin(px * 0.06) * 2.2) * 0.016;
     colors[i * 3] = Math.max(0, Math.min(1, tmp.r + grain));
     colors[i * 3 + 1] = Math.max(0, Math.min(1, tmp.g + grain));
     colors[i * 3 + 2] = Math.max(0, Math.min(1, tmp.b + grain));
@@ -1442,11 +1558,29 @@ function rebuild3dWoodMesh() {
 
   reliefMesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
     vertexColors: true,
-    roughness: state.material === "slate" ? 0.58 : 0.75,
-    metalness: 0.04,
+    roughness: isSlate ? 0.60 : 0.78,
+    metalness: 0.03,
     side: THREE.DoubleSide
   }));
   scene.add(reliefMesh);
+}
+
+function syncInvertButtonsUI() {
+  const isInv = state.mode === "inverted";
+  document.getElementById("btnSculpted").classList.toggle("active", !isInv);
+  document.getElementById("btnInverted").classList.toggle("active", isInv);
+
+  const stageInv = document.getElementById("stageInvert3dBtn");
+  if (stageInv) {
+    stageInv.classList.toggle("is-inverted", isInv);
+    stageInv.textContent = isInv ? "⇄ 3D: Inverted 🥣 (Tap for Raised)" : "⇄ Invert 3D: Raised 🗿";
+  }
+
+  const stageShade = document.getElementById("stageFlipShadeBtn");
+  if (stageShade) {
+    stageShade.classList.toggle("is-flipped", Boolean(state.invertShading));
+    stageShade.textContent = state.invertShading ? "◐ Shading: Flipped" : "◐ Flip Shading";
+  }
 }
 
 function syncActiveStageView() {
@@ -1473,10 +1607,14 @@ function syncActiveStageView() {
   rotBtn.style.display = "inline-flex";
   trimBtn.style.display = state.hasAutoTrim ? "inline-flex" : "none";
   trimBtn.classList.toggle("btn-trimmed-on", state.useAutoTrim);
-  trimBtn.textContent = state.useAutoTrim ? "✂️ Border Trimmed" : "▭ Full Photo";
+  trimBtn.textContent = state.useAutoTrim ? "✂️ Trimmed" : "▭ Full Photo";
 
   pillBar.classList.add("visible");
   footer.classList.add("visible");
+
+  document.querySelectorAll("#viewPillBar .view-btn[data-view]").forEach(b => {
+    b.classList.toggle("active", b.dataset.view === state.view);
+  });
 
   if (state.view === "3d") {
     c2d.style.display = "none";
@@ -1498,10 +1636,12 @@ function syncActiveStageView() {
 }
 
 /* ============================================================================
-   5. BREATHABLE ANTI-CHAR LAYER EXPORTER FOR OURLIGHT
+   5. DUAL-ENGINE 5-LAYER EXPORTER FOR OURBEAM (WITH FULL OURLIGHT COMPATIBILITY)
+      - Layers 1–4: Cumulative Cool-Step Physical 3D Relief (with breathable anti-char pores)
+      - Layer 5:    12 LPM Crisp Visual Shading & Fine Facial/Hair/Edge Detail Kiss
    ============================================================================ */
-function buildLayerPngForOurLight(layerId, cumulative, breathableBg) {
-  const { w, h, tierMap, alphaMask, isBgPlane } = state;
+function buildLayerPngForStudio(layerId, cumulative, breathableBg) {
+  const { w, h, reliefTierMap, detailBitMap, alphaMask, isBgPlane } = state;
   const c = document.createElement("canvas");
   c.width = w; c.height = h;
   const g = c.getContext("2d");
@@ -1521,13 +1661,22 @@ function buildLayerPngForOurLight(layerId, cumulative, breathableBg) {
     for (let x = 0; x < w; x++) {
       const p = row + x;
       if (!alphaMask[p]) continue;
-      const t = tierMap[p];
-      if (t === 0 || t === 255) continue;
-      let active = cumulative ? (t >= layerId) : (t === layerId);
 
-      if (active && breathableBg && layerId >= 4 && isDeepInteriorBg(x, y)) {
-        const porePhase = layerId === 4 ? ((x & 3) === 0 && (y & 3) === 0) : (((x + 2) & 3) === 0 && ((y + 2) & 3) === 0);
-        if (porePhase) active = false;
+      let active = false;
+      if (layerId === 5) {
+        // Layer 5 is the dedicated Visual Pop & Razor Fine-Detail pass!
+        active = Boolean(detailBitMap && detailBitMap[p] === 1);
+      } else {
+        const t = reliefTierMap ? reliefTierMap[p] : 0;
+        if (t === 0 || t === 255) continue;
+        active = cumulative ? (t >= layerId) : (t === layerId);
+        // Breathable anti-char micro-pores in deep background planes on Layers 3 & 4
+        if (active && breathableBg && layerId >= 3 && isDeepInteriorBg(x, y)) {
+          const porePhase = layerId === 3
+            ? ((x & 3) === 0 && (y & 3) === 0)
+            : (((x + 2) & 3) === 0 && ((y + 2) & 3) === 0);
+          if (porePhase) active = false;
+        }
       }
 
       if (active) {
@@ -1540,8 +1689,8 @@ function buildLayerPngForOurLight(layerId, cumulative, breathableBg) {
   return c.toDataURL("image/png");
 }
 
-const OURLIGHT_CLOUD_ORIGIN = "https://ourlight.alongwithyou.app";
-const IS_EMBEDDED_IN_OURLIGHT = (window.parent && window.parent !== window) || new URLSearchParams(location.search).get("embed") === "1";
+const OURBEAM_CLOUD_ORIGIN = "https://ourbeam.alongwithyou.app";
+const IS_EMBEDDED_IN_STUDIO = (window.parent && window.parent !== window) || new URLSearchParams(location.search).get("embed") === "1";
 let pendingCanvasPhotoFromParent = null;
 
 function getSharedSyncRoom3d() {
@@ -1567,8 +1716,8 @@ function makeCompactThumbDataUrl() {
   return tc.toDataURL("image/jpeg", 0.86);
 }
 
-function buildOurLight3dProjectObject() {
-  if (!state.hasPhoto || !state.tierMap) return null;
+function buildStudio3dProjectObject() {
+  if (!state.hasPhoto || !state.reliefTierMap) return null;
   const matCfg = AUTO_MATERIALS[state.material] || AUTO_MATERIALS.basswood;
   const aspect = state.w / Math.max(1, state.h);
 
@@ -1598,17 +1747,26 @@ function buildOurLight3dProjectObject() {
   const artX = +((sheetW - artW) / 2).toFixed(2);
   const artY = +((sheetH - artH) / 2).toFixed(2);
 
+  // Clone material depths & scale Depths 1–4 gently if user picked "Visual Pop" mode
+  const tunedDepths = JSON.parse(JSON.stringify(matCfg.depths));
+  if (state.blendMode === "visual" && state.material !== "slate") {
+    for (let k = 0; k < 4; k++) {
+      tunedDepths[k].power = Math.max(10, Math.round(tunedDepths[k].power * 0.75));
+      tunedDepths[k].speed = Math.min(2800, Math.round(tunedDepths[k].speed * 1.12));
+    }
+  }
+
   const now = Date.now();
   const group3dId = `grp3d_${now}`;
   const items = [];
   for (let layerId = 1; layerId <= 5; layerId++) {
-    const dMeta = matCfg.depths[layerId - 1];
+    const dMeta = tunedDepths[layerId - 1];
     items.push({
       id: `it_3d_L${layerId}_${now}`,
       group3dId,
       type: "image",
       name: `🗿 3D ${dMeta.name} (${dMeta.label})`,
-      src: buildLayerPngForOurLight(layerId, matCfg.cumulative, matCfg.breathableBg),
+      src: buildLayerPngForStudio(layerId, matCfg.cumulative, matCfg.breathableBg),
       depth: layerId,
       imgMode: "bw",
       is3D: false,
@@ -1629,55 +1787,70 @@ function buildOurLight3dProjectObject() {
     });
   }
 
+  const dirLabel = state.mode === "inverted" ? "Inverted 3D" : "Raised 3D";
+  const blendLabel = state.blendMode === "relief" ? "Pure Relief" : (state.blendMode === "visual" ? "Visual Pop" : "Relief+Detail");
   return {
     id: `job_3d_${now}`,
-    title: `${state.title} (${state.mode === "inverted" ? "Inverted" : "Sculpted"} 3D)`,
+    title: `${state.title} (${dirLabel} • ${blendLabel})`,
     updatedAt: now,
-    materialPreset: matCfg.ourLightPreset,
+    materialPreset: matCfg.studioPreset,
     strengthMult: 1.0,
     speedMult: 1.0,
     customDepthTuned: true,
     sheetW,
     sheetH,
     crosshair: { x: +(sheetW / 2).toFixed(1), y: +(sheetH / 2).toFixed(1) },
-    depths: JSON.parse(JSON.stringify(matCfg.depths)),
+    depths: tunedDepths,
     items,
     thumb: makeCompactThumbDataUrl()
   };
 }
 
-async function sendProjectToOurLight(mode = "replace") {
-  const project = buildOurLight3dProjectObject();
+async function sendProjectToStudio(mode = "replace") {
+  const project = buildStudio3dProjectObject();
   if (!project) return;
 
-  // 1. Direct Instant Canvas Injection when opened from ourLight's built-in 🗿 3D button!
+  // 1. Embedded inside ourBeam's 🗿 3D drawer -> send both OURBEAM_3D_PROJECT & OURLIGHT_3D_PROJECT for seamless compatibility!
   if (window.parent && window.parent !== window) {
+    window.parent.postMessage({ type: "OURBEAM_3D_PROJECT", project, mode }, "*");
     window.parent.postMessage({ type: "OURLIGHT_3D_PROJECT", project, mode }, "*");
-    showToast(mode === "append" ? "➕ Added 3D relief onto ourLight canvas!" : "⚡ Sent straight to ourLight canvas!");
+    showToast(mode === "append" ? "➕ Added 3D relief + detail onto canvas!" : "⚡ Sent straight to ourBeam canvas!");
     return;
   }
 
   const room = getSharedSyncRoom3d();
-  setBusy(true, `Syncing "${project.title}" to ourLight (${room})...`);
+  setBusy(true, `Syncing "${project.title}" to ourBeam (${room})...`);
 
-  // 2. Same-browser BroadcastChannel + localStorage handoff (works offline & across open tabs!)
   let gotTabAck = false;
   try {
-    localStorage.setItem("ourlight_pending_3d_handoff", JSON.stringify({ project, mode, ts: Date.now() }));
-  } catch (_) {}
-  try {
-    const bc = new BroadcastChannel("ourlight_3d_bridge");
-    bc.onmessage = ev => {
-      if (ev.data?.type === "OURLIGHT_3D_ACK" && ev.data?.jobId === project.id) gotTabAck = true;
-    };
-    bc.postMessage({ type: "OURLIGHT_3D_PROJECT", project, mode });
-    await new Promise(r => setTimeout(r, 140));
-    bc.close();
+    const payloadStr = JSON.stringify({ project, mode, ts: Date.now() });
+    localStorage.setItem("ourbeam_pending_3d_handoff", payloadStr);
+    localStorage.setItem("ourlight_pending_3d_handoff", payloadStr);
   } catch (_) {}
 
-  // 3. Cloud Sync Push to ourLight (works both on same domain AND across separate Cloudflare apps!)
-  const sameHostHasStudio = (location.pathname.endsWith("/3d.html") || location.hostname === "localhost" || location.hostname === "127.0.0.1" || location.hostname.includes("ourlight"));
-  const apiBase = sameHostHasStudio ? "" : OURLIGHT_CLOUD_ORIGIN;
+  for (const chName of ["ourbeam_3d_bridge", "ourlight_3d_bridge"]) {
+    try {
+      const bc = new BroadcastChannel(chName);
+      bc.onmessage = ev => {
+        if ((ev.data?.type === "OURBEAM_3D_ACK" || ev.data?.type === "OURLIGHT_3D_ACK") && ev.data?.jobId === project.id) {
+          gotTabAck = true;
+        }
+      };
+      bc.postMessage({ type: "OURBEAM_3D_PROJECT", project, mode });
+      bc.postMessage({ type: "OURLIGHT_3D_PROJECT", project, mode });
+      await new Promise(r => setTimeout(r, 90));
+      bc.close();
+    } catch (_) {}
+  }
+
+  const sameHostHasStudio = (
+    location.pathname.endsWith("/3d.html") ||
+    location.hostname === "localhost" ||
+    location.hostname === "127.0.0.1" ||
+    location.hostname.includes("ourbeam") ||
+    location.hostname.includes("ourlight")
+  );
+  const apiBase = sameHostHasStudio ? "" : OURBEAM_CLOUD_ORIGIN;
   let cloudOk = false;
   try {
     const res = await fetch(`${apiBase}/api/sync/push-job?room=${encodeURIComponent(room)}`, {
@@ -1691,26 +1864,25 @@ async function sendProjectToOurLight(mode = "replace") {
 
   setBusy(false);
   if (gotTabAck) {
-    showToast("⚡ Sent straight to your open ourLight tab!");
+    showToast("⚡ Sent straight to your open ourBeam tab!");
     return;
   }
-  const studioBase = sameHostHasStudio ? "./" : `${OURLIGHT_CLOUD_ORIGIN}/`;
-  const launchUrl = `${studioBase}?autoload_job=${encodeURIComponent(project.id)}&mode=${encodeURIComponent(mode)}&room=${encodeURIComponent(room)}`;
-  window.location.href = launchUrl;
-  if (cloudOk) showToast("☁️ Synced & opening in ourLight!");
+  const studioBase = sameHostHasStudio ? "./" : `${OURBEAM_CLOUD_ORIGIN}/`;
+  window.location.href = `${studioBase}?autoload_job=${encodeURIComponent(project.id)}&mode=${encodeURIComponent(mode)}&room=${encodeURIComponent(room)}`;
+  if (cloudOk) showToast("☁️ Synced & opening in ourBeam!");
 }
 
-function downloadOurLightProjectFile() {
-  const project = buildOurLight3dProjectObject();
+function downloadStudioProjectFile() {
+  const project = buildStudio3dProjectObject();
   if (!project) return;
   const safe = state.title.replace(/[^a-z0-9_\-]+/gi, "_") || "3D_Engraving";
   const blob = new Blob([JSON.stringify(project, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `${safe}_ourLight_3D.ourlight.json`;
+  a.download = `${safe}_ourBeam_3D.ourbeam.json`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-  showToast("⬇ Saved .ourlight.json file (open anytime with 📂 Open)");
+  showToast("⬇ Saved .ourbeam.json project file (open anytime with 📂 Open)");
 }
 
 function downloadColorTemplatePng() {
@@ -1718,9 +1890,9 @@ function downloadColorTemplatePng() {
   const safe = state.title.replace(/[^a-z0-9_\-]+/gi, "_") || "3D_Engraving";
   const a = document.createElement("a");
   a.href = state.colorTemplateCanvas.toDataURL("image/png");
-  a.download = `${safe}_ourLight_Colors.png`;
+  a.download = `${safe}_ourBeam_3D_Colors.png`;
   a.click();
-  showToast("🎨 Saved 5-Color ourLight Template PNG");
+  showToast("🎨 Saved 5-Color ourBeam Template PNG");
 }
 
 /* ============================================================================
@@ -1765,7 +1937,7 @@ function syncMasterFromTrimChoice() {
 }
 
 async function solveAiDepthFromMasterCanvas() {
-  setBusy(true, "Reading 3D perspective & building cool-step layers...");
+  setBusy(true, "Solving 3D relief volume & crisp visual detail layers...");
   const w = state.masterCanvas.width;
   const h = state.masterCanvas.height;
   state.w = w;
@@ -1823,7 +1995,7 @@ async function loadUserPictureFile(file) {
   const lowName = (file.name || "").toLowerCase();
   if (!file.type.startsWith("image/") && !lowName.endsWith(".heic") && !lowName.endsWith(".heif")) return;
 
-  const cleanTitle = (file.name || "Portrait").replace(/\.[^.]+$/, "") || "Portrait";
+  const cleanTitle = (file.name || "Carving").replace(/\.[^.]+$/, "") || "Carving";
   setBusy(true, "Checking for outer photo/wall border...");
 
   try {
@@ -1851,20 +2023,17 @@ async function loadUserPictureFile(file) {
     const natW = img.naturalWidth || img.width || 560;
     const natH = img.naturalHeight || img.height || 560;
 
-    // 1. High-res working buffer (<=1400px) so auto-trimming a print inside a wide shot keeps full 680px detail
     const hiSc = Math.min(1, 1400 / Math.max(1, natW, natH));
     const hiCan = document.createElement("canvas");
     hiCan.width = Math.max(96, Math.round(natW * hiSc));
     hiCan.height = Math.max(96, Math.round(natH * hiSc));
     hiCan.getContext("2d").drawImage(img, 0, 0, hiCan.width, hiCan.height);
 
-    // 2. Store uncropped 680px fallback canvas
     const fullSc = Math.min(1, 680 / Math.max(1, natW, natH));
     state.fullUncroppedCanvas.width = Math.max(96, Math.round(natW * fullSc));
     state.fullUncroppedCanvas.height = Math.max(96, Math.round(natH * fullSc));
     state.fullUncroppedCanvas.getContext("2d").drawImage(img, 0, 0, state.fullUncroppedCanvas.width, state.fullUncroppedCanvas.height);
 
-    // 3. Run Automatic Physical Print / Wall-Canvas Border Detector & Curl Straightener
     const trimmed = autoDetectAndRectifyPhysicalPrint(hiCan);
     if (trimmed) {
       state.hasAutoTrim = true;
@@ -1879,13 +2048,13 @@ async function loadUserPictureFile(file) {
 
     syncMasterFromTrimChoice();
 
-    document.getElementById("sendOurLightBtn").disabled = false;
-    document.getElementById("appendOurLightBtn").disabled = false;
+    document.getElementById("sendStudioBtn").disabled = false;
+    document.getElementById("appendStudioBtn").disabled = false;
     document.getElementById("downloadJsonFallbackBtn").disabled = false;
     document.getElementById("saveColorPngBtn").disabled = false;
 
     await solveAiDepthFromMasterCanvas();
-    showToast(state.hasAutoTrim ? "✂️ Outer border trimmed & 3D layers ready!" : "✨ 3D Template Ready!");
+    showToast(state.hasAutoTrim ? "✂️ Border trimmed — 3D Relief + Visual Detail ready!" : "✨ 3D Relief + Visual Detail Ready!");
   } catch (_) {
     setBusy(false);
     showToast("Could not open that file—try a JPG or PNG photo");
@@ -1925,7 +2094,7 @@ async function toggleAutoTrimChoice() {
 }
 
 /* ============================================================================
-   7. EVENT WIRING
+   7. EVENT WIRING (TOPBAR + FLOATING 1-CLICK INVERT + TWO-WAY STUDIO BRIDGE)
    ============================================================================ */
 initThreePreview();
 startBackgroundAiWorker();
@@ -1960,17 +2129,38 @@ window.addEventListener("paste", e => {
   }
 });
 
-document.getElementById("btnSculpted").addEventListener("click", () => {
-  state.mode = "sculpted";
-  document.getElementById("btnSculpted").classList.add("active");
-  document.getElementById("btnInverted").classList.remove("active");
+function setReliefDirection(modeName) {
+  state.mode = modeName === "inverted" ? "inverted" : "sculpted";
+  syncInvertButtonsUI();
   buildAuto3dTemplate();
+  showToast(state.mode === "inverted"
+    ? "🥣 Inverted 3D: Carving hollows inward like an intaglio dish"
+    : "🗿 Raised 3D: Foreground pops outward above recessed background");
+}
+
+document.getElementById("btnSculpted").addEventListener("click", () => setReliefDirection("sculpted"));
+document.getElementById("btnInverted").addEventListener("click", () => setReliefDirection("inverted"));
+document.getElementById("stageInvert3dBtn").addEventListener("click", () => {
+  setReliefDirection(state.mode === "inverted" ? "sculpted" : "inverted");
 });
-document.getElementById("btnInverted").addEventListener("click", () => {
-  state.mode = "inverted";
-  document.getElementById("btnInverted").classList.add("active");
-  document.getElementById("btnSculpted").classList.remove("active");
+
+document.getElementById("stageFlipShadeBtn").addEventListener("click", () => {
+  state.invertShading = !state.invertShading;
+  syncInvertButtonsUI();
   buildAuto3dTemplate();
+  showToast(state.invertShading ? "◐ Flipped Light/Dark Visual Shading" : "◐ Normal Visual Shading Restored");
+});
+
+document.querySelectorAll("[data-blend]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.blendMode = btn.dataset.blend;
+    document.querySelectorAll("[data-blend]").forEach(b => b.classList.toggle("blend-active", b === btn));
+    buildAuto3dTemplate();
+    const msg = state.blendMode === "relief"
+      ? "🗿 Pure 3D Relief (deep physical contours + light edge accents)"
+      : (state.blendMode === "visual" ? "🎨 Visual Pop (gentle 3D cushion + rich woodburn contrast)" : "⚡ Both Active: Smooth 3D Relief (D1–D4) + Crisp Visual Detail (D5)");
+    showToast(msg);
+  });
 });
 
 document.querySelectorAll("#materialStrip .mat-pill").forEach(btn => {
@@ -1981,17 +2171,16 @@ document.querySelectorAll("#materialStrip .mat-pill").forEach(btn => {
   });
 });
 
-document.querySelectorAll("#viewPillBar .view-btn").forEach(btn => {
+document.querySelectorAll("#viewPillBar .view-btn[data-view]").forEach(btn => {
   btn.addEventListener("click", () => {
     state.view = btn.dataset.view;
-    document.querySelectorAll("#viewPillBar .view-btn").forEach(b => b.classList.toggle("active", b === btn));
     syncActiveStageView();
   });
 });
 
-document.getElementById("sendOurLightBtn").addEventListener("click", () => sendProjectToOurLight("replace"));
-document.getElementById("appendOurLightBtn").addEventListener("click", () => sendProjectToOurLight("append"));
-document.getElementById("downloadJsonFallbackBtn").addEventListener("click", downloadOurLightProjectFile);
+document.getElementById("sendStudioBtn").addEventListener("click", () => sendProjectToStudio("replace"));
+document.getElementById("appendStudioBtn").addEventListener("click", () => sendProjectToStudio("append"));
+document.getElementById("downloadJsonFallbackBtn").addEventListener("click", downloadStudioProjectFile);
 document.getElementById("saveColorPngBtn").addEventListener("click", downloadColorTemplatePng);
 
 const syncInp3d = document.getElementById("syncRoom3dInput");
@@ -2002,17 +2191,24 @@ if (syncInp3d) {
     showToast(`☁️ Sync Word set to "${r}"`);
   });
 }
-if (IS_EMBEDDED_IN_OURLIGHT) {
+if (IS_EMBEDDED_IN_STUDIO) {
   const sw = document.getElementById("standaloneSyncWrap");
   if (sw) sw.style.display = "none";
 }
 
-document.getElementById("backToOurLightBtn").addEventListener("click", () => {
+document.getElementById("backToStudioBtn").addEventListener("click", () => {
   if (window.parent && window.parent !== window) {
+    window.parent.postMessage({ type: "OURBEAM_3D_CLOSE" }, "*");
     window.parent.postMessage({ type: "OURLIGHT_3D_CLOSE" }, "*");
   } else {
-    const sameHost = (location.pathname.endsWith("/3d.html") || location.hostname === "localhost" || location.hostname === "127.0.0.1" || location.hostname.includes("ourlight"));
-    window.location.href = sameHost ? "./" : OURLIGHT_CLOUD_ORIGIN;
+    const sameHost = (
+      location.pathname.endsWith("/3d.html") ||
+      location.hostname === "localhost" ||
+      location.hostname === "127.0.0.1" ||
+      location.hostname.includes("ourbeam") ||
+      location.hostname.includes("ourlight")
+    );
+    window.location.href = sameHost ? "./" : OURBEAM_CLOUD_ORIGIN;
   }
 });
 
@@ -2040,13 +2236,13 @@ function armIncomingCanvasPicture(src, title, autoSculpt = false) {
   }
 }
 
-document.getElementById("grabCanvasImgBtn")?.addEventListener("click", (e) => {
+document.getElementById("grabCanvasImgBtn")?.addEventListener("click", e => {
   e.stopPropagation();
   if (pendingCanvasPhotoFromParent) {
     loadDataUrlInto3dBuilder(pendingCanvasPhotoFromParent.src, pendingCanvasPhotoFromParent.title);
   }
 });
-document.getElementById("heroGrabCanvasBtn")?.addEventListener("click", (e) => {
+document.getElementById("heroGrabCanvasBtn")?.addEventListener("click", e => {
   e.stopPropagation();
   if (pendingCanvasPhotoFromParent) {
     loadDataUrlInto3dBuilder(pendingCanvasPhotoFromParent.src, pendingCanvasPhotoFromParent.title);
@@ -2056,12 +2252,13 @@ document.getElementById("heroGrabCanvasBtn")?.addEventListener("click", (e) => {
 window.addEventListener("message", e => {
   const d = e.data;
   if (!d || typeof d !== "object") return;
-  if (d.type === "OURLIGHT_CANVAS_IMAGE" && d.src) {
+  if ((d.type === "OURBEAM_CANVAS_IMAGE" || d.type === "OURLIGHT_CANVAS_IMAGE") && d.src) {
     armIncomingCanvasPicture(d.src, d.title, Boolean(d.autoSculpt));
   }
 });
 
 if (window.parent && window.parent !== window) {
+  window.parent.postMessage({ type: "OURBEAM_3D_READY" }, "*");
   window.parent.postMessage({ type: "OURLIGHT_3D_READY" }, "*");
 }
 </script>
