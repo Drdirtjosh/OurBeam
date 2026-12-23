@@ -9,12 +9,12 @@
 <meta name="apple-mobile-web-app-title" content="ourBeam 3D" />
 <meta name="application-name" content="ourBeam 3D" />
 <meta name="theme-color" content="#0a1222" />
-<link rel="icon" type="image/x-icon" href="favicon.ico?v=37" />
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=37" />
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=37" />
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=37" />
-<link rel="manifest" href="manifest.json?v=37" />
-<title>ourBeam 3D v37 — 1024px Facial Detail + Limb Separation + Unblocked Stage</title>
+<link rel="icon" type="image/x-icon" href="favicon.ico?v=38" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=38" />
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=38" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=38" />
+<link rel="manifest" href="manifest.json?v=38" />
+<title>ourBeam 3D v38 — True Aspect Auto-Trim Guard + Non-Rectangular Carve Shapes</title>
 <style>
   :root {
     --bg-app: #111319;
@@ -377,6 +377,13 @@
       <button class="mode-btn" data-blend="visual" title="Visual Pop: Gentle 3D cushion + rich high-contrast woodburn detail">🎨 Visual</button>
     </div>
 
+    <div class="mode-switch" id="shapeSwitchBar" role="group" aria-label="Carve Shape">
+      <button class="mode-btn blend-active" data-shape="full" title="Full Uncropped Proportions: Keeps 100% of your artwork without chopping">▭ Full</button>
+      <button class="mode-btn" data-shape="circle" title="Round Coaster / Medallion: Carves inside a clean circle with zero rectangular corners">◯ Round</button>
+      <button class="mode-btn" data-shape="oval" title="Oval Cameo Plaque: Trims away the 4 rectangular corners into a smooth oval">⬭ Oval</button>
+      <button class="mode-btn" data-shape="vignette" title="Soft Faded Edge: Smoothly feathers the outer border into raw wood with no box outline">☁️ Soft Edge</button>
+    </div>
+
     <div class="mat-strip" id="materialStrip">
       <button class="mat-pill active" data-mat="basswood">Basswood</button>
       <button class="mat-pill" data-mat="hardwood">Hardwood</button>
@@ -541,6 +548,7 @@ const state = {
   title: "3D Carving",
   mode: "sculpted",
   blendMode: "both",
+  shapeFrame: "full",
   invertShading: false,
   material: "basswood",
   view: "3d",
@@ -870,6 +878,63 @@ function autoDetectAndRectifyPhysicalPrint(srcCanvas) {
     return null;
   }
 
+  // OUTER SURROUND COHERENCE GUARD (v38):
+  // A real physical print on a wall, carpet, table, or screen bezel has a uniform outer background
+  // surrounding at least 3 sides that agrees in color & texture. Full-bleed digital art (e.g. bright sky
+  // above an ocean horizon + dark beach/foliage below) fails this check immediately so horizons NEVER crop!
+  function sampleOuterStripStats(x0, x1, y0, y1) {
+    const xa = Math.max(0, Math.min(W - 1, Math.floor(x0)));
+    const xb = Math.max(xa + 1, Math.min(W, Math.ceil(x1)));
+    const ya = Math.max(0, Math.min(H - 1, Math.floor(y0)));
+    const yb = Math.max(ya + 1, Math.min(H, Math.ceil(y1)));
+    let sr = 0, sg = 0, sb = 0, s2r = 0, s2g = 0, s2b = 0, cnt = 0;
+    for (let yy = ya; yy < yb; yy++) {
+      const row = yy * W;
+      for (let xx = xa; xx < xb; xx++) {
+        const i4 = (row + xx) * 4;
+        const r = rgba[i4], g = rgba[i4 + 1], b = rgba[i4 + 2];
+        sr += r; sg += g; sb += b;
+        s2r += r * r; s2g += g * g; s2b += b * b;
+        cnt++;
+      }
+    }
+    if (cnt < 12) return null;
+    const mr = sr / cnt, mg = sg / cnt, mb = sb / cnt;
+    const stdR = Math.sqrt(Math.max(0, s2r / cnt - mr * mr));
+    const stdG = Math.sqrt(Math.max(0, s2g / cnt - mg * mg));
+    const stdB = Math.sqrt(Math.max(0, s2b / cnt - mb * mb));
+    return { mr, mg, mb, std: (stdR + stdG + stdB) / 3 };
+  }
+
+  const minStripW = Math.max(5, Math.round(W * 0.025));
+  const minStripH = Math.max(5, Math.round(H * 0.025));
+  const outerStrips = [];
+  if (ft && ft.m >= minStripH) outerStrips.push(sampleOuterStripStats(0, W, 0, Math.max(2, ft.m - 2)));
+  if (fb && (H - 1 - fb.m) >= minStripH) outerStrips.push(sampleOuterStripStats(0, W, Math.min(H - 2, fb.m + 2), H));
+  if (fl && fl.m >= minStripW) outerStrips.push(sampleOuterStripStats(0, Math.max(2, fl.m - 2), 0, H));
+  if (fr && (W - 1 - fr.m) >= minStripW) outerStrips.push(sampleOuterStripStats(Math.min(W - 2, fr.m + 2), W, 0, H));
+
+  const realOuterStrips = outerStrips.filter(Boolean);
+  if (realOuterStrips.length < 3) {
+    return null;
+  }
+  let maxPairwiseRgbDist = 0;
+  let maxOuterStd = 0;
+  for (let i = 0; i < realOuterStrips.length; i++) {
+    if (realOuterStrips[i].std > maxOuterStd) maxOuterStd = realOuterStrips[i].std;
+    for (let j = i + 1; j < realOuterStrips.length; j++) {
+      const dist = Math.hypot(
+        realOuterStrips[i].mr - realOuterStrips[j].mr,
+        realOuterStrips[i].mg - realOuterStrips[j].mg,
+        realOuterStrips[i].mb - realOuterStrips[j].mb
+      );
+      if (dist > maxPairwiseRgbDist) maxPairwiseRgbDist = dist;
+    }
+  }
+  if (maxPairwiseRgbDist > 76 || maxOuterStd > 35) {
+    return null;
+  }
+
   const inT = ft ? Math.max(5.8, H * 0.024) : 0;
   const inB = fb ? Math.max(5.2, H * 0.022) : 0;
   const inL = fl ? Math.max(4.8, W * 0.019) : 0;
@@ -1180,7 +1245,49 @@ function buildAuto3dTemplate() {
   const resScale = Math.max(1, Math.max(w, h) / 680);
 
   const mask = new Uint8Array(N);
-  for (let p = 0; p < N; p++) mask[p] = origRGBA[p * 4 + 3] >= 24 ? 1 : 0;
+  const edgeFeather = new Float32Array(N);
+  const shp = state.shapeFrame || "full";
+  const cxHalf = (w - 1) * 0.5, cyHalf = (h - 1) * 0.5;
+  const radCirc = Math.min(w, h) * 0.488;
+  const rxOval = w * 0.488, ryOval = h * 0.488;
+
+  for (let y = 0; y < h; y++) {
+    const dy = y - cyHalf;
+    for (let x = 0; x < w; x++) {
+      const p = y * w + x;
+      if (origRGBA[p * 4 + 3] < 24) {
+        mask[p] = 0;
+        edgeFeather[p] = 0;
+        continue;
+      }
+      const dx = x - cxHalf;
+      if (shp === "circle") {
+        const rNorm = Math.hypot(dx, dy) / Math.max(1, radCirc);
+        mask[p] = rNorm <= 1.0 ? 1 : 0;
+        edgeFeather[p] = 1.0;
+      } else if (shp === "oval") {
+        const rNorm = Math.hypot(dx / Math.max(1, rxOval), dy / Math.max(1, ryOval));
+        mask[p] = rNorm <= 1.0 ? 1 : 0;
+        edgeFeather[p] = 1.0;
+      } else if (shp === "vignette") {
+        // Super-ellipse soft vignette (power 2.6) so corners round off and melt smoothly into raw wood!
+        const ux = Math.abs(dx) / Math.max(1, w * 0.492);
+        const uy = Math.abs(dy) / Math.max(1, h * 0.492);
+        const rSuper = Math.pow(Math.pow(ux, 2.6) + Math.pow(uy, 2.6), 1 / 2.6);
+        if (rSuper >= 1.0) {
+          mask[p] = 0;
+          edgeFeather[p] = 0;
+        } else {
+          mask[p] = 1;
+          const t = Math.max(0, Math.min(1, (1.0 - rSuper) / 0.24));
+          edgeFeather[p] = t * t * (3 - 2 * t);
+        }
+      } else {
+        mask[p] = 1;
+        edgeFeather[p] = 1.0;
+      }
+    }
+  }
   state.alphaMask = mask;
 
   const { rawLum, warmChroma, percepLum, deLit, rgOpp, byOpp } = autoDeLightAndChroma(origRGBA, w, h);
@@ -1344,6 +1451,13 @@ function buildAuto3dTemplate() {
       vDetail *= 0.12;
     }
 
+    const ef = edgeFeather[p];
+    if (ef < 0.999) {
+      // Smoothly blend relief & burn to zero at soft-vignette border so zero rectangular box line burns!
+      hn = isSlate ? (hn * ef) : (1.0 - (1.0 - hn) * ef);
+      heightNorm[p] = hn;
+      vDetail *= ef;
+    }
     visualBurnNorm[p] = vDetail;
 
     if (isSlate) {
@@ -2060,7 +2174,8 @@ async function loadUserPictureFile(file) {
     state.title = cleanTitle;
     state.hasPhoto = true;
     state.needsCameraFit = true;
-    // Reset negative shading flip on fresh photo load so wood engravings always open in natural positive woodburn!
+    // Reset both 3D direction (Raised 3D) & natural woodburn shading on fresh photo load so new art never opens inverted!
+    state.mode = "sculpted";
     state.invertShading = false;
 
     const natW = img.naturalWidth || img.width || 680;
@@ -2192,6 +2307,22 @@ document.getElementById("stageFlipShadeBtn").addEventListener("click", () => {
   showToast(state.invertShading
     ? "◐ Negative Shading ON (Keep OFF for normal dark hair & dark rock on wood)"
     : "◐ Natural Wood Shading ON (Dark hair & lava burn dark, skin & foam stay bright)");
+});
+
+document.querySelectorAll("#shapeSwitchBar [data-shape]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.shapeFrame = btn.dataset.shape;
+    document.querySelectorAll("#shapeSwitchBar [data-shape]").forEach(b => b.classList.toggle("blend-active", b === btn));
+    buildAuto3dTemplate();
+    const sMsg = state.shapeFrame === "circle"
+      ? "◯ Round Coaster Mask Active (zero rectangular corners)"
+      : (state.shapeFrame === "oval"
+        ? "⬭ Oval Plaque Mask Active (corners trimmed cleanly)"
+        : (state.shapeFrame === "vignette"
+          ? "☁️ Soft Faded Edge Active (melts into raw wood with no rectangular box)"
+          : "▭ Full Uncropped Artwork Proportions"));
+    showToast(sMsg);
+  });
 });
 
 document.querySelectorAll("[data-blend]").forEach(btn => {
