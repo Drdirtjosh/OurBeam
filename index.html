@@ -9,11 +9,11 @@
 <meta name="apple-mobile-web-app-title" content="ourBeam" />
 <meta name="application-name" content="ourBeam" />
 <meta name="theme-color" content="#0a1222" />
-<link rel="icon" type="image/x-icon" href="favicon.ico?v=44" />
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=44" />
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=44" />
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=44" />
-<link rel="manifest" href="manifest.json?v=44" />
+<link rel="icon" type="image/x-icon" href="favicon.ico?v=45" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=45" />
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=45" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=45" />
+<link rel="manifest" href="manifest.json?v=45" />
 <title>index</title>
 <style>
  :root {
@@ -2816,12 +2816,16 @@
  </div>
 
  <div class="preset-box" id="proPresetBoxWrap">
- <span style="display:inline-flex;align-items:center;gap:5px;background:rgba(34,197,94,0.11);border:1px solid rgba(34,197,94,0.42);padding:3px 8px;border-radius:8px;" title="Simultaneously scale ALL 6 Depth Powers (and optionally Speeds) down or up together, while ⚡ Speed &amp; Tune adjusts each color respectively!">
- <button type="button" class="pill-btn active" id="masterLinkSpeedToggle" style="padding:2px 6px;font-size:11px;" title="🔗 Power+Speed Linked ON: Turning down lowers Beam % AND speeds up travel together! Tap to scale Beam Power % only.">🔗 Pwr+Spd</button>
- <input type="range" id="masterDepthScaleSlider" min="35" max="150" step="5" value="100" style="width:76px;vertical-align:middle;accent-color:#22c55e;" />
- <span id="masterDepthScaleVal" style="color:#bbf7d0;font-weight:800;min-width:36px;text-align:center;">100%</span>
+ <span style="display:inline-flex;align-items:center;gap:4px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.48);padding:2px 7px;border-radius:8px;" title="Slide RIGHT to move FASTER, or LEFT to move SLOWER (works before AND live during a burn!). Tap ⚡ Speed to reset to 100%.">
+ <button type="button" class="pill-btn" id="masterSpeedResetBtn" style="padding:2px 6px;font-size:11px;border-color:#38bdf8;color:#bae6fd;" title="Tap to reset Speed slider back to 100%">⚡ Speed</button>
+ <input type="range" id="masterSpeedScaleSlider" min="25" max="400" step="5" value="100" style="width:74px;vertical-align:middle;accent-color:#38bdf8;" />
+ <span id="masterSpeedScaleVal" style="color:#bae6fd;font-weight:800;min-width:36px;text-align:center;">100%</span>
  </span>
- <span style="color:var(--text-muted);font-weight:700;">Preset:</span>
+ <span style="display:inline-flex;align-items:center;gap:4px;background:rgba(34,197,94,0.11);border:1px solid rgba(34,197,94,0.42);padding:2px 7px;border-radius:8px;" title="Scale Beam Power % up or down across all 6 depths without slowing travel speed! Tap 🔥 Power to reset to 100%.">
+ <button type="button" class="pill-btn" id="masterLinkSpeedToggle" style="padding:2px 6px;font-size:11px;border-color:#22c55e;color:#bbf7d0;" title="Tap to reset Beam Power slider back to 100%">🔥 Power</button>
+ <input type="range" id="masterDepthScaleSlider" min="35" max="150" step="5" value="100" style="width:68px;vertical-align:middle;accent-color:#22c55e;" />
+ <span id="masterDepthScaleVal" style="color:#bbf7d0;font-weight:800;min-width:34px;text-align:center;">100%</span>
+ </span>
  <select id="materialPresetSelect" class="compact-select" title="Material Preset (sets safe starter speeds &amp; beam power for all 6 depths)">
  <option value="pencil" selected>🪵 Pencils &amp; Soft Wood</option>
  <option value="hardwood">🌳 Hardwood / Bamboo</option>
@@ -2835,13 +2839,16 @@
  <option value="1.0" selected>🔥 Normal</option>
  <option value="1.25">🔥 Deeper</option>
  </select>
- <select id="speedPresetSelect" class="compact-select" title="Overall Travel Speed Preset">
- <option value="1.35">⚡ Fast Draft</option>
- <option value="1.0" selected>🎯 Normal Speed</option>
- <option value="0.72">🐢 Slow &amp; Deep</option>
+ <select id="speedPresetSelect" class="compact-select" title="Overall Travel Speed Preset (also scales active custom/3D layers!)">
+ <option value="2.5">⚡⚡ Max Fast (2.5×)</option>
+ <option value="1.8">⚡⚡ Super Fast (1.8×)</option>
+ <option value="1.35">⚡ Fast Draft (1.35×)</option>
+ <option value="1.0" selected>🎯 Normal Speed (1×)</option>
+ <option value="0.72">🐢 Slow &amp; Deep (0.72×)</option>
+ <option value="0.5">🐢🐢 Extra Slow (0.5×)</option>
  <option value="custom" disabled>🎛 Custom Tuned</option>
  </select>
- <button class="pill-btn" id="openSpeedTuneBtn" style="border-color:#22c55e;color:#bbf7d0;" title="Unlock &amp; fine-tune individual Speed, Beam Strength, and Passes for Depth 1–6">⚡ Speed &amp; Tune</button>
+ <button class="pill-btn" id="openSpeedTuneBtn" style="border-color:#22c55e;color:#bbf7d0;" title="Fine-tune individual Speed, Beam Strength, and Passes for Depth 1–6">⚡ Speed &amp; Tune</button>
  <button class="pill-btn" id="openColorGuideBtn" style="border-color:#38bdf8;color:#bae6fd;">❓ Color Guide</button>
  </div>
  </footer>
@@ -3047,9 +3054,12 @@
  <option value="1.25">🔥 Deeper</option>
  </select>
  <select id="modalSpeedPresetSelect" class="compact-select">
- <option value="1.35">⚡ Fast Draft</option>
- <option value="1.0">🎯 Normal Speed</option>
- <option value="0.72">🐢 Slow &amp; Deep</option>
+ <option value="2.5">⚡⚡ Max Fast (2.5×)</option>
+ <option value="1.8">⚡⚡ Super Fast (1.8×)</option>
+ <option value="1.35">⚡ Fast Draft (1.35×)</option>
+ <option value="1.0">🎯 Normal Speed (1×)</option>
+ <option value="0.72">🐢 Slow &amp; Deep (0.72×)</option>
+ <option value="0.5">🐢🐢 Extra Slow (0.5×)</option>
  <option value="custom" disabled>🎛 Custom Tuned</option>
  </select>
  </div>
@@ -3464,7 +3474,7 @@ Tap <strong>◍ Quick Area</strong> on the left and <strong>brush across any obj
 <div class="toast" id="toastEl">Saved!</div>
 
 <script>
-document.title = "ourBeam v44 — Family & Shop Laser Studio (ourbeam.alongwithyou.app)";
+document.title = "ourBeam v45 — Family & Shop Laser Studio (ourbeam.alongwithyou.app)";
 /* =========================================================================
  LASERPAINT STUDIO v4 — UPGRADED FOR JOSHUA
  1. Custom Cut Area W × H mm Grid + Restored Top/Left X & Y Rulers + Live X/Y Boxes
@@ -3550,7 +3560,7 @@ function clonePresetDepths(presetKey = "pencil", strengthMult = 1.0, speedMult =
  const spMult = Number(speedMult) > 0 ? Number(speedMult) : 1.0;
  return base.depths.map(d => ({
  ...d,
- speed: Math.min(6000, Math.max(60, Math.round(d.speed * spMult))),
+ speed: Math.min(10000, Math.max(60, Math.round(d.speed * spMult))),
  power: Math.min(100, Math.max(4, Math.round(d.power * strengthMult)))
  }));
 }
@@ -3607,7 +3617,8 @@ crosshair: { x: 20.0, y: 25.0 },
  cropRectMm: null,
  spacePanDown: false,
  masterScalePct: 100,
- masterLinkSpeed: true,
+ masterSpeedPct: 100,
+ masterLinkSpeed: false,
  clipboardItem: null,
  lassoDraftPts: null, // [[mx, my], ...] while dragging lasso
  boxAreaRect: null, // { x, y, w, h } live resizable Pick Area frame in mm
@@ -8436,6 +8447,13 @@ canvas.addEventListener("wheel", e => {
  ========================================================================= */
 let compileTimer = null;
 function scheduleCompile() {
+ if (typeof window.refreshActiveRunnerTiming === "function") {
+ window.refreshActiveRunnerTiming();
+ }
+ if (typeof serial !== "undefined" && serial.runningJob && typeof activeRunner !== "undefined" && activeRunner.active) {
+ state._compileNeededAfterRun = true;
+ return;
+ }
  clearTimeout(compileTimer);
  compileTimer = setTimeout(compileCutFile, 180);
 }
@@ -8507,6 +8525,7 @@ function compileCutFile() {
  if (!layerItems.length) continue;
 
  activeDepthNames.push(`Depth ${dCfg.id}`);
+ emit(`; @DEPTH:${dCfg.id}`, 0);
  const sMax = Math.round(Math.min(100, Math.max(1, dCfg.power)) * 10);
  const speed = Math.max(50, Math.round(dCfg.speed));
  const depthPasses = Math.max(1, Math.round(dCfg.passes || 1));
@@ -8640,8 +8659,10 @@ function compileCutFile() {
  }
  }
 
+ emit("; @DEPTH:0", 0);
  moveRapidTo(0, 0);
  emit("M5 S0", 0);
+ state._compileNeededAfterRun = false;
 
  state.compiledCutFile = rawCmds.join("\n");
  state.compiledLineTimes = cmdTimesSec;
@@ -9212,16 +9233,53 @@ function syncPresetDropdownsUI() {
  const matSel = document.getElementById("materialPresetSelect");
  const strSel = document.getElementById("strengthPresetSelect");
  const spdSel = document.getElementById("speedPresetSelect");
+ const spdValStr = state.customDepthTuned ? "custom" : String(state.speedMult || 1.0);
  if (matSel) matSel.value = state.materialPreset || "pencil";
  if (strSel) strSel.value = String(state.strengthMult || 1.0);
- if (spdSel) spdSel.value = state.customDepthTuned ? "custom" : String(state.speedMult || 1.0);
+ if (spdSel) {
+ spdSel.value = spdValStr;
+ if (spdSel.value !== spdValStr) spdSel.value = "custom";
+ }
 
  const mMat = document.getElementById("modalMatPresetSelect");
  const mStr = document.getElementById("modalStrengthPresetSelect");
  const mSpd = document.getElementById("modalSpeedPresetSelect");
  if (mMat) mMat.value = state.materialPreset || "pencil";
  if (mStr) mStr.value = String(state.strengthMult || 1.0);
- if (mSpd) mSpd.value = state.customDepthTuned ? "custom" : String(state.speedMult || 1.0);
+ if (mSpd) {
+ mSpd.value = spdValStr;
+ if (mSpd.value !== spdValStr) mSpd.value = "custom";
+ }
+
+ const spdSlider = document.getElementById("masterSpeedScaleSlider");
+ const spdLbl = document.getElementById("masterSpeedScaleVal");
+ if (spdSlider) spdSlider.value = String(state.masterSpeedPct || 100);
+ if (spdLbl) spdLbl.textContent = (state.masterSpeedPct || 100) + "%";
+
+ const pwrSlider = document.getElementById("masterDepthScaleSlider");
+ const pwrLbl = document.getElementById("masterDepthScaleVal");
+ if (pwrSlider) pwrSlider.value = String(state.masterScalePct || 100);
+ if (pwrLbl) pwrLbl.textContent = (state.masterScalePct || 100) + "%";
+}
+
+function openSpeedTuneForDepth(targetDepthId = null) {
+ renderSpeedTuneRows();
+ const modal = document.getElementById("speedTuneModal");
+ if (!modal) return;
+ modal.classList.add("open");
+ if (targetDepthId) {
+ setTimeout(() => {
+ const row = modal.querySelector(`.tune-row[data-depth-id="${targetDepthId}"]`);
+ if (row) {
+ row.scrollIntoView({ block: "nearest", behavior: "smooth" });
+ row.style.borderColor = "#38bdf8";
+ row.style.boxShadow = "0 0 0 2px rgba(56,189,248,0.45)";
+ const inp = row.querySelector('[data-tact="spdNum"]');
+ if (inp) { try { inp.focus(); inp.select(); } catch (_) {} }
+ setTimeout(() => { row.style.borderColor = ""; row.style.boxShadow = ""; }, 1600);
+ }
+ }, 30);
+ }
 }
 
 function renderDepthPalette() {
@@ -9231,15 +9289,26 @@ function renderDepthPalette() {
  const chip = document.createElement("div");
  chip.className = "depth-chip" + (state.activeDepth === d.id ? " selected" : "");
  const passTxt = (d.passes && d.passes > 1) ? ` ×${d.passes}` : "";
- chip.title = `${d.name} (${d.label}) — Speed: ${d.speed} speed • Beam: ${d.power}%${passTxt}. Click ⚡ Speed & Tune to customize!`;
+ chip.title = `${d.name} (${d.label}): ${d.speed} speed • ${d.power}%${passTxt} — Click speed line or double-click to edit`;
  chip.innerHTML = `
  <span class="swatch-dot" style="background:${d.color};"></span>
  <div class="depth-meta">
  <span class="depth-name">${d.name}</span>
  <span class="depth-sub">${d.label}</span>
- <span class="depth-speed-tag">Speed ${d.speed} • ${d.power}%${passTxt}</span>
+ <span class="depth-speed-tag" data-tune-depth="${d.id}" style="cursor:pointer;text-decoration:underline dotted rgba(125,211,252,0.75);" title="Click to change ${d.name} speed &amp; power">⚙ ${d.speed} spd • ${d.power}%${passTxt}</span>
  </div>
  `;
+ const tuneTag = chip.querySelector("[data-tune-depth]");
+ if (tuneTag) {
+ tuneTag.addEventListener("click", ev => {
+ ev.stopPropagation();
+ openSpeedTuneForDepth(d.id);
+ });
+ }
+ chip.addEventListener("dblclick", ev => {
+ ev.stopPropagation();
+ openSpeedTuneForDepth(d.id);
+ });
  chip.addEventListener("click", () => {
  state.activeDepth = d.id;
  if (state.partSelection) {
@@ -9271,13 +9340,44 @@ function applyPresetCombo(newMat, newStrength, newSpeed) {
  state.materialPreset = newMat || state.materialPreset || "pencil";
  state.strengthMult = Number(newStrength) || 1.0;
  state.speedMult = Number(newSpeed) || 1.0;
+ state.masterSpeedPct = 100;
+ state.masterScalePct = 100;
+ masterSpeedBaselineDepths = null;
+ masterBaselineDepths = null;
  state.customDepthTuned = false;
  state.depths = clonePresetDepths(state.materialPreset, state.strengthMult, state.speedMult);
  syncPresetDropdownsUI();
  renderDepthPalette();
  renderSpeedTuneRows();
+ if (state.kidsMode && typeof renderKidsDynamicPresetBar === "function") renderKidsDynamicPresetBar();
  renderLayersDrawer();
  scheduleCompile();
+}
+
+function applySpeedPresetChoice(multVal) {
+ const targetMult = Number(multVal) || 1.0;
+ if (state.customDepthTuned) {
+ pushUndo();
+ const prevMult = Number(state.speedMult) > 0 ? Number(state.speedMult) : 1.0;
+ const ratio = targetMult / prevMult;
+ for (const d of state.depths) {
+ d.speed = Math.max(60, Math.min(10000, Math.round(d.speed * ratio)));
+ }
+ state.speedMult = targetMult;
+ state.masterSpeedPct = Math.max(25, Math.min(400, Math.round(targetMult * 100)));
+ masterSpeedBaselineDepths = state.depths.map(d => ({
+ id: d.id,
+ baseSpeed: d.speed / (state.masterSpeedPct / 100)
+ }));
+ syncPresetDropdownsUI();
+ renderDepthPalette();
+ renderSpeedTuneRows();
+ if (state.kidsMode && typeof renderKidsDynamicPresetBar === "function") renderKidsDynamicPresetBar();
+ renderLayersDrawer();
+ scheduleCompile();
+ } else {
+ applyPresetCombo(state.materialPreset, state.strengthMult, targetMult);
+ }
 }
 
 document.getElementById("materialPresetSelect").addEventListener("change", e => {
@@ -9292,8 +9392,8 @@ document.getElementById("strengthPresetSelect").addEventListener("change", e => 
 
 document.getElementById("speedPresetSelect").addEventListener("change", e => {
  if (e.target.value === "custom") return;
- applyPresetCombo(state.materialPreset, state.strengthMult, Number(e.target.value) || 1.0);
- showToast("Updated travel speed preset");
+ applySpeedPresetChoice(Number(e.target.value) || 1.0);
+ showToast("⚡ Updated travel speed!");
 });
 
 document.getElementById("modalMatPresetSelect").addEventListener("change", e => {
@@ -9305,7 +9405,8 @@ document.getElementById("modalStrengthPresetSelect").addEventListener("change", 
 });
 document.getElementById("modalSpeedPresetSelect").addEventListener("change", e => {
  if (e.target.value === "custom") return;
- applyPresetCombo(state.materialPreset, state.strengthMult, Number(e.target.value) || 1.0);
+ applySpeedPresetChoice(Number(e.target.value) || 1.0);
+ showToast("⚡ Updated travel speed!");
 });
 
 function renderSpeedTuneRows() {
@@ -9316,6 +9417,7 @@ function renderSpeedTuneRows() {
  for (const d of state.depths) {
  const row = document.createElement("div");
  row.className = "tune-row";
+ row.dataset.depthId = String(d.id);
  row.innerHTML = `
  <div style="display:flex;align-items:center;gap:9px;">
  <span class="swatch-dot" style="background:${d.color};width:26px;height:26px;"></span>
@@ -9327,9 +9429,9 @@ function renderSpeedTuneRows() {
  <div class="tune-ctrl">
  <div class="tune-ctrl-top">
  <span>Speed (Slow ↔ Fast)</span>
- <span><input type="number" min="60" max="6000" step="20" class="compact-num" data-tact="spdNum" value="${d.speed}" style="width:68px;" /> speed</span>
+ <span><input type="number" min="60" max="10000" step="20" class="compact-num" data-tact="spdNum" value="${d.speed}" style="width:74px;" /> speed</span>
  </div>
- <input type="range" min="60" max="4000" step="20" data-tact="spdRange" value="${Math.min(4000, d.speed)}" />
+ <input type="range" min="60" max="10000" step="20" data-tact="spdRange" value="${Math.min(10000, d.speed)}" />
  </div>
  <div class="tune-ctrl">
  <div class="tune-ctrl-top">
@@ -9368,16 +9470,28 @@ function renderSpeedTuneRows() {
  spdRange.addEventListener("pointerdown", finishDrag);
  spdRange.addEventListener("input", () => {
  ensureDragUndo();
- d.speed = Math.max(60, Math.min(6000, Number(spdRange.value) || 600));
+ d.speed = Math.max(60, Math.min(10000, Number(spdRange.value) || 600));
  spdNum.value = d.speed;
+ masterSpeedBaselineDepths = null;
  applyCustomChange();
  });
- spdNum.addEventListener("change", () => {
+ const commitSpdNum = () => {
  pushUndo();
- d.speed = Math.max(60, Math.min(6000, Math.round(Number(spdNum.value) || 600)));
+ d.speed = Math.max(60, Math.min(10000, Math.round(Number(spdNum.value) || 600)));
  spdNum.value = d.speed;
- spdRange.value = Math.min(4000, d.speed);
+ spdRange.value = Math.min(10000, d.speed);
+ masterSpeedBaselineDepths = null;
  applyCustomChange();
+ };
+ spdNum.addEventListener("change", commitSpdNum);
+ spdNum.addEventListener("input", () => {
+ const rawV = Number(spdNum.value);
+ if (rawV >= 60 && rawV <= 10000) {
+ d.speed = Math.round(rawV);
+ spdRange.value = d.speed;
+ masterSpeedBaselineDepths = null;
+ applyCustomChange();
+ }
  });
 
  pwrRange.addEventListener("pointerdown", finishDrag);
@@ -12459,11 +12573,18 @@ const activeRunner = {
 function buildCompiledTrajectoryTable(rawText, lineTimes) {
  const rawLines = String(rawText || "").split("\n");
  const cmds = [], cumSec = [], posBefore = [], posAfter = [], modeBefore = [];
- let rx = 0, ry = 0, runSec = 0, curMode = "M4";
+ const rawDepthIds = [], rawStepDist = [], rawIsRapid = [], rawOvhSec = [];
+ let rx = 0, ry = 0, runSec = 0, curMode = "M3", curDepthId = 0;
  for (let idx = 0; idx < rawLines.length; idx++) {
- const clean = rawLines[idx].split(";")[0].trim();
+ const rawLine = rawLines[idx];
+ if (rawLine.startsWith("; @DEPTH:")) {
+ curDepthId = Math.max(0, Math.min(6, parseInt(rawLine.slice(9), 10) || 0));
+ continue;
+ }
+ const clean = rawLine.split(";")[0].trim();
  if (!clean) continue;
  const upper = clean.toUpperCase();
+ const prevX = rx, prevY = ry;
  posBefore.push([rx, ry]);
  modeBefore.push(curMode);
  if (upper.startsWith("M4")) curMode = "M4";
@@ -12473,11 +12594,62 @@ function buildCompiledTrajectoryTable(rawText, lineTimes) {
  if (xm) rx = +(rx + parseFloat(xm[1])).toFixed(3);
  if (ym) ry = +(ry + parseFloat(ym[1])).toFixed(3);
  posAfter.push([rx, ry]);
- runSec += (lineTimes[idx] || 0.01);
+ const dist = Math.hypot(rx - prevX, ry - prevY);
+ const isG1 = upper.startsWith("G1");
+ const isRapid = (!isG1 || curDepthId === 0 || (/\bS0\b/.test(upper) && /\bF3600\b/.test(upper))) ? 1 : 0;
+ rawDepthIds.push(curDepthId);
+ rawStepDist.push(dist);
+ rawIsRapid.push(isRapid);
+ rawOvhSec.push(dist > 0 ? (isRapid ? 0.004 : 0.002) : 0);
+ runSec += (lineTimes[idx] || 0.002);
  cmds.push(clean);
  cumSec.push(runSec);
  }
- return { cmds, cumSec, posBefore, posAfter, modeBefore, totalSec: Math.max(2, runSec) };
+ const n = cmds.length;
+ const cmdDepthId = new Uint8Array(n);
+ const cmdIsRapid = new Uint8Array(n);
+ const remRapidDist = new Float32Array(n + 1);
+ const remOvhSec = new Float32Array(n + 1);
+ const remDepthDist = [
+ null,
+ new Float32Array(n + 1), new Float32Array(n + 1), new Float32Array(n + 1),
+ new Float32Array(n + 1), new Float32Array(n + 1), new Float32Array(n + 1)
+ ];
+ for (let i = 0; i < n; i++) {
+ cmdDepthId[i] = rawDepthIds[i];
+ cmdIsRapid[i] = rawIsRapid[i];
+ }
+ for (let i = n - 1; i >= 0; i--) {
+ remOvhSec[i] = remOvhSec[i + 1] + rawOvhSec[i];
+ remRapidDist[i] = remRapidDist[i + 1] + (rawIsRapid[i] ? rawStepDist[i] : 0);
+ for (let d = 1; d <= 6; d++) {
+ remDepthDist[d][i] = remDepthDist[d][i + 1] + ((!rawIsRapid[i] && rawDepthIds[i] === d) ? rawStepDist[i] : 0);
+ }
+ }
+ return {
+ cmds, cumSec, posBefore, posAfter, modeBefore,
+ cmdDepthId, cmdIsRapid, remRapidDist, remOvhSec, remDepthDist,
+ totalSec: Math.max(2, runSec)
+ };
+}
+
+function computeLiveRemainingSecForTable(tbl, fromIdx) {
+ if (!tbl || !tbl.cmds || !tbl.cmds.length) return 0;
+ const idx = Math.max(0, Math.min(tbl.cmds.length, Number(fromIdx) || 0));
+ if (!tbl.remDepthDist || !tbl.remRapidDist) {
+ const baseDone = idx > 0 ? (tbl.cumSec[idx - 1] || 0) : 0;
+ return Math.max(0, (tbl.totalSec || 0) - baseDone);
+ }
+ let sec = (tbl.remOvhSec[idx] || 0) + ((tbl.remRapidDist[idx] || 0) / 60);
+ for (let d = 1; d <= 6; d++) {
+ const distMm = tbl.remDepthDist[d][idx] || 0;
+ if (distMm > 0) {
+ const dObj = getDepthObj(d);
+ const spd = Math.max(60, Math.min(10000, Number(dObj?.speed) || 1200));
+ sec += distMm / (spd / 60);
+ }
+ }
+ return Math.max(0, sec);
 }
 
 function previewStartModalOffsetMarker(pctVal) {
@@ -12738,9 +12910,12 @@ async function launchLaserOrPreScanRun(startInDryRunMode = false) {
  activeRunner.origin = snapshotOrigin;
  activeRunner.cmds = tbl.cmds;
  activeRunner.cumSec = tbl.cumSec;
+ activeRunner.tbl = tbl;
  activeRunner.posBefore = tbl.posBefore;
  activeRunner.posAfter = tbl.posAfter;
  activeRunner.modeBefore = tbl.modeBefore;
+ activeRunner.cmdDepthId = tbl.cmdDepthId;
+ activeRunner.cmdIsRapid = tbl.cmdIsRapid;
  activeRunner.cursorIdx = startIdx;
  activeRunner.headRelX = 0;
  activeRunner.headRelY = 0;
@@ -12768,13 +12943,21 @@ async function launchLaserOrPreScanRun(startInDryRunMode = false) {
  const simSpeedup = !isHardwareLive() ? Math.max(1, totalEstSec / Math.min(18, Math.max(6, totalEstSec))) : 1;
 
  function updateCountdownUI() {
- const cIdx = Math.max(0, Math.min(activeRunner.cmds.length - 1, activeRunner.cursorIdx));
- const baseDone = cIdx > 0 ? activeRunner.cumSec[cIdx - 1] : 0;
- const rawRemainingSec = Math.max(0, (totalEstSec - baseDone) / simSpeedup);
- remEl.textContent = serial.paused ? "⏸ Paused — Scrub freely" : `⏱ ${formatDuration(rawRemainingSec)} left`;
+ if (!activeRunner.active) return;
+ const cIdx = Math.max(0, Math.min(activeRunner.cmds.length, activeRunner.cursorIdx));
+ const liveRemSec = computeLiveRemainingSecForTable(activeRunner.tbl, cIdx);
+ const rawRemainingSec = Math.max(0, liveRemSec / simSpeedup);
+ remEl.textContent = serial.paused
+ ? `⏸ Paused (${formatDuration(rawRemainingSec)} left)`
+ : `⏱ ${formatDuration(rawRemainingSec)} left`;
  const finishDate = new Date(Date.now() + rawRemainingSec * 1000);
- clockEl.textContent = serial.paused ? "(Beam OFF)" : `• ~${finishDate.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`;
+ clockEl.textContent = serial.paused
+ ? "(Beam OFF — adjust speed or scrub freely)"
+ : `• ~${finishDate.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`;
+ const estBadge = document.getElementById("estTimeBadge");
+ if (estBadge) estBadge.textContent = `Est. ~${formatDuration(computeLiveRemainingSecForTable(activeRunner.tbl, 0))}`;
  }
+ window.refreshActiveRunnerTiming = updateCountdownUI;
  updateCountdownUI();
  clearInterval(countdownInterval);
  countdownInterval = setInterval(updateCountdownUI, 500);
@@ -12845,10 +13028,29 @@ async function launchLaserOrPreScanRun(startInDryRunMode = false) {
  }
  let execCmd = activeRunner.dryRun ? toDryRunSafeCommand(rawStepCmd) : rawStepCmd;
  let upper = execCmd.toUpperCase();
+ const cmdDId = activeRunner.cmdDepthId ? activeRunner.cmdDepthId[idx] : 0;
+ const cmdRapid = activeRunner.cmdIsRapid ? activeRunner.cmdIsRapid[idx] : 1;
+ if (cmdDId >= 1 && cmdDId <= 6 && upper.startsWith("G1")) {
+ const liveDObj = getDepthObj(cmdDId);
+ if (liveDObj) {
+ const liveSpd = Math.max(60, Math.min(10000, Math.round(Number(liveDObj.speed) || 1200)));
+ if (!cmdRapid) {
+ execCmd = /\bF[0-9.]+/i.test(execCmd) ? execCmd.replace(/\bF[0-9.]+/i, `F${liveSpd}`) : `${execCmd} F${liveSpd}`;
+ } else if (liveSpd > 3600 && /\bF[0-9.]+/i.test(execCmd)) {
+ execCmd = execCmd.replace(/\bF[0-9.]+/i, `F${Math.min(8000, liveSpd)}`);
+ }
+ const origS = upper.match(/\bS([0-9.]+)/);
+ if (!activeRunner.dryRun && origS && Number(origS[1]) > 0) {
+ const liveSVal = Math.round(Math.min(100, Math.max(1, Number(liveDObj.power) || 60)) * 10);
+ execCmd = execCmd.replace(/\bS[0-9.]+/i, `S${liveSVal}`);
+ }
+ upper = execCmd.toUpperCase();
+ }
+ }
  const sm = upper.match(/\bS([0-9.]+)/);
  const fm = upper.match(/\bF([0-9.]+)/);
  const sNum = sm ? Number(sm[1]) : 0;
- const fNum = fm ? Math.max(80, Number(fm[1])) : (upper.startsWith("G0") ? 3000 : 1500);
+ const fNum = fm ? Math.max(60, Number(fm[1])) : (upper.startsWith("G0") ? 3000 : 1500);
  const isBurnMove = !activeRunner.dryRun && upper.startsWith("G1") && sNum > 0;
  if (isBurnMove && !/\bM3\b/i.test(execCmd)) {
  execCmd = execCmd.replace(/\bS([0-9.]+)/i, "M3 S$1");
@@ -12996,11 +13198,16 @@ async function launchLaserOrPreScanRun(startInDryRunMode = false) {
  }
 
  clearInterval(countdownInterval);
+ window.refreshActiveRunnerTiming = null;
  holdLaptopAwake(false);
  serial.runningJob = false;
  activeRunner.active = false;
  state.midScanTarget = null;
  state.startOffsetPct = 0;
+ if (state._compileNeededAfterRun) {
+ state._compileNeededAfterRun = false;
+ scheduleCompile();
+ }
 
  if (!serial.cancelRequested) {
  remEl.textContent = activeRunner.parkFinishRequested ? "🏠 Parked at Start!" : "✅ Finished!";
@@ -13402,6 +13609,10 @@ async function loadJobRecordIntoStudio(rec) {
  state.materialPreset = rec.materialPreset || "pencil";
  state.strengthMult = rec.strengthMult || 1.0;
  state.speedMult = rec.speedMult || 1.0;
+ state.masterSpeedPct = 100;
+ state.masterScalePct = 100;
+ masterSpeedBaselineDepths = null;
+ masterBaselineDepths = null;
  state.customDepthTuned = !!rec.customDepthTuned;
  syncPresetDropdownsUI();
  state.sheetW = rec.sheetW || 40;
@@ -15018,46 +15229,84 @@ document.getElementById("applyCropImgBtn").addEventListener("click", () => {
  showToast(`✂️ Cropped image to ${sel.w.toFixed(1)} × ${sel.h.toFixed(1)} mm!`);
 });
 
-// Simultaneous Master Power & Burn Strength Scale (Scales all 6 depths together while keeping custom per-color ratios!)
+// Independent Direct Master ⚡ Speed Slider (Right = Faster!) & 🔥 Power Slider (Power % Only!)
 let masterBaselineDepths = null;
-document.getElementById("masterLinkSpeedToggle").addEventListener("click", e => {
- state.masterLinkSpeed = !state.masterLinkSpeed;
- e.currentTarget.classList.toggle("active", state.masterLinkSpeed);
- e.currentTarget.textContent = state.masterLinkSpeed ? "🔗 Pwr+Spd" : "🔥 Pwr Only";
- showToast(state.masterLinkSpeed
- ? "🔗 Linked Mode: Master slider scales BOTH Beam Power % and Burn Pace simultaneously!"
- : "🔥 Power-Only Mode: Master slider scales all 6 Beam Powers % while keeping Speeds untouched!");
-});
-document.getElementById("masterDepthScaleSlider").addEventListener("pointerdown", () => {
- pushUndo();
- const curFactor = Math.max(0.35, (state.masterScalePct || 100) / 100);
+let masterSpeedBaselineDepths = null;
+
+function applyMasterSpeedScalePct(pctVal, recordUndo = false) {
+ if (recordUndo) pushUndo();
+ const pct = Math.max(25, Math.min(400, Math.round(Number(pctVal) || 100)));
+ const prevFactor = Math.max(0.25, (state.masterSpeedPct || 100) / 100);
+ if (!masterSpeedBaselineDepths) {
+ masterSpeedBaselineDepths = state.depths.map(d => ({
+ id: d.id,
+ baseSpeed: d.speed / prevFactor
+ }));
+ }
+ state.masterSpeedPct = pct;
+ const factor = pct / 100;
+ for (const d of state.depths) {
+ const b = masterSpeedBaselineDepths.find(x => x.id === d.id);
+ if (!b) continue;
+ d.speed = Math.max(60, Math.min(10000, Math.round(b.baseSpeed * factor)));
+ }
+ state.speedMult = +(factor).toFixed(2);
+ state.customDepthTuned = (pct !== 100 || (state.masterScalePct || 100) !== 100);
+ syncPresetDropdownsUI();
+ renderDepthPalette();
+ renderSpeedTuneRows();
+ if (state.kidsMode && typeof renderKidsDynamicPresetBar === "function") renderKidsDynamicPresetBar();
+ scheduleCompile();
+}
+
+function applyMasterPowerScalePct(pctVal, recordUndo = false) {
+ if (recordUndo) pushUndo();
+ const pct = Math.max(35, Math.min(150, Math.round(Number(pctVal) || 100)));
+ const prevFactor = Math.max(0.35, (state.masterScalePct || 100) / 100);
+ if (!masterBaselineDepths) {
  masterBaselineDepths = state.depths.map(d => ({
  id: d.id,
- basePower: d.power / curFactor,
- baseSpeed: state.masterLinkSpeed ? (d.speed * Math.sqrt(curFactor)) : d.speed
+ basePower: d.power / prevFactor
  }));
-});
-document.getElementById("masterDepthScaleSlider").addEventListener("input", e => {
- const pct = Number(e.target.value) || 100;
- state.masterScalePct = pct;
- document.getElementById("masterDepthScaleVal").textContent = pct + "%";
- const factor = pct / 100;
- if (!masterBaselineDepths) {
- masterBaselineDepths = state.depths.map(d => ({ id: d.id, basePower: d.power, baseSpeed: d.speed }));
  }
+ state.masterScalePct = pct;
+ const factor = pct / 100;
  for (const d of state.depths) {
  const b = masterBaselineDepths.find(x => x.id === d.id);
  if (!b) continue;
  d.power = Math.max(4, Math.min(100, Math.round(b.basePower * factor)));
- if (state.masterLinkSpeed) {
- // Turning down (<100%) lowers power AND gently speeds up travel; turning up (>100%) raises power AND slows travel for deeper carve!
- d.speed = Math.max(60, Math.min(6000, Math.round(b.baseSpeed / Math.sqrt(factor))));
  }
- }
- state.customDepthTuned = (pct !== 100);
+ state.customDepthTuned = (pct !== 100 || (state.masterSpeedPct || 100) !== 100);
+ syncPresetDropdownsUI();
  renderDepthPalette();
  renderSpeedTuneRows();
  scheduleCompile();
+}
+
+document.getElementById("masterSpeedScaleSlider").addEventListener("pointerdown", () => {
+ pushUndo();
+ const curFactor = Math.max(0.25, (state.masterSpeedPct || 100) / 100);
+ masterSpeedBaselineDepths = state.depths.map(d => ({ id: d.id, baseSpeed: d.speed / curFactor }));
+});
+document.getElementById("masterSpeedScaleSlider").addEventListener("input", e => {
+ applyMasterSpeedScalePct(e.target.value, false);
+});
+document.getElementById("masterSpeedResetBtn").addEventListener("click", () => {
+ applyMasterSpeedScalePct(100, true);
+ showToast("⚡ Speed scale reset to 100%");
+});
+
+document.getElementById("masterDepthScaleSlider").addEventListener("pointerdown", () => {
+ pushUndo();
+ const curFactor = Math.max(0.35, (state.masterScalePct || 100) / 100);
+ masterBaselineDepths = state.depths.map(d => ({ id: d.id, basePower: d.power / curFactor }));
+});
+document.getElementById("masterDepthScaleSlider").addEventListener("input", e => {
+ applyMasterPowerScalePct(e.target.value, false);
+});
+document.getElementById("masterLinkSpeedToggle").addEventListener("click", () => {
+ applyMasterPowerScalePct(100, true);
+ showToast("🔥 Beam Power scale reset to 100%");
 });
 
 // Support dragging images directly from another web browser tab (HTML/URL drop) in addition to local files!
@@ -16082,7 +16331,8 @@ function buildDepthsFromKidsMaterialRecord(matRec) {
  const m = matRec || kidsCustomCfg.materials[0] || getDefaultKidsCustomConfig().materials[1];
  const heat = Math.max(0.4, Math.min(1.8, (Number(m.heatPct) || 100) / 100));
  const scaleP = (p) => Math.max(4, Math.min(100, Math.round(Number(p) * heat)));
- const scaleS = (s) => Math.max(60, Math.min(6000, Math.round(Number(s) / Math.sqrt(heat))));
+ const spdScale = Math.max(0.25, Math.min(4.0, (Number(state.masterSpeedPct) || 100) / 100));
+ const scaleS = (s) => Math.max(60, Math.min(10000, Math.round((Number(s) / Math.sqrt(heat)) * spdScale)));
  return [
  { id: 1, name: "Depth 1", label: "Light", color: "#0284c7", mode: "fill", speed: scaleS(m.lightSpd || 1950), power: scaleP(m.lightPwr || 60), passes: 1, lpm: 14, laserCmd: "M3" },
  { id: 2, name: "Depth 2", label: "Medium", color: "#16a34a", mode: "fill", speed: scaleS(m.medSpd || 1500), power: scaleP(m.medPwr || 80), passes: 1, lpm: 14, laserCmd: "M3" },
@@ -16135,10 +16385,53 @@ function renderKidsDynamicPresetBar() {
  return `<button type="button" class="kids-big-preset ${isAct ? "active" : ""}" data-kwood="${m.key}">${m.label}</button>`;
  }).join("");
 
+ const curSpdPct = Math.round(Number(state.masterSpeedPct) || 100);
+ const curDObj = getDepthObj(curD);
  bar.innerHTML = `
  <div class="kids-btn-group" id="kidsDepthBtnGroup">${depthHtml}</div>
  <div class="kids-btn-group" id="kidsWoodBtnGroup">${matHtml}</div>
+ <div class="kids-btn-group" id="kidsSpeedCtrlGroup" style="display:inline-flex;align-items:center;gap:6px;background:rgba(56,189,248,0.12);border:1.5px solid rgba(56,189,248,0.48);padding:4px 10px;border-radius:10px;">
+ <span style="font-weight:800;color:#bae6fd;font-size:13px;">⚡ Speed</span>
+ <input type="range" id="kidsSpeedScaleSlider" min="25" max="350" step="5" value="${Math.min(350, curSpdPct)}" style="width:92px;accent-color:#38bdf8;cursor:pointer;" />
+ <span id="kidsSpeedScaleLbl" style="font-weight:800;color:#e0f2fe;font-size:12.5px;min-width:42px;">${curSpdPct}%</span>
+ <button type="button" class="pill-btn" id="kidsOpenSpeedTuneBtn" style="border-color:#22c55e;color:#bbf7d0;padding:4px 9px;font-size:12px;" title="Fine-tune exact speed &amp; beam power">⚡ ${curDObj ? curDObj.speed : 1500}</button>
+ </div>
  `;
+ const kSpdSlider = bar.querySelector("#kidsSpeedScaleSlider");
+ const kSpdLbl = bar.querySelector("#kidsSpeedScaleLbl");
+ const kTuneBtn = bar.querySelector("#kidsOpenSpeedTuneBtn");
+ if (kSpdSlider) {
+ kSpdSlider.addEventListener("pointerdown", () => {
+ pushUndo();
+ const curFactor = Math.max(0.25, (state.masterSpeedPct || 100) / 100);
+ masterSpeedBaselineDepths = state.depths.map(d => ({ id: d.id, baseSpeed: d.speed / curFactor }));
+ });
+ kSpdSlider.addEventListener("input", ev => {
+ const pct = Math.max(25, Math.min(350, Number(ev.target.value) || 100));
+ state.masterSpeedPct = pct;
+ if (kSpdLbl) kSpdLbl.textContent = pct + "%";
+ const factor = pct / 100;
+ if (!masterSpeedBaselineDepths) {
+ masterSpeedBaselineDepths = state.depths.map(d => ({ id: d.id, baseSpeed: d.speed }));
+ }
+ for (const d of state.depths) {
+ const b = masterSpeedBaselineDepths.find(x => x.id === d.id);
+ if (b) d.speed = Math.max(60, Math.min(10000, Math.round(b.baseSpeed * factor)));
+ }
+ state.customDepthTuned = (pct !== 100);
+ syncPresetDropdownsUI();
+ renderDepthPalette();
+ const liveD = getDepthObj(curD);
+ if (kTuneBtn && liveD) kTuneBtn.textContent = `⚡ ${liveD.speed}`;
+ scheduleCompile();
+ });
+ }
+ if (kTuneBtn) {
+ kTuneBtn.addEventListener("click", () => {
+ if (document.body.classList.contains("kids-layout-edit")) return;
+ openSpeedTuneForDepth(curD);
+ });
+ }
 
  bar.querySelectorAll("[data-kdepth]").forEach(btn => {
  btn.addEventListener("click", () => {
@@ -19412,7 +19705,7 @@ setTimeout(() => { autoResumeOrConnectWifiBridge(true); }, 280);
 
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
  window.addEventListener("load", () => {
- navigator.serviceWorker.register("sw.js?v=44").catch(() => {});
+ navigator.serviceWorker.register("sw.js?v=45").catch(() => {});
  });
 }
 </script>
@@ -19721,7 +20014,7 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
   if ("caches" in window) {
     caches.keys().then(keys => {
       keys.forEach(k => {
-        if ((k.startsWith("laserpaint-") || k.startsWith("ourbeam-")) && !k.endsWith("-v44")) caches.delete(k).catch(() => {});
+        if ((k.startsWith("laserpaint-") || k.startsWith("ourbeam-")) && !k.endsWith("-v45")) caches.delete(k).catch(() => {});
       });
     }).catch(() => {});
   }
@@ -22379,9 +22672,14 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
       return;
     }
 
-    const dockW = document.body.classList.contains("kids-mode") ? 352 : 372;
+    if (typeof window.syncV34DockAndCanvas === "function") {
+      window.syncV34DockAndCanvas();
+      return;
+    }
+    const vpW33 = document.documentElement.clientWidth || window.innerWidth;
+    const dockW = Math.round(Math.min(338, Math.max(304, vpW33 * 0.252)));
     document.documentElement.style.setProperty("--v33-dock-w", dockW + "px");
-    const dockLeft = window.innerWidth - dockW;
+    const dockLeft = vpW33 - dockW;
 
     // Measure ONLY the topbar buttons/inputs that actually sit in the right [dockLeft..innerWidth] zone
     // so #rightDock tucks flush right under Quick Photo | Database | Sync (Row 1) with zero empty top gap!
@@ -22555,8 +22853,14 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
       const ae = document.activeElement;
       if (!ae || !ae.tagName) return;
       const tag = ae.tagName.toLowerCase();
-      if (tag === "select" || (tag === "input" && (ae.type || "").toLowerCase() === "range")) {
+      if (tag === "input" && (ae.type || "").toLowerCase() === "range") {
         setTimeout(() => { try { ae.blur(); } catch (_) {} }, 0);
+      }
+    });
+    document.addEventListener("change", e => {
+      const t = e.target;
+      if (t && t.tagName && t.tagName.toLowerCase() === "select") {
+        setTimeout(() => { try { t.blur(); } catch (_) {} }, 0);
       }
     });
 
@@ -22703,12 +23007,12 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
   /* 2. Small-Screen Defrag: Continuous Row Packing (Eliminates 1–2 Wasted Button Rows in Pro & Apprentice!) */
   @media (min-width: 860px) {
     :root {
-      --v33-dock-w: clamp(326px, 26.8vw, 352px);
+      --v33-dock-w: clamp(304px, 25.2vw, 338px);
       --v33-dock-top: 40px;
       --v33-dock-h: 600px;
     }
     body.kids-mode {
-      --v33-dock-w: clamp(324px, 26.8vw, 348px);
+      --v33-dock-w: clamp(304px, 25.2vw, 336px);
     }
 
     /* Unwrap Topbar clusters so buttons pack without dead mid-row gaps */
@@ -22862,7 +23166,17 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
       width: 100% !important;
       padding: 3px 6px !important;
       gap: 4px 5px !important;
-      justify-content: space-between !important;
+      justify-content: flex-start !important;
+      flex-wrap: wrap !important;
+    }
+    #rightDock .dock-card {
+      min-width: 0 !important;
+      max-width: 100% !important;
+      padding: 7px 8px !important;
+    }
+    #rightDock .btn,
+    #rightDock .pill-btn {
+      min-width: 0 !important;
     }
     #proPresetBoxWrap select.compact-select {
       padding: 3px 5px !important;
@@ -22986,7 +23300,7 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
   if ("caches" in window) {
     caches.keys().then(keys => {
       keys.forEach(k => {
-        if ((k.startsWith("laserpaint-") || k.startsWith("ourlight-") || k.startsWith("ourbeam-")) && !k.endsWith("-v44")) {
+        if ((k.startsWith("laserpaint-") || k.startsWith("ourlight-") || k.startsWith("ourbeam-")) && !k.endsWith("-v45")) {
           caches.delete(k).catch(() => {});
         }
       });
@@ -23044,6 +23358,7 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
 
   /* 4. Upgraded Full-Height Dock Sync (>= 860px so 125%-150% scaled Windows laptops ALWAYS stay unblocked!) */
   function syncV34DockAndCanvas() {
+    window.syncV34DockAndCanvas = syncV34DockAndCanvas;
     const shell = document.querySelector(".app-shell");
     const topbar = document.querySelector(".topbar");
     const ws = document.querySelector(".workspace");
@@ -23068,9 +23383,10 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
       return;
     }
 
-    const dockW = Math.round(Math.min(352, Math.max(324, window.innerWidth * 0.268)));
+    const vpW = document.documentElement.clientWidth || window.innerWidth;
+    const dockW = Math.round(Math.min(338, Math.max(304, vpW * 0.252)));
     document.documentElement.style.setProperty("--v33-dock-w", dockW + "px");
-    const dockLeft = window.innerWidth - dockW;
+    const dockLeft = vpW - dockW;
 
     let dockTop = 0;
     topbar.querySelectorAll(".btn, .job-title-input, img").forEach(el => {
@@ -23203,7 +23519,7 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
     if (!frameLoadedOnce || !frame.getAttribute("src")) {
       pendingAutoSculptOnReady = Boolean(autoSculptSelected);
       frameLoadedOnce = true;
-      frame.setAttribute("src", "3d.html?embed=1&v=44");
+      frame.setAttribute("src", "3d.html?embed=1&v=45");
     } else {
       postCanvasImageTo3dFrame(Boolean(autoSculptSelected));
     }
@@ -23250,6 +23566,11 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
           }
         }
         state.customDepthTuned = true;
+        state.masterSpeedPct = 100;
+        state.masterScalePct = 100;
+        masterSpeedBaselineDepths = null;
+        masterBaselineDepths = null;
+        syncPresetDropdownsUI?.();
         renderDepthPalette?.();
       }
 
