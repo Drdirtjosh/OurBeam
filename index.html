@@ -9,11 +9,11 @@
 <meta name="apple-mobile-web-app-title" content="ourBeam" />
 <meta name="application-name" content="ourBeam" />
 <meta name="theme-color" content="#0a1222" />
-<link rel="icon" type="image/x-icon" href="favicon.ico?v=41" />
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=41" />
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=41" />
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=41" />
-<link rel="manifest" href="manifest.json?v=41" />
+<link rel="icon" type="image/x-icon" href="favicon.ico?v=42" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=42" />
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=42" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=42" />
+<link rel="manifest" href="manifest.json?v=42" />
 <title>index</title>
 <style>
  :root {
@@ -732,6 +732,13 @@
  padding: 10px 15px;
  font-size: 14.5px;
  border-radius: 12px;
+ }
+ body.kids-mode #traceBoxBtn {
+ background: rgba(56, 189, 248, 0.20);
+ border: 2px solid #38bdf8 !important;
+ color: #f0f9ff !important;
+ font-size: 15.5px;
+ padding: 10px 16px;
  }
  body.kids-mode #scanPerimeterTopBtn {
  background: rgba(168, 85, 247, 0.24);
@@ -1967,6 +1974,15 @@
  5. Fixed & Upgraded Vivid Background Selector Cards in Kid / Apprentice Mode!
  6. Full Wireless Wi-Fi Laser Studio Modal (Hotspot + Home 2.4G Pairing + Auto-Find!)
  ========================================================================= */
+ #traceBoxBtn {
+ background: rgba(56, 189, 248, 0.18);
+ border: 1.5px solid #38bdf8 !important;
+ color: #f0f9ff !important;
+ font-weight: 800;
+ }
+ #traceBoxBtn:hover {
+ background: rgba(56, 189, 248, 0.30);
+ }
  #scanPerimeterTopBtn {
  background: rgba(168, 85, 247, 0.22);
  border: 1.5px solid #c084fc !important;
@@ -2180,7 +2196,7 @@
  <!-- ROW 1: TOP BAR -->
  <header class="topbar">
  <div class="nav-cluster">
- <img src="data:image/jpeg;base64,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" alt="ourBeam" title="ourBeam v41 — Family &amp; Shop Laser Studio (ourbeam.alongwithyou.app)" style="width:34px;height:34px;border-radius:9px;border:2px solid #38bdf8;box-shadow:0 0 10px rgba(56,189,248,0.45);object-fit:cover;flex-shrink:0;" />
+ <img src="data:image/jpeg;base64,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" alt="ourBeam" title="ourBeam v42 — Family &amp; Shop Laser Studio (ourbeam.alongwithyou.app)" style="width:34px;height:34px;border-radius:9px;border:2px solid #38bdf8;box-shadow:0 0 10px rgba(56,189,248,0.45);object-fit:cover;flex-shrink:0;" />
  <button class="btn btn-back" id="globalBackBtn" title="Go back / Undo last step">← Back</button>
  <button class="btn btn-layers" id="toggleLayersBtn" title="Show & organize all layers">📑 Layers (<span id="layerCountBadge">1</span>)</button>
  <button class="btn btn-copy" id="topCopyLayerBtn" title="Copy / Duplicate selected layer (Ctrl+D)">⧉ Copy</button>
@@ -2638,14 +2654,14 @@
  <div class="dock-title">
  <span>Laser Connection</span>
  <div class="status-pill">
- <span class="status-dot sim" id="connDot"></span>
- <span id="connText">Phone Practice</span>
+ <span class="status-dot" id="connDot"></span>
+ <span id="connText">Not Connected</span>
  </div>
  </div>
  <div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;">
  <button class="btn btn-primary" id="connectBtn" style="flex:1.2;justify-content:center;padding:6px 9px;">🔌 Plug In Laser</button>
  <button class="btn" id="wifiConnectBtn" style="padding:6px 8px;" title="Connect over local shop Wi-Fi">📶 Wi-Fi</button>
- <button class="pill-btn active" id="simModeBtn" style="padding:6px 8px;" title="Toggle Screen Practice Mode">🧪 Practice</button>
+ <button class="pill-btn" id="simModeBtn" style="padding:6px 8px;" title="Toggle Screen Practice Mode">🧪 Practice</button>
  <button class="btn" id="connDoctorBtn" style="padding:6px 8px;border-color:#38bdf8;color:#bae6fd;" title="Connection Checkup &amp; Quick Fixes">🩺 Help</button>
  </div>
  <div id="liveHardwareQuickRow" style="display:none;gap:4px;flex-wrap:wrap;">
@@ -3448,7 +3464,7 @@ Tap <strong>◍ Quick Area</strong> on the left and <strong>brush across any obj
 <div class="toast" id="toastEl">Saved!</div>
 
 <script>
-document.title = "ourBeam v41 — Family & Shop Laser Studio (ourbeam.alongwithyou.app)";
+document.title = "ourBeam v42 — Family & Shop Laser Studio (ourbeam.alongwithyou.app)";
 /* =========================================================================
  LASERPAINT STUDIO v4 — UPGRADED FOR JOSHUA
  1. Custom Cut Area W × H mm Grid + Restored Top/Left X & Y Rulers + Live X/Y Boxes
@@ -3560,7 +3576,7 @@ const state = {
  brushWidthMm: 1.0,
  jogStepMm: 5,
  aimDotActive: false,
- simMode: true,
+ simMode: false,
  showSimOverlay: true,
  simBeam: null,
 crosshair: { x: 20.0, y: 25.0 },
@@ -10410,10 +10426,11 @@ async function checkLocalWifiBridgeAvailable() {
  candidates.push("");
  }
  candidates.push(LOCAL_WIFI_BRIDGE_URL);
+ if (!candidates.includes("http://localhost:8765")) candidates.push("http://localhost:8765");
  for (const base of candidates) {
  try {
  const ctrl = new AbortController();
- const tid = setTimeout(() => ctrl.abort(), 750);
+ const tid = setTimeout(() => ctrl.abort(), 800);
  const res = await fetch(`${base}/api/wifi/ping`, { signal: ctrl.signal });
  clearTimeout(tid);
  if (res.ok) {
@@ -10422,12 +10439,66 @@ async function checkLocalWifiBridgeAvailable() {
  wifi.bridgeAvailable = true;
  wifi.bridgeBase = base;
  wifi.bridgeSubnets = data.subnets || [];
+ wifi.bridgePingData = data;
  return true;
  }
  }
  } catch (_) {}
  }
  wifi.bridgeAvailable = false;
+ wifi.bridgePingData = null;
+ return false;
+}
+
+async function autoResumeOrConnectWifiBridge(silent = true) {
+ if (isHardwareLive()) return true;
+ if (wifi._autoResumeInFlight) return wifi._autoResumeInFlight;
+ wifi._autoResumeInFlight = (async () => {
+ try {
+ const hasBridge = await checkLocalWifiBridgeAvailable();
+ if (!hasBridge) return false;
+ const d = wifi.bridgePingData || {};
+ if (d.connected && d.host) {
+ wifi.lastDropReason = "";
+ wifi.mode = "bridge";
+ wifi.connected = true;
+ wifi.host = `${d.host}:${d.port || 8847}`;
+ state.simMode = false;
+ document.getElementById("simModeBtn")?.classList.remove("active");
+ startWifiBridgePolling();
+ setConnBadge("online", "Wi-Fi Ready");
+ await prepareHardwareForMotion(false);
+ refreshWifiModalUI();
+ if (!silent) showToast(`📶 Reconnected to Laser Wi-Fi (${d.host})!`);
+ logActivity(`✓ Reconnected active Wi-Fi bridge session (${wifi.host}).`, "ok");
+ return true;
+ }
+ const savedTarget = (wifi.homeHost || localStorage.getItem("laserpaint_wifi_home_host") || localStorage.getItem("laserpaint_wifi_host") || "").trim();
+ if (savedTarget) {
+ const ok = await connectWifiToAddress(savedTarget, silent);
+ return Boolean(ok);
+ }
+ return false;
+ } catch (_) {
+ return false;
+ } finally {
+ wifi._autoResumeInFlight = null;
+ }
+ })();
+ return wifi._autoResumeInFlight;
+}
+
+async function ensureHardwareOrExplicitPractice() {
+ if (isHardwareLive()) return true;
+ const resumed = await autoResumeOrConnectWifiBridge(false);
+ if (resumed && isHardwareLive()) return true;
+ if (state.simMode) return true;
+ showToast("🔌 Laser isn't connected yet — tap 📶 Wi-Fi or 🔌 Plug In Laser first!");
+ if (wifi.bridgeAvailable || wifi.homeHost || !("serial" in navigator)) {
+ openLaserWifiModal();
+ } else {
+ openConnDoctorModal();
+ }
  return false;
 }
 
@@ -10627,16 +10698,19 @@ async function attemptDirectBrowserWebSocket(host, explicitPort) {
  return false;
 }
 
-async function connectWifiToAddress(rawInput) {
- if (wifi.connecting) return;
+async function connectWifiToAddress(rawInput, silentFail = false) {
+ if (wifi.connecting) return false;
  const { host, port } = parseCleanHostAndPort(rawInput || document.getElementById("wifiHostInput")?.value || wifi.host);
- if (!host) return showToast("Enter your laser's Wi-Fi address (like 192.168.0.1) or tap 🔍 Auto-Find!");
+ if (!host) {
+ if (!silentFail) showToast("Enter your laser's Wi-Fi address (like 192.168.0.1) or tap 🔍 Auto-Find!");
+ return false;
+ }
 
  wifi.connecting = true;
  if (wifi.connected) await disconnectLaserWifi(true);
- setConnBadge("busy", "Connecting Wi-Fi...");
+ if (!silentFail) setConnBadge("busy", "Connecting Wi-Fi...");
  const banner = document.getElementById("wifiModalLiveBanner");
- if (banner) banner.innerHTML = `<strong style="color:#7dd3fc;">⏳ Connecting wirelessly to ${host}...</strong>`;
+ if (banner && !silentFail) banner.innerHTML = `<strong style="color:#7dd3fc;">⏳ Connecting wirelessly to ${host}...</strong>`;
 
  try {
  // 1. Try Windows Local Wi-Fi Bridge first (supports Longer Ray5 Mini raw port 8847, 8080, 23 even from HTTPS!)
@@ -10660,13 +10734,13 @@ async function connectWifiToAddress(rawInput) {
  localStorage.setItem("laserpaint_wifi_home_host", data.host);
  }
  state.simMode = false;
+ serial._softLimitsCleared = false;
  document.getElementById("simModeBtn")?.classList.remove("active");
  if (document.getElementById("simModeBtn")) document.getElementById("simModeBtn").textContent = "🧪 Practice";
  startWifiBridgePolling();
  setConnBadge("online", "Wi-Fi Connected!");
- await writeTransport("$X\n$32=1\nG21\nG91\nM5 S0\n?\n");
- await drainPendingSerialAcks(300);
- serial.alarmLocked = false;
+ await prepareHardwareForMotion(true);
+ await sendCmdAndWait("M5 S0", 2000);
  refreshWifiModalUI();
  logActivity(`✓ Longer laser connected over Wi-Fi (${wifi.host})!`, "ok");
  showToast(`📶 Laser Wi-Fi Connected (${data.host})!`);
@@ -10684,11 +10758,12 @@ async function connectWifiToAddress(rawInput) {
  localStorage.setItem("laserpaint_wifi_home_host", host);
  }
  state.simMode = false;
+ serial._softLimitsCleared = false;
  document.getElementById("simModeBtn")?.classList.remove("active");
  if (document.getElementById("simModeBtn")) document.getElementById("simModeBtn").textContent = "🧪 Practice";
  setConnBadge("online", "Wi-Fi Connected!");
- await writeTransport("$X\n$32=1\nG21\nG91\nM5 S0\n?\n");
- await drainPendingSerialAcks(260);
+ await prepareHardwareForMotion(true);
+ await sendCmdAndWait("M5 S0", 2000);
  refreshWifiModalUI();
  logActivity(`✓ Longer laser connected over Wi-Fi WebSocket (${wifi.host})!`, "ok");
  showToast(`📶 Laser Wi-Fi Connected (${host})!`);
@@ -10698,6 +10773,7 @@ async function connectWifiToAddress(rawInput) {
 
  // Honest, plain-English guidance if unreachable
  setConnBadge(state.simMode ? "sim" : "", state.simMode ? "Phone Practice" : "Not Connected");
+ if (!silentFail) {
  if (!hasBridge && location.protocol === "https:") {
  if (banner) {
  banner.style.borderColor = "#f59e0b";
@@ -10710,6 +10786,7 @@ async function connectWifiToAddress(rawInput) {
  banner.innerHTML = `<strong style="color:#fca5a5;">⚠️ No Answer at ${host}</strong><div style="font-size:12px;color:#cbd5e1;margin-top:3px;">Make sure the laser is powered ON and your computer is on the same Wi-Fi (either <strong>LongerLaser_XXXX</strong> for <code>192.168.0.1</code>, or your 2.4G Home Wi-Fi), or tap <strong>🔍 Auto-Find My Laser</strong>!</div>`;
  }
  showToast(`No laser reply at ${host} — try 🔍 Auto-Find My Laser!`);
+ }
  }
  return false;
  } finally {
@@ -10957,9 +11034,10 @@ async function connectLaserCable(forceNewPicker = false) {
 
  serial.verifiedReply = answered;
 
- // Stage 3: Automatically clear any power-on startup lock ($X) and initialize safe relative laser-off mode!
- await writeTransport("$X\n$32=1\nG21\nG91\nM5 S0\n");
- await drainPendingSerialAcks(320);
+ // Stage 3: Automatically clear any power-on startup lock, disable soft-limit traps, and initialize safe relative mode!
+ serial._softLimitsCleared = false;
+ await prepareHardwareForMotion(true);
+ await sendCmdAndWait("M5 S0", 2000);
 
  if (answered || serial.rxByteTotal > 0) {
  serial.verifiedReply = true;
@@ -11067,51 +11145,76 @@ function processIncoming(chunk) {
  if (r) r({ ok: true });
  } else if (low.startsWith("error:")) {
  const codeNum = parseInt(low.split(":")[1] || "0", 10);
- // error:9 = machine in startup/boundary lock -> send clean unlock without rebooting controller!
- if (codeNum === 9 && !serial.runningJob) {
+ if (codeNum === 9) {
  serial.alarmLocked = true;
+ if (!serial.runningJob) {
  const nowU = Date.now();
  if (nowU - (serial._lastAutoUnlockTs || 0) > 1200) {
  serial._lastAutoUnlockTs = nowU;
- writeTransport("$X\nG21\nG91\n").catch(() => {});
+ writeTransport("$X\n$20=0\nG21\nG91\n").catch(() => {});
  setTimeout(() => { if (!serial.runningJob) serial.okResolvers = []; }, 220);
- logActivity("🔓 Auto-cleared laser startup lock — try your move again!", "ok");
+ logActivity("🔓 Auto-cleared laser startup lock — ready to move!", "ok");
+ }
  }
  }
  const r = serial.okResolvers.shift();
  if (r) r({ ok: false, errCode: codeNum });
  } else if (low.includes("reset to continue")) {
  serial.alarmLocked = true;
+ serial.criticalResetNeeded = true;
+ while (serial.okResolvers.length) {
+ const r = serial.okResolvers.shift();
+ if (r) r({ ok: false, alarm: true, resetNeeded: true });
+ }
  if (!serial.runningJob) {
  const nowR = Date.now();
  if (nowR - (serial._lastHardResetTs || 0) > 2000) {
  serial._lastHardResetTs = nowR;
  writeTransport("\x18").catch(() => {});
  setTimeout(() => {
+ serial.criticalResetNeeded = false;
  writeTransport("$X\n$20=0\nG21\nG91\nM5 S0\n").catch(() => {});
  setTimeout(() => {
  serial.alarmLocked = false;
+ serial._softLimitsCleared = true;
  if (!serial.runningJob) serial.okResolvers = [];
  setConnBadge("online", wifi.connected ? "Wi-Fi Ready" : "Laser Ready");
  }, 260);
- }, 600);
+ }, 650);
  }
  }
  } else if (low.includes("alarm") || low.includes("<alarm")) {
  serial.alarmLocked = true;
+ if (low.includes("alarm:1") || low.includes("alarm:2")) {
+ serial.criticalResetNeeded = true;
+ serial._softLimitsCleared = false;
+ }
+ if (low.startsWith("alarm:")) {
+ while (serial.okResolvers.length) {
+ const r = serial.okResolvers.shift();
+ if (r) r({ ok: false, alarm: true, resetNeeded: Boolean(serial.criticalResetNeeded) });
+ }
+ }
  if (low.includes("alarm:2") && !serial.runningJob) {
  const nowA = Date.now();
- if (nowA - (serial._lastAutoUnlockTs || 0) > 1200) {
+ if (nowA - (serial._lastAutoUnlockTs || 0) > 1500) {
  serial._lastAutoUnlockTs = nowA;
+ writeTransport("\x18").catch(() => {});
+ setTimeout(() => {
+ serial.criticalResetNeeded = false;
  writeTransport("$X\n$20=0\nG21\nG91\n").catch(() => {});
- setTimeout(() => { if (!serial.runningJob) serial.okResolvers = []; }, 220);
+ serial._softLimitsCleared = true;
+ serial.alarmLocked = false;
+ setTimeout(() => { if (!serial.runningJob) serial.okResolvers = []; }, 240);
+ }, 650);
  logActivity("🔓 Cleared boundary lock automatically.", "ok");
  }
- } else if (!low.includes("<alarm")) {
+ } else if (!low.includes("<alarm") && !serial.runningJob) {
  setConnBadge("alarm", "Laser Locked");
- logActivity("🔒 Laser reported a safety lock — tap 🔓 Unlock (or 🏠 Home) in Laser Connection.", "err");
+ logActivity("🔒 Laser reported a safety lock — tap 🔓 Unlock in Laser Connection.", "err");
  }
  } else if (low.includes("caution: unlocked") || low.includes("<idle")) {
+ serial.criticalResetNeeded = false;
  if (serial.alarmLocked && !serial.runningJob) {
  serial.alarmLocked = false;
  setConnBadge("online", wifi.connected ? "Wi-Fi Ready" : "Laser Ready");
@@ -11120,7 +11223,9 @@ function processIncoming(chunk) {
  }
 }
 
-async function writeTransport(str) {
+let _transportWriteChain = Promise.resolve();
+
+async function _writeTransportImmediate(str) {
  if (serial.connected && serial.writer) {
  await serial.writer.write(new TextEncoder().encode(str));
  } else if (wifi.connected && wifi.mode === "bridge") {
@@ -11138,19 +11243,88 @@ async function writeTransport(str) {
  }
 }
 
+function writeTransport(str) {
+ const next = _transportWriteChain.then(() => _writeTransportImmediate(str));
+ _transportWriteChain = next.catch(() => {});
+ return next;
+}
+
 function sendCmdAndWait(cmd, timeoutMs = 15000) {
  const clean = cmd.split(";")[0].trim();
  if (!clean || !isHardwareLive()) return Promise.resolve({ ok: true });
- return new Promise(async resolve => {
+ return new Promise(resolve => {
+ let settled = false;
  const t = setTimeout(() => {
+ if (settled) return;
+ settled = true;
  const idx = serial.okResolvers.indexOf(done);
  if (idx !== -1) serial.okResolvers.splice(idx, 1);
  resolve({ ok: true, timedOut: true });
  }, timeoutMs);
- function done(res) { clearTimeout(t); resolve(res); }
+ function done(res) {
+ if (settled) return;
+ settled = true;
+ clearTimeout(t);
+ resolve(res);
+ }
  serial.okResolvers.push(done);
- try { await writeTransport(clean + "\n"); } catch (_) { clearTimeout(t); resolve({ ok: false }); }
+ writeTransport(clean + "\n").catch(() => {
+ if (settled) return;
+ settled = true;
+ clearTimeout(t);
+ const idx = serial.okResolvers.indexOf(done);
+ if (idx !== -1) serial.okResolvers.splice(idx, 1);
+ resolve({ ok: false, transportErr: true });
  });
+ });
+}
+
+function getMaxInFlightCmds() {
+ return (wifi.connected && wifi.mode === "bridge") ? 2 : 4;
+}
+
+async function prepareHardwareForMotion(isNewSession = false) {
+ if (!isHardwareLive()) return false;
+ await drainPendingSerialAcks(60);
+ if (serial.criticalResetNeeded) {
+ try { await writeTransport("\x18"); } catch (_) {}
+ await new Promise(r => setTimeout(r, 650));
+ await drainPendingSerialAcks(140);
+ serial.criticalResetNeeded = false;
+ serial._softLimitsCleared = false;
+ }
+ try { await writeTransport("~"); } catch (_) {}
+ await new Promise(r => setTimeout(r, 35));
+ const unlockRes = await sendCmdAndWait("$X", 2200);
+ if (unlockRes && (unlockRes.timedOut || unlockRes.resetNeeded)) {
+ try { await writeTransport("\x18"); } catch (_) {}
+ await new Promise(r => setTimeout(r, 650));
+ await drainPendingSerialAcks(140);
+ serial.criticalResetNeeded = false;
+ serial._softLimitsCleared = false;
+ await sendCmdAndWait("$X", 2500);
+ }
+ if (isNewSession || !serial._softLimitsCleared) {
+ await sendCmdAndWait("$20=0", 2500);
+ if (isNewSession) {
+ await sendCmdAndWait("$32=1", 2500);
+ }
+ serial._softLimitsCleared = true;
+ }
+ await sendCmdAndWait("G21", 2500);
+ await sendCmdAndWait("G91", 2500);
+ serial.alarmLocked = false;
+ return true;
+}
+
+async function sendMotionWithAutoUnlock(cmd, timeoutMs = 15000, restoreModeCmd = "") {
+ let res = await sendCmdAndWait(cmd, timeoutMs);
+ if (!serial.cancelRequested && res && (res.errCode === 9 || res.alarm || res.resetNeeded)) {
+ await prepareHardwareForMotion(true);
+ if (restoreModeCmd) await sendCmdAndWait(restoreModeCmd, 2500);
+ res = await sendCmdAndWait(cmd, timeoutMs);
+ }
+ return res;
 }
 
 async function emergencyStop() {
@@ -11201,14 +11375,16 @@ document.getElementById("emergencyStopBtn").addEventListener("click", emergencyS
 document.getElementById("cancelJobBtn").addEventListener("click", emergencyStop);
 
 async function clearLaserLockAction() {
- if (!isHardwareLive()) return showToast("Plug in your laser (or connect Wi-Fi) first!");
+ if (!isHardwareLive()) {
+ const ok = await autoResumeOrConnectWifiBridge(false);
+ if (!ok) return showToast("Plug in your laser (or connect Wi-Fi) first!");
+ }
  serial.jogBusy = false;
  while (serial.okResolvers.length) serial.okResolvers.shift()({ ok: true });
- await writeTransport("$X\nG21\nG91\nM5 S0\n");
- await drainPendingSerialAcks(260);
- serial.alarmLocked = false;
+ await prepareHardwareForMotion(true);
+ await sendCmdAndWait("M5 S0", 2000);
  setConnBadge("online", wifi.connected ? "Wi-Fi Ready" : "Laser Ready");
- logActivity("🔓 Laser lock cleared — ready to move or start!", "ok");
+ logActivity("🔓 Laser lock cleared — ready to move, trace, or burn!", "ok");
  showToast("🔓 Laser Unlocked & Ready!");
 }
 document.getElementById("unlockBtn").addEventListener("click", clearLaserLockAction);
@@ -11321,8 +11497,11 @@ async function movePhysicalOrPracticeHeadDelta(dx, dy) {
  return true;
  }
  if (!isHardwareLive()) {
- showToast("Plug in your laser cable or connect Wi-Fi (or turn on Practice Mode)");
+ const resumed = await autoResumeOrConnectWifiBridge(false);
+ if (!resumed || !isHardwareLive()) {
+ showToast("Plug in your laser cable or tap 📶 Wi-Fi first!");
  return false;
+ }
  }
  const nowTs = performance.now();
  if (serial.jogBusy && (nowTs - (serial.jogBusySince || 0) < 6000)) return false;
@@ -11816,14 +11995,9 @@ async function executeCrosshairTraceWaypoints(loopsOrWaypoints, cx, cy, statusHe
 
  try {
  if (isHardwareLive()) {
- await drainPendingSerialAcks(80);
- if (serial.alarmLocked) {
- await sendCmdAndWait("$X", 2500);
- serial.alarmLocked = false;
- }
- await sendCmdAndWait("G21", 2500);
- await sendCmdAndWait("G91", 2500);
+ await prepareHardwareForMotion(false);
  let curRx = 0, curRy = 0;
+ const maxQ = getMaxInFlightCmds();
 
  for (const lp of cleanLoops) {
  if (serial.cancelRequested) break;
@@ -11832,14 +12006,7 @@ async function executeCrosshairTraceWaypoints(loopsOrWaypoints, cx, cy, statusHe
  const jumpDx = +(sRx - curRx).toFixed(3), jumpDy = +(sRy - curRy).toFixed(3);
  await sendCmdAndWait("M5 S0", 2500);
  if (Math.abs(jumpDx) > 0.001 || Math.abs(jumpDy) > 0.001) {
- const jRes = await sendCmdAndWait(`G1 X${jumpDx} Y${jumpDy} S0 F2000`, 15000);
- if (jRes && jRes.errCode === 9) {
- await sendCmdAndWait("$X", 2500);
- serial.alarmLocked = false;
- await sendCmdAndWait("G21", 2500);
- await sendCmdAndWait("G91", 2500);
- await sendCmdAndWait(`G1 X${jumpDx} Y${jumpDy} S0 F2000`, 15000);
- }
+ await sendMotionWithAutoUnlock(`G1 X${jumpDx} Y${jumpDy} S0 F2000`, 15000, "M5 S0");
  curRx = +(curRx + jumpDx).toFixed(3);
  curRy = +(curRy + jumpDy).toFixed(3);
  }
@@ -11848,7 +12015,7 @@ async function executeCrosshairTraceWaypoints(loopsOrWaypoints, cx, cy, statusHe
  state.simBeam.y = cy - curRy;
  }
  await sendCmdAndWait("M3 S35", 2500);
- const qPromises = [];
+ const qEntries = [];
  for (let k = 1; k < lp.length; k++) {
  if (serial.cancelRequested) break;
  const tRx = +(lp[k][0] - cx).toFixed(3), tRy = +(cy - lp[k][1]).toFixed(3);
@@ -11868,15 +12035,34 @@ async function executeCrosshairTraceWaypoints(loopsOrWaypoints, cx, cy, statusHe
  if (fillEl) fillEl.style.width = pct + "%";
  if (pctEl) pctEl.textContent = pct + "%";
  requestRender();
- qPromises.push(sendCmdAndWait(`G1 X${dx} Y${dy} S35 F1100`, 15000));
- if (qPromises.length >= 4) await qPromises.shift();
+ const segCmd = `G1 X${dx} Y${dy} S35 F1100`;
+ qEntries.push({ cmd: segCmd, p: sendCmdAndWait(segCmd, 15000) });
+ if (qEntries.length >= maxQ) {
+ const finished = qEntries.shift();
+ const segRes = await finished.p;
+ if (!serial.cancelRequested && segRes && (segRes.errCode === 9 || segRes.alarm || segRes.resetNeeded)) {
+ while (qEntries.length) await qEntries.shift().p;
+ await prepareHardwareForMotion(true);
+ await sendCmdAndWait("M3 S35", 2500);
+ await sendCmdAndWait(finished.cmd, 15000);
  }
- while (qPromises.length) await qPromises.shift();
+ }
+ }
+ while (qEntries.length) {
+ const finished = qEntries.shift();
+ const segRes = await finished.p;
+ if (!serial.cancelRequested && segRes && (segRes.errCode === 9 || segRes.alarm || segRes.resetNeeded)) {
+ while (qEntries.length) await qEntries.shift().p;
+ await prepareHardwareForMotion(true);
+ await sendCmdAndWait("M3 S35", 2500);
+ await sendCmdAndWait(finished.cmd, 15000);
+ }
+ }
  }
  await sendCmdAndWait("M5 S0", 2500);
  const backDx = +(-curRx).toFixed(3), backDy = +(-curRy).toFixed(3);
  if (!serial.cancelRequested && (Math.abs(backDx) > 0.001 || Math.abs(backDy) > 0.001)) {
- await sendCmdAndWait(`G1 X${backDx} Y${backDy} S0 F2200`, 15000);
+ await sendMotionWithAutoUnlock(`G1 X${backDx} Y${backDy} S0 F2200`, 15000, "M5 S0");
  }
  await forceLaserBeamOffAfterRun();
  } else {
@@ -11931,9 +12117,10 @@ async function parkLaserDrawToCrosshairBeforeTrace() {
 
 document.getElementById("traceBoxBtn").addEventListener("click", async () => {
  if (isActivelyBurningOrTracingNow()) return showToast("Wait until current run finishes (or tap 🛑 STOP)!");
- await parkLaserDrawToCrosshairBeforeTrace();
  const vis = state.items.filter(i => !i.hidden);
  if (!vis.length) return showToast("Place an image, sticker, text, or shape first!");
+ if (!(await ensureHardwareOrExplicitPractice())) return;
+ await parkLaserDrawToCrosshairBeforeTrace();
  rightDock.classList.remove("drawer-open");
 
  const sel = state.items.find(i => i.id === state.selectedId && !i.hidden);
@@ -11946,47 +12133,77 @@ document.getElementById("traceBoxBtn").addEventListener("click", async () => {
  const yTop = +(cy - b.y).toFixed(3), yBot = +(cy - (b.y + b.h)).toFixed(3);
  const wSpan = +(xR - xL).toFixed(3), hSpan = +(yTop - yBot).toFixed(3);
 
+ const barWrap = document.getElementById("bgPrintBar");
+ const titleEl = document.getElementById("bgPrintTitle");
+ const remEl = document.getElementById("bgPrintRemaining");
+ const fillEl = document.getElementById("bgPrintFill");
+ const pctEl = document.getElementById("bgPrintPct");
+ const scrubRow = document.getElementById("midScanScrubberRow");
+
  serial.runningJob = true;
+ serial.paused = false;
  serial.cancelRequested = false;
  state.crosshairTracingActive = true;
  state.simBeam = { x: cx, y: cy, powerOn: true, trail: [] };
+ if (barWrap) barWrap.classList.add("active");
+ if (scrubRow) scrubRow.style.display = "none";
+ if (titleEl) titleEl.textContent = `⬚ Tracing Square Box (${b.w.toFixed(1)} × ${b.h.toFixed(1)} mm)`;
+ if (remEl) remEl.textContent = isHardwareLive() ? "🔦 Physical Laser Box Trace..." : "🔦 Screen Box Preview...";
+ if (fillEl) fillEl.style.width = "0%";
+ if (pctEl) pctEl.textContent = "0%";
  setConnBadge("busy", "Tracing Box...");
  requestRender();
 
  try {
  if (isHardwareLive()) {
- await drainPendingSerialAcks(80);
- const traceSeq = [
- ...(serial.alarmLocked ? ["$X"] : []), "G21", "G91", "M3 S35",
- `G1 X${xL} Y${yBot} S35 F1500`,
- `G1 X${wSpan} Y0 S35 F1200`, `G1 X0 Y${hSpan} S35 F1200`, `G1 X${+(-wSpan).toFixed(3)} Y0 S35 F1200`, `G1 X0 Y${+(-hSpan).toFixed(3)} S35 F1200`,
- `G1 X${wSpan} Y0 S35 F1200`, `G1 X0 Y${hSpan} S35 F1200`, `G1 X${+(-wSpan).toFixed(3)} Y0 S35 F1200`, `G1 X0 Y${+(-hSpan).toFixed(3)} S35 F1200`,
- `G1 X${+(-xL).toFixed(3)} Y${+(-yBot).toFixed(3)} S0 F1600`,
- "G4 P0.05",
- "M5 S0"
+ await prepareHardwareForMotion(false);
+ await sendCmdAndWait("M3 S35", 2500);
+ const boxMoves = [
+ { cmd: `G1 X${xL} Y${yBot} S35 F1500`, to: [xL, yBot], draw: false, mode: "M3 S35" },
+ { cmd: `G1 X${wSpan} Y0 S35 F1200`, to: [xR, yBot], draw: true, mode: "M3 S35" },
+ { cmd: `G1 X0 Y${hSpan} S35 F1200`, to: [xR, yTop], draw: true, mode: "M3 S35" },
+ { cmd: `G1 X${+(-wSpan).toFixed(3)} Y0 S35 F1200`, to: [xL, yTop], draw: true, mode: "M3 S35" },
+ { cmd: `G1 X0 Y${+(-hSpan).toFixed(3)} S35 F1200`, to: [xL, yBot], draw: true, mode: "M3 S35" },
+ { cmd: `G1 X${wSpan} Y0 S35 F1200`, to: [xR, yBot], draw: true, mode: "M3 S35" },
+ { cmd: `G1 X0 Y${hSpan} S35 F1200`, to: [xR, yTop], draw: true, mode: "M3 S35" },
+ { cmd: `G1 X${+(-wSpan).toFixed(3)} Y0 S35 F1200`, to: [xL, yTop], draw: true, mode: "M3 S35" },
+ { cmd: `G1 X0 Y${+(-hSpan).toFixed(3)} S35 F1200`, to: [xL, yBot], draw: true, mode: "M3 S35" },
+ { cmd: `G1 X${+(-xL).toFixed(3)} Y${+(-yBot).toFixed(3)} S0 F1800`, to: [0, 0], draw: false, mode: "M5 S0" }
  ];
- serial.alarmLocked = false;
- for (const c of traceSeq) {
+ for (let i = 0; i < boxMoves.length; i++) {
  if (serial.cancelRequested) break;
- const r = await sendCmdAndWait(c, 15000);
- if (r && r.errCode === 9) {
- await sendCmdAndWait("$X", 2500);
- await sendCmdAndWait("G21", 2500);
- await sendCmdAndWait("G91", 2500);
- await sendCmdAndWait(c, 15000);
+ const mv = boxMoves[i];
+ if (mv.mode === "M5 S0") await sendCmdAndWait("M5 S0", 2500);
+ const prevSx = state.simBeam ? state.simBeam.x : cx;
+ const prevSy = state.simBeam ? state.simBeam.y : cy;
+ const nextSx = cx + mv.to[0], nextSy = cy - mv.to[1];
+ if (state.simBeam) {
+ if (mv.draw) state.simBeam.trail.push([prevSx, prevSy, nextSx, nextSy]);
+ state.simBeam.x = nextSx;
+ state.simBeam.y = nextSy;
  }
+ const pct = Math.round(((i + 1) / boxMoves.length) * 100);
+ if (fillEl) fillEl.style.width = pct + "%";
+ if (pctEl) pctEl.textContent = pct + "%";
+ requestRender();
+ await sendMotionWithAutoUnlock(mv.cmd, 15000, mv.mode);
  }
  await forceLaserBeamOffAfterRun();
  } else {
  let prev = [0, 0];
- for (const [tx, ty] of [[xL, yBot], [xR, yBot], [xR, yTop], [xL, yTop], [xL, yBot], [0, 0]]) {
- for (let s = 1; s <= 14; s++) {
+ const legs = [[xL, yBot], [xR, yBot], [xR, yTop], [xL, yTop], [xL, yBot], [0, 0]];
+ for (let li = 0; li < legs.length; li++) {
+ const [tx, ty] = legs[li];
+ for (let st = 1; st <= 14; st++) {
  if (serial.cancelRequested) break;
- const ix = prev[0] + ((tx - prev[0]) * s) / 14, iy = prev[1] + ((ty - prev[1]) * s) / 14;
+ const ix = prev[0] + ((tx - prev[0]) * st) / 14, iy = prev[1] + ((ty - prev[1]) * st) / 14;
  const sx0 = state.simBeam.x, sy0 = state.simBeam.y;
  const sx1 = cx + ix, sy1 = cy - iy;
  if (!(tx === 0 && ty === 0)) state.simBeam.trail.push([sx0, sy0, sx1, sy1]);
  state.simBeam.x = sx1; state.simBeam.y = sy1;
+ const pct = Math.round((((li * 14) + st) / (legs.length * 14)) * 100);
+ if (fillEl) fillEl.style.width = pct + "%";
+ if (pctEl) pctEl.textContent = pct + "%";
  requestRender();
  await new Promise(r => setTimeout(r, 15));
  }
@@ -12001,6 +12218,8 @@ document.getElementById("traceBoxBtn").addEventListener("click", async () => {
  state.crosshairTracingActive = false;
  state.aimDotActive = false;
  document.getElementById("aimDotBtn")?.classList.remove("btn-active-dot");
+ if (scrubRow) scrubRow.style.display = "";
+ if (barWrap) barWrap.classList.remove("active");
  setConnBadge(isHardwareLive() ? "online" : (state.simMode ? "sim" : ""), isHardwareLive() ? (wifi.connected ? "Wi-Fi Ready" : "Laser Ready") : (state.simMode ? "Phone Practice" : "Not Connected"));
  setTimeout(() => { if (!serial.runningJob) { state.simBeam = null; requestRender(); } }, 800);
  }
@@ -12008,6 +12227,9 @@ document.getElementById("traceBoxBtn").addEventListener("click", async () => {
 
 async function scanExactPerimeterWithLaser() {
  if (isActivelyBurningOrTracingNow()) return showToast("Wait until current run finishes (or tap 🛑 STOP)!");
+ const visCheck = state.items.filter(i => !i.hidden);
+ if (!visCheck.length) return showToast("Place an image, sticker, text, or shape first!");
+ if (!(await ensureHardwareOrExplicitPractice())) return;
  await parkLaserDrawToCrosshairBeforeTrace();
  if (state.kidsMode && typeof syncKidsModeAutoOrigin === "function") syncKidsModeAutoOrigin();
  const vis = state.items.filter(i => !i.hidden);
@@ -12193,18 +12415,17 @@ function openStartConfirmationModal(preferPreScan = false) {
 
 document.getElementById("startBurnBtn").addEventListener("click", () => {
  state.startOffsetPct = 0;
- const proceedWithStart = () => {
+ const proceedWithStart = async () => {
+ const visNow = state.items.filter(i => !i.hidden);
+ if (!visNow.length) return showToast("Place an image, text, or shape on the canvas first!");
+ if (!(await ensureHardwareOrExplicitPractice())) return;
  if (state.kidsMode) {
  ensureKidsConfigLoaded();
  if (kidsCustomCfg && kidsCustomCfg.confirmBeforeStart) {
  openStartConfirmationModal(false);
  return;
  }
- if (kidsCustomCfg && !kidsCustomCfg.previewPassBeforeBurn) {
  launchLaserOrPreScanRun(false);
- return;
- }
- runKidsModePreviewThenFullBurn();
  return;
  }
  openStartConfirmationModal(false);
@@ -12212,8 +12433,9 @@ document.getElementById("startBurnBtn").addEventListener("click", () => {
  // If a Parent PIN is set, block ▶ START until the PIN is entered!
  runWithParentPinIfSet(proceedWithStart);
 });
-document.getElementById("preScanTopBtn").addEventListener("click", () => {
+document.getElementById("preScanTopBtn").addEventListener("click", async () => {
  state.startOffsetPct = 0;
+ if (!(await ensureHardwareOrExplicitPractice())) return;
  openStartConfirmationModal(true);
 });
 document.getElementById("cancelStartConfirmBtn").addEventListener("click", () => {
@@ -12390,13 +12612,7 @@ async function launchLaserOrPreScanRun(startInDryRunMode = false) {
  document.getElementById("aimDotBtn").classList.remove("btn-active-dot");
 
  if (isHardwareLive()) {
- await drainPendingSerialAcks(80);
- if (serial.alarmLocked) {
- await sendCmdAndWait("$X", 3000);
- serial.alarmLocked = false;
- }
- await sendCmdAndWait("G21", 2500);
- await sendCmdAndWait("G91", 2500);
+ await prepareHardwareForMotion(false);
  await sendCmdAndWait("M5 S0", 2500);
  }
 
@@ -12441,21 +12657,30 @@ async function launchLaserOrPreScanRun(startInDryRunMode = false) {
  cmdStartedAt = performance.now();
  if (isHardwareLive()) {
  activeRunner.inFlightQueue = activeRunner.inFlightQueue || [];
+ const maxQ = getMaxInFlightCmds();
+ const neededLaserMode = activeRunner.dryRun ? "M5 S0" : `${activeRunner.modeBefore[idx] || "M4"} S0`;
  const alignDx = +(beforeX - activeRunner.headRelX).toFixed(3);
  const alignDy = +(beforeY - activeRunner.headRelY).toFixed(3);
  if (Math.abs(alignDx) > 0.002 || Math.abs(alignDy) > 0.002) {
  while (activeRunner.inFlightQueue.length) await activeRunner.inFlightQueue.shift();
  await sendCmdAndWait("M5 S0", 2500);
- await sendCmdAndWait(`G1 X${alignDx} Y${alignDy} S0 F2200`, 12000);
+ await sendMotionWithAutoUnlock(`G1 X${alignDx} Y${alignDy} S0 F2200`, 15000, "M5 S0");
  activeRunner.headRelX = +(activeRunner.headRelX + alignDx).toFixed(3);
  activeRunner.headRelY = +(activeRunner.headRelY + alignDy).toFixed(3);
- if (!activeRunner.dryRun) await sendCmdAndWait(`${activeRunner.modeBefore[idx] || "M4"} S0`, 2500);
+ if (!activeRunner.dryRun) await sendCmdAndWait(neededLaserMode, 2500);
  }
  activeRunner.headRelX = +(activeRunner.headRelX + stepDx).toFixed(3);
  activeRunner.headRelY = +(activeRunner.headRelY + stepDy).toFixed(3);
- activeRunner.inFlightQueue.push(sendCmdAndWait(execCmd, 45000));
- if (activeRunner.inFlightQueue.length >= 4 || serial.paused || idx >= activeRunner.cmds.length - 1) {
- await activeRunner.inFlightQueue.shift();
+ const cmdEntryPromise = sendCmdAndWait(execCmd, 45000).then(res => ({ cmd: execCmd, mode: neededLaserMode, res }));
+ activeRunner.inFlightQueue.push(cmdEntryPromise);
+ if (activeRunner.inFlightQueue.length >= maxQ || serial.paused || idx >= activeRunner.cmds.length - 1) {
+ const doneItem = await activeRunner.inFlightQueue.shift();
+ if (!serial.cancelRequested && doneItem && doneItem.res && (doneItem.res.errCode === 9 || doneItem.res.alarm || doneItem.res.resetNeeded)) {
+ while (activeRunner.inFlightQueue.length) await activeRunner.inFlightQueue.shift();
+ await prepareHardwareForMotion(true);
+ await sendCmdAndWait(doneItem.mode, 2500);
+ await sendCmdAndWait(doneItem.cmd, 45000);
+ }
  }
  } else {
  activeRunner.headRelX = afterX;
@@ -12529,7 +12754,7 @@ async function launchLaserOrPreScanRun(startInDryRunMode = false) {
  if (!serial.cancelRequested) {
  remEl.textContent = activeRunner.parkFinishRequested ? "🏠 Parked at Start!" : "✅ Finished!";
  clockEl.textContent = "";
- setConnBadge(isHardwareLive() ? "online" : "sim", isHardwareLive() ? "Laser Ready" : "Phone Practice");
+ setConnBadge(isHardwareLive() ? "online" : (state.simMode ? "sim" : ""), isHardwareLive() ? (wifi.connected ? "Wi-Fi Ready" : "Laser Ready") : (state.simMode ? "Phone Practice" : "Not Connected"));
  logActivity(activeRunner.parkFinishRequested ? `🏠 Parked "${snapshotTitle}" back at ⊕ Crosshair Start.` : `✓ Finished "${snapshotTitle}"!`, "ok");
  showToast(activeRunner.parkFinishRequested ? "🏠 Beam OFF & Parked at ⊕ Start!" : `✅ "${snapshotTitle}" Finished!`);
  setTimeout(() => {
@@ -15377,7 +15602,7 @@ var KIDS_BUTTON_CATALOG = [
  { key: "btn_fullscreen", sel: "#fullscreenBtn", bar: "topbar", label: "⛶ Fullscreen", defaultOn: true },
  { key: "btn_parent", sel: "#openParentDashBtn", bar: "topbar", label: "⚙️ Parent", defaultOn: true },
  { key: "btn_modeswitch", sel: "#kidsModeToggleBtn", bar: "topbar", label: "🛠️ Pro Mode Switch", defaultOn: true },
- { key: "btn_tracebox", sel: "#traceBoxBtn", bar: "topbar", label: "⬚ Trace Box", defaultOn: false },
+ { key: "btn_tracebox", sel: "#traceBoxBtn", bar: "topbar", label: "⬚ Trace Box", defaultOn: true },
  { key: "btn_trace", sel: "#scanPerimeterTopBtn", bar: "topbar", label: "⭕ Trace Shape", defaultOn: true },
  { key: "btn_prescan", sel: "#preScanTopBtn", bar: "topbar", label: "🧭 Pre-Scan", defaultOn: false },
  { key: "btn_start", sel: "#startBurnBtn", bar: "topbar", label: "▶ START", defaultOn: true },
@@ -15519,9 +15744,20 @@ function loadKidsCustomConfig() {
  } catch (_) {
  kidsCustomCfg = def;
  }
- if (!kidsCustomCfg._v41DisablePreviewTrace) {
+ if (!kidsCustomCfg._v41DisablePreviewTrace || !kidsCustomCfg._v42EnableTraceBox) {
  kidsCustomCfg._v41DisablePreviewTrace = true;
+ kidsCustomCfg._v42EnableTraceBox = true;
  kidsCustomCfg.previewPassBeforeBurn = false;
+ kidsCustomCfg.buttonVis = kidsCustomCfg.buttonVis || {};
+ kidsCustomCfg.buttonVis.btn_tracebox = true;
+ kidsCustomCfg.buttonVis.btn_trace = true;
+ if (kidsCustomCfg.buttonOrder && Array.isArray(kidsCustomCfg.buttonOrder.topbar)) {
+ const ord = kidsCustomCfg.buttonOrder.topbar.filter(k => k !== "btn_tracebox");
+ const trIdx = ord.indexOf("btn_trace");
+ if (trIdx !== -1) ord.splice(trIdx, 0, "btn_tracebox");
+ else ord.push("btn_tracebox");
+ kidsCustomCfg.buttonOrder.topbar = ord;
+ }
  try {
  localStorage.setItem("laserpaint_v21_kids_cfg", JSON.stringify({ ...kidsCustomCfg, customBgDataUrl: "" }));
  } catch (_) {}
@@ -18903,10 +19139,11 @@ initV23ApprenticeUpgrades();
 initV24AllAuditUpgrades();
 initV25ZeroScrollAndBehindDecor();
 initV27WifiAndBgFixListeners();
+setTimeout(() => { autoResumeOrConnectWifiBridge(true); }, 280);
 
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
  window.addEventListener("load", () => {
- navigator.serviceWorker.register("sw.js?v=41").catch(() => {});
+ navigator.serviceWorker.register("sw.js?v=42").catch(() => {});
  });
 }
 </script>
@@ -19215,7 +19452,7 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
   if ("caches" in window) {
     caches.keys().then(keys => {
       keys.forEach(k => {
-        if ((k.startsWith("laserpaint-") || k.startsWith("ourbeam-")) && !k.endsWith("-v41")) caches.delete(k).catch(() => {});
+        if ((k.startsWith("laserpaint-") || k.startsWith("ourbeam-")) && !k.endsWith("-v42")) caches.delete(k).catch(() => {});
       });
     }).catch(() => {});
   }
@@ -20271,6 +20508,7 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
         <button type="button" class="pill-btn" id="v31QuickCreatePerimBtn" style="border-color:#c084fc;color:#f3e8ff;">⭕ Create Perimeter</button>
         <button type="button" class="pill-btn" id="v31QuickShrinkPerimBtn">− Shrink</button>
         <button type="button" class="pill-btn" id="v31QuickExpandPerimBtn" style="border-color:#c084fc;color:#f3e8ff;">+ Expand</button>
+        <button type="button" class="pill-btn" id="v31QuickTraceBoxBtn" style="border-color:#38bdf8;color:#f0f9ff;">⬚ Trace Box</button>
         <button type="button" class="pill-btn" id="v31QuickTracePerimBtn" style="border-color:#c084fc;color:#faf5ff;">⭕ Trace</button>
         <button type="button" class="pill-btn" id="v31QuickDoneToolBtn" style="border-color:#34d399;color:#a7f3d0;">↖ Select</button>
       `;
@@ -20278,6 +20516,7 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
       document.getElementById("v31QuickCreatePerimBtn").addEventListener("click", () => window.grabOuterPerimeterLayer(false));
       document.getElementById("v31QuickShrinkPerimBtn").addEventListener("click", () => adjustActivePerimeterExpand(-0.4));
       document.getElementById("v31QuickExpandPerimBtn").addEventListener("click", () => adjustActivePerimeterExpand(0.4));
+      document.getElementById("v31QuickTraceBoxBtn").addEventListener("click", () => document.getElementById("traceBoxBtn")?.click());
       document.getElementById("v31QuickTracePerimBtn").addEventListener("click", () => document.getElementById("scanPerimeterTopBtn")?.click());
       document.getElementById("v31QuickDoneToolBtn").addEventListener("click", () => setTool("select"));
     }
@@ -22433,7 +22672,7 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
   if ("caches" in window) {
     caches.keys().then(keys => {
       keys.forEach(k => {
-        if ((k.startsWith("laserpaint-") || k.startsWith("ourlight-") || k.startsWith("ourbeam-")) && !k.endsWith("-v41")) {
+        if ((k.startsWith("laserpaint-") || k.startsWith("ourlight-") || k.startsWith("ourbeam-")) && !k.endsWith("-v42")) {
           caches.delete(k).catch(() => {});
         }
       });
@@ -22650,7 +22889,7 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
     if (!frameLoadedOnce || !frame.getAttribute("src")) {
       pendingAutoSculptOnReady = Boolean(autoSculptSelected);
       frameLoadedOnce = true;
-      frame.setAttribute("src", "3d.html?embed=1&v=41");
+      frame.setAttribute("src", "3d.html?embed=1&v=42");
     } else {
       postCanvasImageTo3dFrame(Boolean(autoSculptSelected));
     }
