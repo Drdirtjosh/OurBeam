@@ -1,4 +1,4 @@
-const CACHE_NAME = "ourbeam-online-v42";
+const CACHE_NAME = "ourbeam-online-v43";
 const ASSETS = [
   "/3d.html?embed=1&v=37",
   "/manifest.json?v=37",
