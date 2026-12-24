@@ -9,12 +9,12 @@
 <meta name="apple-mobile-web-app-title" content="ourBeam 3D" />
 <meta name="application-name" content="ourBeam 3D" />
 <meta name="theme-color" content="#0a1222" />
-<link rel="icon" type="image/x-icon" href="favicon.ico?v=38" />
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=38" />
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=38" />
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=38" />
-<link rel="manifest" href="manifest.json?v=38" />
-<title>ourBeam 3D v38 — True Aspect Auto-Trim Guard + Non-Rectangular Carve Shapes</title>
+<link rel="icon" type="image/x-icon" href="favicon.ico?v=49" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=49" />
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=49" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=49" />
+<link rel="manifest" href="manifest.json?v=49" />
+<title>ourBeam 3D v40 — Raise / Sink Sculpt Brush + Tap-Area &amp; Depth Studio</title>
 <style>
   :root {
     --bg-app: #111319;
@@ -312,11 +312,130 @@
   }
   .toast.show { opacity: 1; }
 
+  .depth-sep-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(249, 115, 22, 0.13);
+    border: 1.5px solid rgba(251, 146, 60, 0.55);
+    border-radius: 10px; padding: 3px 7px;
+    font-size: 11px; font-weight: 800; color: #ffedd5;
+  }
+  .depth-sep-pill.recog-pill {
+    background: rgba(56, 189, 248, 0.12);
+    border-color: rgba(56, 189, 248, 0.52);
+    color: #e0f2fe;
+  }
+  .depth-sep-pill input[type="range"] {
+    width: 92px; height: 18px; margin: 0;
+    accent-color: #fb923c; cursor: pointer;
+  }
+  .depth-sep-pill.recog-pill input[type="range"] {
+    accent-color: #38bdf8;
+  }
+  .depth-sep-end {
+    background: transparent; border: 1px solid rgba(251, 146, 60, 0.38);
+    color: #fed7aa; border-radius: 6px; padding: 2px 5px;
+    font-size: 10px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .depth-sep-end:hover { background: rgba(249, 115, 22, 0.24); color: #fff; }
+  .recog-pill .depth-sep-end {
+    border-color: rgba(56, 189, 248, 0.40); color: #bae6fd;
+  }
+  .recog-pill .depth-sep-end:hover { background: rgba(56, 189, 248, 0.25); color: #fff; }
+  .depth-sep-val {
+    min-width: 40px; text-align: center; color: #fde68a;
+    background: rgba(15, 23, 42, 0.76); border: 1px solid rgba(251, 191, 36, 0.42);
+    border-radius: 6px; padding: 1px 5px; font-size: 10.5px; font-weight: 900;
+    cursor: pointer; white-space: nowrap;
+  }
+  .recog-pill .depth-sep-val {
+    min-width: 34px; color: #bae6fd; border-color: rgba(56, 189, 248, 0.45);
+  }
+  .depth-sep-pill.sculpt-pill {
+    background: rgba(16, 185, 129, 0.11);
+    border-color: rgba(52, 211, 153, 0.52);
+    color: #d1fae5;
+    gap: 4px;
+  }
+  .sculpt-tool-btn {
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    color: #cbd5e1;
+    border-radius: 7px;
+    padding: 3px 7px;
+    font-size: 10.5px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.12s ease;
+  }
+  .sculpt-tool-btn:hover { color: #fff; border-color: #94a3b8; }
+  .sculpt-tool-btn.active[data-sculpt="spin"] {
+    background: #334155;
+    border-color: #94a3b8;
+    color: #fff;
+  }
+  .sculpt-tool-btn.active[data-sculpt="raise"] {
+    background: linear-gradient(135deg, #16a34a, #059669);
+    border-color: #86efac;
+    color: #fff;
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.45);
+  }
+  .sculpt-tool-btn.active[data-sculpt="sink"] {
+    background: linear-gradient(135deg, #e11d48, #be123c);
+    border-color: #fda4af;
+    color: #fff;
+    box-shadow: 0 0 10px rgba(244, 63, 94, 0.45);
+  }
+  .sculpt-pill .depth-sep-end {
+    border-color: rgba(52, 211, 153, 0.38);
+    color: #a7f3d0;
+  }
+  .sculpt-pill .depth-sep-end:hover:not(:disabled) {
+    background: rgba(16, 185, 129, 0.25);
+    color: #fff;
+  }
+  .sculpt-pill .depth-sep-end:disabled {
+    opacity: 0.36;
+    cursor: not-allowed;
+  }
+  .sculpt-sub-toggle.on {
+    background: rgba(16, 185, 129, 0.28);
+    border-color: #6ee7b7 !important;
+    color: #ecfdf5 !important;
+  }
+  .sculpt-pill input[type="range"] {
+    width: 64px;
+    accent-color: #34d399;
+  }
+  #sculptCursorRing {
+    position: fixed;
+    left: 0; top: 0;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    border: 2px solid #4ade80;
+    background: rgba(74, 222, 128, 0.12);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.75), inset 0 0 6px rgba(74, 222, 128, 0.35);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 180;
+    display: none;
+  }
+  #sculptCursorRing.sink-ring {
+    border-color: #fb7185;
+    background: rgba(251, 113, 133, 0.12);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.75), inset 0 0 6px rgba(251, 113, 133, 0.35);
+  }
+  .stage.sculpt-active, .stage.sculpt-active canvas {
+    cursor: crosshair !important;
+    touch-action: none;
+  }
+
   @media (max-width: 820px) {
     .topbar { padding: 5px 8px; justify-content: center; }
     .brand { width: 100%; justify-content: space-between; }
     .action-cluster { width: 100%; justify-content: center; }
     .btn-export { flex: 1; justify-content: center; }
+    .depth-sep-pill input[type="range"] { width: 76px; }
   }
 </style>
 </head>
@@ -328,6 +447,7 @@
 </div>
 
 <div class="toast" id="toastEl">Ready</div>
+<div id="sculptCursorRing" aria-hidden="true"></div>
 
 <div class="app-shell">
   <!-- ROW 1: TOP ACTION BAR (Single row, never hides Send to ourBeam) -->
@@ -377,6 +497,33 @@
       <button class="mode-btn" data-blend="visual" title="Visual Pop: Gentle 3D cushion + rich high-contrast woodburn detail">🎨 Visual</button>
     </div>
 
+    <div class="depth-sep-pill" id="depthSeparatorWrap" title="Depth Separator: Bring the shallowest peak and deepest valley closer together (Slight) or push them farther apart (Extreme) in live 3D &amp; wood grain!">
+      <span>↕ Depth:</span>
+      <button type="button" class="depth-sep-end" id="depthSepSlightBtn" title="Pull shallowest &amp; deepest areas close together for subtle low-relief">Slight</button>
+      <input type="range" id="depthSepSlider" min="20" max="250" step="5" value="100" aria-label="Depth Separator" />
+      <button type="button" class="depth-sep-end" id="depthSepExtremeBtn" title="Push shallowest peaks &amp; deepest valleys far apart for bold varied 3D depth">Extreme</button>
+      <span class="depth-sep-val" id="depthSepReadout" title="Tap to reset Depth Separator to 100%">100%</span>
+    </div>
+
+    <div class="depth-sep-pill recog-pill" id="depthRecogWrap" title="Depth Recognition: Thickens &amp; recognizes more of the picture as raised Shallow wood (left) or Deep carved valleys &amp; grooves (right), like a line-thickener bar!">
+      <span>🔍 Recognize:</span>
+      <button type="button" class="depth-sep-end" id="depthRecogShallowBtn" title="Recognize &amp; widen more areas as raised Shallow raw wood">Shallow</button>
+      <input type="range" id="depthRecogSlider" min="-50" max="50" step="2" value="0" aria-label="Depth Recognition" />
+      <button type="button" class="depth-sep-end" id="depthRecogDeepBtn" title="Recognize &amp; thicken more areas into Deep carved valleys &amp; grooves">Deep</button>
+      <span class="depth-sep-val" id="depthRecogReadout" title="Tap to reset Depth Recognition to 0">0</span>
+    </div>
+
+    <div class="depth-sep-pill sculpt-pill" id="sculptBrushWrap" title="Raise / Sink Area Brush: Tap or brush any object (like a turtle or palm trees) to lift it toward raw wood while keeping 100% of its fine details!">
+      <button type="button" class="sculpt-tool-btn active" data-sculpt="spin" id="sculptSpinBtn" title="Spin &amp; Zoom 3D Wood Carving">🔄 Spin</button>
+      <button type="button" class="sculpt-tool-btn" data-sculpt="raise" id="sculptRaiseBtn" title="Tap or brush an area to RAISE it toward raw wood while keeping all fine internal details!">⬆️ Raise</button>
+      <button type="button" class="sculpt-tool-btn" data-sculpt="sink" id="sculptSinkBtn" title="Tap or brush an area (like sky or water) to SINK it deeper into the background!">⬇️ Sink</button>
+      <button type="button" class="depth-sep-end sculpt-sub-toggle on" id="sculptTapFillBtn" title="Tap-Area Magic Select: ON = 1 tap raises/sinks a connected colored object, or drag to brush; OFF = brush strokes only">🪄 Tap+Brush</button>
+      <button type="button" class="depth-sep-end sculpt-sub-toggle on" id="sculptEdgeLockBtn" title="Smart Edge Lock: Locks brush to the color you touched so brushing over palm fronds or a turtle never raises the sky around them!">🎯 Smart Edge</button>
+      <input type="range" id="sculptSizeSlider" min="14" max="130" step="2" value="44" title="Raise / Sink Brush Size" aria-label="Raise Sink Brush Size" />
+      <button type="button" class="depth-sep-end" id="sculptUndoBtn" disabled title="Undo last Raise / Sink tap or brush stroke">↩</button>
+      <button type="button" class="depth-sep-end" id="sculptClearBtn" disabled title="Reset all Raise / Sink area edits">✖</button>
+    </div>
+
     <div class="mode-switch" id="shapeSwitchBar" role="group" aria-label="Carve Shape">
       <button class="mode-btn blend-active" data-shape="full" title="Full Uncropped Proportions: Keeps 100% of your artwork without chopping">▭ Full</button>
       <button class="mode-btn" data-shape="circle" title="Round Coaster / Medallion: Carves inside a clean circle with zero rectangular corners">◯ Round</button>
@@ -402,6 +549,7 @@
         <strong>1024px HD Dual-Engine:</strong> Smooth rounded <strong>3D Relief</strong> (Depths 1–4) with warm skin-from-hair separation, plus a razor-sharp <strong>1024px Detail Pass</strong> (Depth 5) for faces, eyes, hands &amp; waves.
       </div>
       <button type="button" class="btn btn-canvas-grab" id="heroGrabCanvasBtn" style="display:none;margin-top:4px;">🖼️ Sculpt Current ourBeam Canvas Picture</button>
+      <button type="button" class="btn btn-upload" id="heroHibiscusDemoBtn" style="margin-top:4px;">🌺 Test 3D Hibiscus Sample</button>
     </div>
 
     <div class="busy-pill" id="busyPill">
@@ -454,15 +602,15 @@ const AUTO_MATERIALS = {
     cumulative: true,
     breathableBg: true,
     woodHex: 0xe7c49a,
-    carveTanHex: 0xb98552,
+    carveTanHex: 0xb57f4a,
     burnHex: 0x3b1f0e,
     depths: [
-      { id: 1, name: "Depth 1", label: "Shallow 3D Slope",    color: "#0284c7", mode: "fill", speed: 1950, power: 22, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 2, name: "Depth 2", label: "Mid 3D Contour",      color: "#16a34a", mode: "fill", speed: 1750, power: 27, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 3, name: "Depth 3", label: "Deep 3D Relief",      color: "#d97706", mode: "fill", speed: 1550, power: 33, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 4, name: "Depth 4", label: "Background Recess",   color: "#dc2626", mode: "fill", speed: 1400, power: 38, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 5, name: "Depth 5", label: "Crisp 1024px Detail", color: "#7c3aed", mode: "fill", speed: 1750, power: 34, passes: 1, lpm: 12, laserCmd: "M4" },
-      { id: 6, name: "Depth 6", label: "Cut Through",         color: "#111827", mode: "line", speed: 160,  power: 95, passes: 3, lpm: 10, laserCmd: "M3" }
+      { id: 1, name: "Depth 1", label: "Shallow 3D Slope",    color: "#0284c7", mode: "fill", enabled: true, speed: 3500, power: 45, passes: 1, lpm: 10, laserCmd: "M3" },
+      { id: 2, name: "Depth 2", label: "Mid 3D Contour",      color: "#16a34a", mode: "fill", enabled: true, speed: 2750, power: 62, passes: 1, lpm: 10, laserCmd: "M3" },
+      { id: 3, name: "Depth 3", label: "Deep 3D Relief",      color: "#d97706", mode: "fill", enabled: true, speed: 2200, power: 78, passes: 1, lpm: 10, laserCmd: "M3" },
+      { id: 4, name: "Depth 4", label: "Background Recess",   color: "#dc2626", mode: "fill", enabled: true, speed: 1800, power: 90, passes: 1, lpm: 10, laserCmd: "M3" },
+      { id: 5, name: "Depth 5", label: "Crisp 1024px Detail", color: "#7c3aed", mode: "fill", enabled: true, speed: 2000, power: 95, passes: 1, lpm: 12, laserCmd: "M3" },
+      { id: 6, name: "Depth 6", label: "Cut Through",         color: "#111827", mode: "line", enabled: true, speed: 180,  power: 100, passes: 3, lpm: 10, laserCmd: "M3" }
     ]
   },
   hardwood: {
@@ -472,15 +620,15 @@ const AUTO_MATERIALS = {
     cumulative: true,
     breathableBg: true,
     woodHex: 0xcd9865,
-    carveTanHex: 0x9b6639,
+    carveTanHex: 0x966033,
     burnHex: 0x2a1408,
     depths: [
-      { id: 1, name: "Depth 1", label: "Shallow 3D Slope",    color: "#0284c7", mode: "fill", speed: 1750, power: 26, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 2, name: "Depth 2", label: "Mid 3D Contour",      color: "#16a34a", mode: "fill", speed: 1580, power: 32, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 3, name: "Depth 3", label: "Deep 3D Relief",      color: "#d97706", mode: "fill", speed: 1420, power: 38, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 4, name: "Depth 4", label: "Background Recess",   color: "#dc2626", mode: "fill", speed: 1280, power: 44, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 5, name: "Depth 5", label: "Crisp 1024px Detail", color: "#7c3aed", mode: "fill", speed: 1550, power: 40, passes: 1, lpm: 12, laserCmd: "M4" },
-      { id: 6, name: "Depth 6", label: "Cut Through",         color: "#111827", mode: "line", speed: 140,  power: 98, passes: 4, lpm: 10, laserCmd: "M3" }
+      { id: 1, name: "Depth 1", label: "Shallow 3D Slope",    color: "#0284c7", mode: "fill", enabled: true, speed: 3100, power: 50, passes: 1, lpm: 10, laserCmd: "M3" },
+      { id: 2, name: "Depth 2", label: "Mid 3D Contour",      color: "#16a34a", mode: "fill", enabled: true, speed: 2400, power: 68, passes: 1, lpm: 10, laserCmd: "M3" },
+      { id: 3, name: "Depth 3", label: "Deep 3D Relief",      color: "#d97706", mode: "fill", enabled: true, speed: 1900, power: 84, passes: 1, lpm: 10, laserCmd: "M3" },
+      { id: 4, name: "Depth 4", label: "Background Recess",   color: "#dc2626", mode: "fill", enabled: true, speed: 1550, power: 95, passes: 1, lpm: 10, laserCmd: "M3" },
+      { id: 5, name: "Depth 5", label: "Crisp 1024px Detail", color: "#7c3aed", mode: "fill", enabled: true, speed: 1750, power: 98, passes: 1, lpm: 12, laserCmd: "M3" },
+      { id: 6, name: "Depth 6", label: "Cut Through",         color: "#111827", mode: "line", enabled: true, speed: 150,  power: 100, passes: 4, lpm: 10, laserCmd: "M3" }
     ]
   },
   pencil: {
@@ -491,15 +639,15 @@ const AUTO_MATERIALS = {
     cumulative: true,
     breathableBg: true,
     woodHex: 0xebd2b5,
-    carveTanHex: 0xc19365,
+    carveTanHex: 0xbd8c5c,
     burnHex: 0x412310,
     depths: [
-      { id: 1, name: "Depth 1", label: "Shallow 3D Slope",    color: "#0284c7", mode: "fill", speed: 2300, power: 16, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 2, name: "Depth 2", label: "Mid 3D Contour",      color: "#16a34a", mode: "fill", speed: 2100, power: 20, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 3, name: "Depth 3", label: "Deep 3D Relief",      color: "#d97706", mode: "fill", speed: 1900, power: 24, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 4, name: "Depth 4", label: "Background Recess",   color: "#dc2626", mode: "fill", speed: 1700, power: 28, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 5, name: "Depth 5", label: "Crisp 1024px Detail", color: "#7c3aed", mode: "fill", speed: 1950, power: 28, passes: 1, lpm: 12, laserCmd: "M4" },
-      { id: 6, name: "Depth 6", label: "Cut Through",         color: "#111827", mode: "line", speed: 180,  power: 92, passes: 2, lpm: 10, laserCmd: "M3" }
+      { id: 1, name: "Depth 1", label: "Shallow 3D Slope",    color: "#0284c7", mode: "fill", enabled: true, speed: 3800, power: 40, passes: 1, lpm: 10, laserCmd: "M3" },
+      { id: 2, name: "Depth 2", label: "Mid 3D Contour",      color: "#16a34a", mode: "fill", enabled: true, speed: 3000, power: 56, passes: 1, lpm: 10, laserCmd: "M3" },
+      { id: 3, name: "Depth 3", label: "Deep 3D Relief",      color: "#d97706", mode: "fill", enabled: true, speed: 2400, power: 72, passes: 1, lpm: 10, laserCmd: "M3" },
+      { id: 4, name: "Depth 4", label: "Background Recess",   color: "#dc2626", mode: "fill", enabled: true, speed: 2000, power: 84, passes: 1, lpm: 10, laserCmd: "M3" },
+      { id: 5, name: "Depth 5", label: "Crisp 1024px Detail", color: "#7c3aed", mode: "fill", enabled: true, speed: 2200, power: 92, passes: 1, lpm: 12, laserCmd: "M3" },
+      { id: 6, name: "Depth 6", label: "Cut Through",         color: "#111827", mode: "line", enabled: true, speed: 180,  power: 100, passes: 2, lpm: 10, laserCmd: "M3" }
     ]
   },
   slate: {
@@ -512,12 +660,12 @@ const AUTO_MATERIALS = {
     carveTanHex: 0x94a3b8,
     burnHex: 0xf8fafc,
     depths: [
-      { id: 1, name: "Depth 1", label: "Soft Frost",          color: "#0284c7", mode: "fill", speed: 2400, power: 17, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 2, name: "Depth 2", label: "Mid Frost",           color: "#16a34a", mode: "fill", speed: 2050, power: 25, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 3, name: "Depth 3", label: "Crisp White Etch",    color: "#d97706", mode: "fill", speed: 1750, power: 33, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 4, name: "Depth 4", label: "Bold White Frost",    color: "#dc2626", mode: "fill", speed: 1500, power: 41, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 5, name: "Depth 5", label: "Fine Highlight Frost",color: "#7c3aed", mode: "fill", speed: 1400, power: 46, passes: 1, lpm: 12, laserCmd: "M4" },
-      { id: 6, name: "Depth 6", label: "Border Score",        color: "#111827", mode: "line", speed: 750,  power: 55, passes: 1, lpm: 10, laserCmd: "M3" }
+      { id: 1, name: "Depth 1", label: "Soft Frost",          color: "#0284c7", mode: "fill", enabled: true, speed: 2600, power: 50, passes: 1, lpm: 10, laserCmd: "M3" },
+      { id: 2, name: "Depth 2", label: "Mid Frost",           color: "#16a34a", mode: "fill", enabled: true, speed: 2150, power: 68, passes: 1, lpm: 10, laserCmd: "M3" },
+      { id: 3, name: "Depth 3", label: "Crisp White Etch",    color: "#d97706", mode: "fill", enabled: true, speed: 1800, power: 82, passes: 1, lpm: 10, laserCmd: "M3" },
+      { id: 4, name: "Depth 4", label: "Bold White Frost",    color: "#dc2626", mode: "fill", enabled: true, speed: 1500, power: 94, passes: 1, lpm: 10, laserCmd: "M3" },
+      { id: 5, name: "Depth 5", label: "Fine Highlight Frost",color: "#7c3aed", mode: "fill", enabled: true, speed: 1450, power: 96, passes: 1, lpm: 12, laserCmd: "M3" },
+      { id: 6, name: "Depth 6", label: "Border Score",        color: "#111827", mode: "line", enabled: true, speed: 750,  power: 98, passes: 1, lpm: 10, laserCmd: "M3" }
     ]
   },
   leather: {
@@ -530,12 +678,12 @@ const AUTO_MATERIALS = {
     carveTanHex: 0x8a5830,
     burnHex: 0x261408,
     depths: [
-      { id: 1, name: "Depth 1", label: "Shallow Stamp",       color: "#0284c7", mode: "fill", speed: 2250, power: 15, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 2, name: "Depth 2", label: "Mid 3D Stamp",        color: "#16a34a", mode: "fill", speed: 2000, power: 19, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 3, name: "Depth 3", label: "Deep 3D Stamp",       color: "#d97706", mode: "fill", speed: 1800, power: 24, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 4, name: "Depth 4", label: "Background Recess",   color: "#dc2626", mode: "fill", speed: 1600, power: 29, passes: 1, lpm: 10, laserCmd: "M4" },
-      { id: 5, name: "Depth 5", label: "Crisp 1024px Detail", color: "#7c3aed", mode: "fill", speed: 1850, power: 27, passes: 1, lpm: 12, laserCmd: "M4" },
-      { id: 6, name: "Depth 6", label: "Cut Through",         color: "#111827", mode: "line", speed: 280,  power: 90, passes: 2, lpm: 10, laserCmd: "M3" }
+      { id: 1, name: "Depth 1", label: "Shallow Stamp",       color: "#0284c7", mode: "fill", enabled: true, speed: 3400, power: 42, passes: 1, lpm: 10, laserCmd: "M3" },
+      { id: 2, name: "Depth 2", label: "Mid 3D Stamp",        color: "#16a34a", mode: "fill", enabled: true, speed: 2700, power: 58, passes: 1, lpm: 10, laserCmd: "M3" },
+      { id: 3, name: "Depth 3", label: "Deep 3D Stamp",       color: "#d97706", mode: "fill", enabled: true, speed: 2200, power: 74, passes: 1, lpm: 10, laserCmd: "M3" },
+      { id: 4, name: "Depth 4", label: "Background Recess",   color: "#dc2626", mode: "fill", enabled: true, speed: 1850, power: 86, passes: 1, lpm: 10, laserCmd: "M3" },
+      { id: 5, name: "Depth 5", label: "Crisp 1024px Detail", color: "#7c3aed", mode: "fill", enabled: true, speed: 2100, power: 90, passes: 1, lpm: 12, laserCmd: "M3" },
+      { id: 6, name: "Depth 6", label: "Cut Through",         color: "#111827", mode: "line", enabled: true, speed: 260,  power: 100, passes: 2, lpm: 10, laserCmd: "M3" }
     ]
   }
 };
@@ -548,6 +696,16 @@ const state = {
   title: "3D Carving",
   mode: "sculpted",
   blendMode: "both",
+  depthSpreadPct: 100,
+  depthRecog: 0,
+  sculptMode: "spin",
+  sculptTapFill: true,
+  sculptEdgeLock: true,
+  sculptBrushSize: 44,
+  sculptOffsetMap: null,
+  sculptUndoStack: [],
+  _hasSculptEdits: false,
+  _cachedStage1: null,
   shapeFrame: "full",
   invertShading: false,
   material: "basswood",
@@ -1397,8 +1555,92 @@ function buildAuto3dTemplate() {
   }
 
   const polishedRelief = boxMean(rawRelief, w, h, Math.max(2, Math.round(1.8 * resScale)));
-  const rLo = computePercentile(allReliefVals, 0.02);
-  const rHi = Math.max(rLo + 1e-4, computePercentile(allReliefVals, 0.99));
+  const rLo = computePercentile(allReliefVals, 0.015);
+  const rHi = Math.max(rLo + 1e-4, computePercentile(allReliefVals, 0.992));
+
+  state._cachedStage1 = {
+    w, h, N, mask, edgeFeather, polishedRelief, rLo, rHi,
+    rawLum, percepLum, deLit, razorBlur1, fineBlur3, fineBlur6, rgOpp, rgSmooth, byOpp, bySmooth
+  };
+  runStage2DepthSeparatorAndMesh();
+}
+
+// Fast separable 1D morphological min/max filter (line-thickener style dilation/erosion of Deep vs Shallow zones)
+function morphSeparableInt(src, mask, w, h, rad, findMax) {
+  if (rad <= 0) return src;
+  const N = w * h;
+  const tmp = new Float32Array(N);
+  const dst = new Float32Array(N);
+  for (let y = 0; y < h; y++) {
+    const row = y * w;
+    for (let x = 0; x < w; x++) {
+      const p = row + x;
+      if (!mask[p]) continue;
+      let best = src[p];
+      const x0 = Math.max(0, x - rad);
+      const x1 = Math.min(w - 1, x + rad);
+      if (findMax) {
+        for (let xx = x0; xx <= x1; xx++) {
+          const q = row + xx;
+          if (mask[q] && src[q] > best) best = src[q];
+        }
+      } else {
+        for (let xx = x0; xx <= x1; xx++) {
+          const q = row + xx;
+          if (mask[q] && src[q] < best) best = src[q];
+        }
+      }
+      tmp[p] = best;
+    }
+  }
+  for (let y = 0; y < h; y++) {
+    const y0 = Math.max(0, y - rad);
+    const y1 = Math.min(h - 1, y + rad);
+    const row = y * w;
+    for (let x = 0; x < w; x++) {
+      const p = row + x;
+      if (!mask[p]) continue;
+      let best = tmp[p];
+      if (findMax) {
+        for (let yy = y0; yy <= y1; yy++) {
+          const q = yy * w + x;
+          if (mask[q] && tmp[q] > best) best = tmp[q];
+        }
+      } else {
+        for (let yy = y0; yy <= y1; yy++) {
+          const q = yy * w + x;
+          if (mask[q] && tmp[q] < best) best = tmp[q];
+        }
+      }
+      dst[p] = best;
+    }
+  }
+  return dst;
+}
+
+function morphSmoothFloat(src, mask, w, h, radFloat, findMax) {
+  if (radFloat <= 0.02) return src;
+  const r0 = Math.floor(radFloat);
+  const r1 = Math.min(5, r0 + 1);
+  const frac = radFloat - r0;
+  const a = r0 === 0 ? src : morphSeparableInt(src, mask, w, h, r0, findMax);
+  if (frac < 0.03 || r0 === r1) return a;
+  const b = morphSeparableInt(src, mask, w, h, r1, findMax);
+  const out = new Float32Array(w * h);
+  const inv = 1.0 - frac;
+  for (let i = 0, n = w * h; i < n; i++) {
+    if (mask[i]) out[i] = a[i] * inv + b[i] * frac;
+  }
+  return out;
+}
+
+function runStage2DepthSeparatorAndMesh(fastDragMode = false) {
+  const c1 = state._cachedStage1;
+  if (!c1) return;
+  const {
+    w, h, N, mask, edgeFeather, polishedRelief, rLo, rHi,
+    rawLum, percepLum, deLit, razorBlur1, fineBlur3, fineBlur6, rgOpp, rgSmooth, byOpp, bySmooth
+  } = c1;
 
   const heightNorm = new Float32Array(N);
   const visualBurnNorm = new Float32Array(N);
@@ -1411,26 +1653,38 @@ function buildAuto3dTemplate() {
   const blend = state.blendMode || "both";
   const reliefStrength = blend === "visual" ? 0.58 : 1.0;
 
+  const sep = Math.max(0.20, Math.min(2.50, (Number(state.depthSpreadPct) || 100) / 100));
+  const recog = Math.max(-50, Math.min(50, Number(state.depthRecog) || 0));
+  const recogNorm = recog / 50; // -1.0 (More Shallow) .. 0 .. +1.0 (More Deep)
+  const sculptMap = (state.sculptOffsetMap && state.sculptOffsetMap.length === N) ? state.sculptOffsetMap : null;
+
+  // Step A: Build unified depthField (0 = shallowest peak, 1 = deepest carved valley) & raw vDetail
+  const baseDepth = new Float32Array(N);
+  const rawDetail = new Float32Array(N);
+
   for (let p = 0; p < N; p++) {
     if (!mask[p]) continue;
-
     let hn = Math.max(0, Math.min(1, (polishedRelief[p] - rLo) / (rHi - rLo)));
     hn = hn * hn * (3 - 2 * hn);
     if (isInverted3d) hn = 1.0 - hn;
-    heightNorm[p] = hn;
+    baseDepth[p] = isSlate ? hn : (1.0 - hn);
 
-    // Use warm-aware percepLum for positive wood shading so bronze arms/cheeks stay bright raw wood while dark hair/eyes/lava burn espresso!
+    const sBoost = sculptMap ? sculptMap[p] : 0;
+    const raiseLift = sBoost > 0.005 ? Math.min(0.95, sBoost) : 0;
+    // When Raising dark objects (like dark turtle shells or silhouette palm trees), fade flat solid dark fill
+    // while BOOSTING razor micro-edges & color boundaries so shell plates, fronds & veins stay super crisp on bright wood!
+    const flatFillKeep = raiseLift > 0 ? Math.max(0.06, 1.0 - raiseLift * 0.92) : 1.0;
+    const edgeDetailKeep = raiseLift > 0 ? (1.0 + raiseLift * 0.28) : 1.0;
+
     const toneSrc = flipShade ? rawLum[p] : (1.0 - percepLum[p]);
-
-    // Multi-band 1024px facial & edge micro-detail (1px razor eyelashes/lips + 3px brow/nose/finger creases + color boundary)
     const micro1 = flipShade
       ? Math.max(0, percepLum[p] - razorBlur1[p]) * 3.1
       : Math.max(0, razorBlur1[p] - percepLum[p]) * 3.1;
     const micro3 = flipShade
       ? Math.max(0, razorBlur1[p] - fineBlur3[p]) * 2.2 + Math.max(0, fineBlur3[p] - fineBlur6[p]) * 1.25
       : Math.max(0, fineBlur3[p] - razorBlur1[p]) * 2.2 + Math.max(0, fineBlur6[p] - fineBlur3[p]) * 1.25;
-    const darkMicroEdge = micro1 + micro3;
-    const chromaBoundary = Math.hypot(rgOpp[p] - rgSmooth[p], byOpp[p] - bySmooth[p]) * 1.12;
+    const darkMicroEdge = (micro1 + micro3) * edgeDetailKeep;
+    const chromaBoundary = Math.hypot(rgOpp[p] - rgSmooth[p], byOpp[p] - bySmooth[p]) * 1.12 * edgeDetailKeep;
 
     let vDetail;
     if (isSlate) {
@@ -1440,30 +1694,106 @@ function buildAuto3dTemplate() {
     } else if (blend === "relief") {
       vDetail = Math.max(0, Math.min(1, darkMicroEdge * 1.45 + chromaBoundary * 0.80 - 0.07));
     } else if (blend === "visual") {
-      vDetail = Math.max(0, Math.min(1, Math.pow(toneSrc, 1.08) * 0.76 + darkMicroEdge * 1.25 + chromaBoundary * 0.46 - 0.07));
+      vDetail = Math.max(0, Math.min(1, Math.pow(toneSrc, 1.08) * 0.76 * flatFillKeep + darkMicroEdge * 1.25 + chromaBoundary * 0.46 - 0.07));
     } else {
-      // BOTH (Default): Keeps warm bronze skin (toneSrc ~ 0.25..0.38) clean & un-muddied while etching razor 1024px eyes/lips/arm-border & rich dark hair/lava!
-      const richDark = Math.max(0, (toneSrc - 0.30) / 0.70);
+      const richDark = Math.max(0, (toneSrc - 0.30) / 0.70) * flatFillKeep;
       vDetail = Math.max(0, Math.min(1, Math.pow(richDark, 1.14) * 0.72 + darkMicroEdge * 1.42 + chromaBoundary * 0.54));
     }
-
     if (!isSlate && !flipShade && percepLum[p] > 0.82 && darkMicroEdge < 0.065) {
       vDetail *= 0.12;
     }
+    rawDetail[p] = vDetail;
+  }
+
+  // Step B: Depth Recognition ("line thickener" style expansion of Deep valleys vs Shallow raised peaks + threshold recognition)
+  let recogDepth = baseDepth;
+  let recogDetail = rawDetail;
+  if (Math.abs(recogNorm) > 0.01) {
+    const pushDeep = recogNorm > 0;
+    const absR = Math.abs(recogNorm);
+    const morphD = morphSmoothFloat(baseDepth, mask, w, h, absR * 4.2, pushDeep);
+    const recogGamma = Math.pow(2.35, -recogNorm); // <1 lifts more into Deep; >1 lifts more into Shallow
+    recogDepth = new Float32Array(N);
+    for (let p = 0; p < N; p++) {
+      if (!mask[p]) continue;
+      const mixed = morphD[p] * 0.68 + baseDepth[p] * 0.32;
+      recogDepth[p] = Math.max(0, Math.min(1, Math.pow(Math.max(0, mixed), recogGamma)));
+    }
+    if (pushDeep) {
+      const thickDet = morphSmoothFloat(rawDetail, mask, w, h, absR * 1.75, true);
+      recogDetail = new Float32Array(N);
+      for (let p = 0; p < N; p++) {
+        if (!mask[p]) continue;
+        recogDetail[p] = Math.max(0, Math.min(1, (thickDet[p] * 0.62 + rawDetail[p] * 0.38) * (1.0 + absR * 0.24)));
+      }
+    } else {
+      const thinDet = morphSmoothFloat(rawDetail, mask, w, h, absR * 1.25, false);
+      recogDetail = new Float32Array(N);
+      for (let p = 0; p < N; p++) {
+        if (!mask[p]) continue;
+        recogDetail[p] = Math.max(0, Math.min(1, (thinDet[p] * 0.55 + rawDetail[p] * 0.45) * (1.0 - absR * 0.30)));
+      }
+    }
+  }
+
+  // Step C: Measure actual Shallowest (dLo) & Deepest (dHi) areas for the Depth Separator
+  const sampledD = [];
+  const sampleStride = Math.max(1, Math.floor(N / 32768));
+  for (let p = 0; p < N; p += sampleStride) {
+    if (mask[p]) sampledD.push(recogDepth[p]);
+  }
+  const dLo = sampledD.length ? computePercentile(sampledD, 0.015) : 0.0;
+  const dHi = sampledD.length ? Math.max(dLo + 0.06, computePercentile(sampledD, 0.988)) : 1.0;
+  const dSpan = Math.max(0.06, dHi - dLo);
+  const sCurveGamma = sep > 1.0 ? (1.0 / Math.pow(sep, 0.85)) : 1.0;
+  const tierSpreadBoost = sep > 1.0 ? Math.min(1.22, 1.0 + (sep - 1.0) * 0.16) : 1.0;
+
+  for (let p = 0; p < N; p++) {
+    if (!mask[p]) continue;
+
+    let d = recogDepth[p];
+    if (sep < 0.999) {
+      // Slight depths: pull deepest valley & shallowest peak closer together
+      const anchorD = 0.28;
+      d = Math.max(0, Math.min(1, anchorD + (d - anchorD) * sep));
+    } else if (sep > 1.001) {
+      // Extreme varied depths: stretch shallowest-to-deepest span to full [0..1] and push apart with S-curve
+      const tNorm = Math.max(0, Math.min(1, (d - dLo) / dSpan));
+      const stretchW = Math.min(1.0, (sep - 1.0) / 0.80);
+      const stretched = d * (1.0 - stretchW) + tNorm * stretchW;
+      const centered = (stretched - 0.5) * 2.0;
+      const separated = Math.sign(centered) * Math.pow(Math.abs(centered), sCurveGamma);
+      d = Math.max(0, Math.min(1, 0.5 + separated * 0.5));
+    }
+
+    if (sculptMap) {
+      const sb = sculptMap[p];
+      if (sb > 0.001) {
+        // RAISE toward shallow raw wood (d -> 0) while preserving internal 3D curvature!
+        const lift = Math.min(0.96, sb);
+        d = Math.max(0, d * (1.0 - lift * 0.86) - lift * 0.16);
+      } else if (sb < -0.001) {
+        // SINK deeper into background recess (d -> 1) while preserving gentle background gradient!
+        const sink = Math.min(0.96, -sb);
+        d = Math.min(1, 1.0 - (1.0 - d) * (1.0 - sink * 0.86) + sink * 0.16);
+      }
+    }
+
+    let hn = isSlate ? d : (1.0 - d);
+    let vDetail = recogDetail[p];
 
     const ef = edgeFeather[p];
     if (ef < 0.999) {
-      // Smoothly blend relief & burn to zero at soft-vignette border so zero rectangular box line burns!
       hn = isSlate ? (hn * ef) : (1.0 - (1.0 - hn) * ef);
-      heightNorm[p] = hn;
       vDetail *= ef;
     }
+    heightNorm[p] = hn;
     visualBurnNorm[p] = vDetail;
 
     if (isSlate) {
-      reliefBurnBuf[p] = hn * 3.8 * reliefStrength;
+      reliefBurnBuf[p] = Math.min(4.0, hn * 3.8 * reliefStrength * tierSpreadBoost);
     } else {
-      reliefBurnBuf[p] = (1.0 - hn) * 3.92 * reliefStrength;
+      reliefBurnBuf[p] = Math.min(4.0, (1.0 - hn) * 3.92 * reliefStrength * tierSpreadBoost);
     }
     detailBurnBuf[p] = vDetail;
   }
@@ -1471,6 +1801,11 @@ function buildAuto3dTemplate() {
   state.heightNorm = heightNorm;
   state.meshSmoothHeight = boxMean(heightNorm, w, h, 1);
   state.visualBurnNorm = visualBurnNorm;
+
+  if (fastDragMode && state.view === "3d") {
+    rebuild3dWoodMesh();
+    return;
+  }
 
   const reliefTierMap = new Uint8Array(N);
   const detailBitMap = new Uint8Array(N);
@@ -1509,8 +1844,9 @@ function buildAuto3dTemplate() {
       reliefTierMap[p] = rTier;
       const rErr = (rRaw - rTier) * 0.62;
 
+      const recogThr = Math.max(0.28, Math.min(0.64, 0.46 - ((Number(state.depthRecog) || 0) / 50) * 0.16));
       const dRaw = Math.max(0, Math.min(1, dWork[p]));
-      const dBit = dRaw >= 0.46 ? 1 : 0;
+      const dBit = dRaw >= recogThr ? 1 : 0;
       detailBitMap[p] = dBit;
       const dErr = (dRaw - dBit) * 0.84;
 
@@ -1539,7 +1875,9 @@ function buildAuto3dTemplate() {
   state.detailBitMap = detailBitMap;
   ctx.putImageData(imgD, 0, 0);
 
-  rebuild3dWoodMesh();
+  if (!(fastDragMode && state.view !== "3d")) {
+    rebuild3dWoodMesh();
+  }
   syncInvertButtonsUI();
   syncActiveStageView();
 }
@@ -1639,15 +1977,22 @@ function buildHighResWoodTexture(matCfg, blendMult) {
         g = wG + (bG - wG) * frost;
         b = wB + (bB - wB) * frost;
       } else {
-        const rec = Math.pow(1.0 - hn, 0.95) * 0.40 * blendMult;
+        const sepNow = Math.max(0.20, Math.min(2.50, (Number(state.depthSpreadPct) || 100) / 100));
+        const depthIntoWood = Math.max(0, 1.0 - hn);
+        const rec = Math.min(0.96, Math.pow(depthIntoWood, 0.92) * (0.42 + 0.24 * Math.min(2.2, sepNow)) * blendMult);
         let mr = wR + (tR - wR) * rec;
         let mg = wG + (tG - wG) * rec;
         let mb = wB + (tB - wB) * rec;
-        const brn = Math.min(0.93, Math.pow(vBurn, 0.88) * 0.90);
-        const grain = Math.sin(y * 0.42 + Math.sin(x * 0.05) * 2.2) * 0.015;
+        // Carved wood-grain fibers & growth rings exposed more prominently as relief cuts deeper across wood layers!
+        const ringWave = Math.sin(y * 0.19 + Math.sin(x * 0.018 + y * 0.006) * 4.2 + depthIntoWood * 5.4 * sepNow);
+        const fineFiber = Math.sin(y * 0.88 + Math.cos(x * 0.045) * 1.9);
+        const grainAmp = 0.018 + depthIntoWood * (0.026 + 0.018 * Math.min(2.0, sepNow));
+        const grain = (ringWave * 0.68 + fineFiber * 0.32) * grainAmp;
+        const valleyToast = Math.max(0, depthIntoWood - 0.50) * 0.40 * Math.min(2.1, sepNow);
+        const brn = Math.min(0.95, Math.pow(vBurn, 0.88) * 0.88 + valleyToast);
         r = mr + (bR - mr) * brn + grain;
-        g = mg + (bG - mg) * brn + grain;
-        b = mb + (bB - mb) * brn + grain;
+        g = mg + (bG - mg) * brn + grain * 0.84;
+        b = mb + (bB - mb) * brn + grain * 0.66;
       }
       d[i4]     = Math.max(0, Math.min(255, Math.round(r * 255)));
       d[i4 + 1] = Math.max(0, Math.min(255, Math.round(g * 255)));
@@ -1684,8 +2029,10 @@ function rebuild3dWoodMesh() {
   const planeW = planeH * aspect;
 
   const matCfg = AUTO_MATERIALS[state.material] || AUTO_MATERIALS.basswood;
+  const sepNow = Math.max(0.20, Math.min(2.50, (Number(state.depthSpreadPct) || 100) / 100));
   const blendMult = state.blendMode === "visual" ? 0.62 : 1.0;
-  const zDepth = matCfg.reliefMm * 4.2 * blendMult;
+  const zScale = sepNow >= 1.0 ? (1.0 + (sepNow - 1.0) * 1.18) : (0.32 + 0.68 * sepNow);
+  const zDepth = matCfg.reliefMm * 4.4 * blendMult * zScale;
 
   const geo = new THREE.PlaneGeometry(planeW, planeH, segW, segH);
   const pos = geo.attributes.position;
@@ -1775,6 +2122,10 @@ function syncActiveStageView() {
     b.classList.toggle("active", b.dataset.view === state.view);
   });
 
+  const stgEl = document.querySelector(".stage");
+  if (stgEl) stgEl.classList.toggle("sculpt-active", state.sculptMode !== "spin");
+  if (controls) controls.enabled = (state.sculptMode === "spin");
+
   if (state.view === "3d") {
     c2d.style.display = "none";
     threeEl.style.display = "block";
@@ -1792,6 +2143,30 @@ function syncActiveStageView() {
   const g = c2d.getContext("2d");
   g.clearRect(0, 0, sw, sh);
   g.drawImage(src, 0, 0, sw, sh);
+
+  // In Original Photo view, tint Raised areas soft emerald & Sunk areas soft rose so you can see your sculpt mask right on the photo!
+  if (state.view === "orig" && state._hasSculptEdits && state.sculptOffsetMap && state.sculptOffsetMap.length === sw * sh) {
+    const ov = g.getImageData(0, 0, sw, sh);
+    const od = ov.data;
+    const sm = state.sculptOffsetMap;
+    for (let p = 0, n = sw * sh; p < n; p++) {
+      const sb = sm[p];
+      if (sb > 0.015) {
+        const a = Math.min(0.42, sb * 0.48);
+        const i4 = p * 4;
+        od[i4]     = Math.round(od[i4] * (1 - a) + 74 * a);
+        od[i4 + 1] = Math.round(od[i4 + 1] * (1 - a) + 222 * a);
+        od[i4 + 2] = Math.round(od[i4 + 2] * (1 - a) + 128 * a);
+      } else if (sb < -0.015) {
+        const a = Math.min(0.42, (-sb) * 0.48);
+        const i4 = p * 4;
+        od[i4]     = Math.round(od[i4] * (1 - a) + 251 * a);
+        od[i4 + 1] = Math.round(od[i4 + 1] * (1 - a) + 113 * a);
+        od[i4 + 2] = Math.round(od[i4 + 2] * (1 - a) + 133 * a);
+      }
+    }
+    g.putImageData(ov, 0, 0);
+  }
 }
 
 /* ============================================================================
@@ -1904,10 +2279,24 @@ function buildStudio3dProjectObject() {
   const artY = +((sheetH - artH) / 2).toFixed(2);
 
   const tunedDepths = JSON.parse(JSON.stringify(matCfg.depths));
+  const sepNow = Math.max(0.20, Math.min(2.50, (Number(state.depthSpreadPct) || 100) / 100));
+  const midPwr = (tunedDepths[1].power + tunedDepths[2].power) * 0.5;
+  const midSpd = (tunedDepths[1].speed + tunedDepths[2].speed) * 0.5;
+  for (let k = 0; k < 4; k++) {
+    const pDelta = tunedDepths[k].power - midPwr;
+    const sDelta = tunedDepths[k].speed - midSpd;
+    const pShift = sepNow < 1.0 ? -midPwr * (1.0 - sepNow) * 0.24 : (k >= 2 ? (sepNow - 1.0) * 8.0 : -(sepNow - 1.0) * 5.0);
+    const sShift = sepNow < 1.0 ? midSpd * (1.0 - sepNow) * 0.22 : (k >= 2 ? -midSpd * (sepNow - 1.0) * 0.24 : midSpd * (sepNow - 1.0) * 0.16);
+    tunedDepths[k].power = Math.max(15, Math.min(100, Math.round(midPwr + pDelta * Math.min(1.65, sepNow) + pShift)));
+    tunedDepths[k].speed = Math.max(500, Math.min(8000, Math.round(midSpd + sDelta * Math.min(1.65, sepNow) + sShift)));
+  }
+  if (sepNow >= 1.95 && state.material !== "slate") {
+    tunedDepths[3].passes = 2;
+  }
   if (state.blendMode === "visual" && state.material !== "slate") {
     for (let k = 0; k < 4; k++) {
-      tunedDepths[k].power = Math.max(10, Math.round(tunedDepths[k].power * 0.75));
-      tunedDepths[k].speed = Math.min(2800, Math.round(tunedDepths[k].speed * 1.12));
+      tunedDepths[k].power = Math.max(15, Math.round(tunedDepths[k].power * 0.82));
+      tunedDepths[k].speed = Math.min(6000, Math.round(tunedDepths[k].speed * 1.14));
     }
   }
 
@@ -1944,9 +2333,14 @@ function buildStudio3dProjectObject() {
 
   const dirLabel = state.mode === "inverted" ? "Inverted 3D" : "Raised 3D";
   const blendLabel = state.blendMode === "relief" ? "Pure Relief" : (state.blendMode === "visual" ? "Visual Pop" : "Relief+Detail");
+  const sepPctLbl = Math.round(Number(state.depthSpreadPct) || 100);
+  const recLbl = Math.round(Number(state.depthRecog) || 0);
+  const sepDesc = sepPctLbl !== 100 ? ` • ${sepPctLbl}% Depth` : "";
+  const recDesc = recLbl !== 0 ? ` • Recog ${recLbl > 0 ? "+" + recLbl : recLbl}` : "";
+  const scDesc = state._hasSculptEdits ? " • Custom Raised" : "";
   return {
     id: `job_3d_${now}`,
-    title: `${state.title} (${dirLabel} • ${blendLabel})`,
+    title: `${state.title} (${dirLabel}${sepDesc}${recDesc}${scDesc} • ${blendLabel})`,
     updatedAt: now,
     materialPreset: matCfg.studioPreset,
     strengthMult: 1.0,
@@ -2083,11 +2477,22 @@ async function convertHeicBlobIfNeeded(file) {
   return Array.isArray(converted) ? converted[0] : converted;
 }
 
+function resetSculptEditsClean() {
+  state.sculptOffsetMap = null;
+  state.sculptUndoStack = [];
+  state._hasSculptEdits = false;
+  const uBtn = document.getElementById("sculptUndoBtn");
+  const cBtn = document.getElementById("sculptClearBtn");
+  if (uBtn) uBtn.disabled = true;
+  if (cBtn) cBtn.disabled = true;
+}
+
 function syncMasterFromTrimChoice() {
   const activeSrc = (state.hasAutoTrim && state.useAutoTrim) ? state.trimmedPrintCanvas : state.fullUncroppedCanvas;
   state.masterCanvas.width = activeSrc.width;
   state.masterCanvas.height = activeSrc.height;
   state.masterCanvas.getContext("2d").drawImage(activeSrc, 0, 0);
+  resetSculptEditsClean();
 }
 
 async function solveAiDepthFromMasterCanvas() {
@@ -2329,12 +2734,576 @@ document.querySelectorAll("[data-blend]").forEach(btn => {
   btn.addEventListener("click", () => {
     state.blendMode = btn.dataset.blend;
     document.querySelectorAll("[data-blend]").forEach(b => b.classList.toggle("blend-active", b === btn));
-    buildAuto3dTemplate();
+    if (state._cachedStage1) runStage2DepthSeparatorAndMesh();
+    else buildAuto3dTemplate();
     const msg = state.blendMode === "relief"
       ? "🗿 Pure 3D Relief (deep physical contours + light edge accents)"
       : (state.blendMode === "visual" ? "🎨 Visual Pop (gentle 3D cushion + rich woodburn contrast)" : "⚡ Both Active: Smooth 3D Relief (D1–D4) + Crisp 1024px Detail (D5)");
     showToast(msg);
   });
+});
+
+let _depthStage2Raf = 0;
+function scheduleStage2Refresh() {
+  if (!state.hasPhoto) return;
+  if (_depthStage2Raf) cancelAnimationFrame(_depthStage2Raf);
+  _depthStage2Raf = requestAnimationFrame(() => {
+    _depthStage2Raf = 0;
+    if (state._cachedStage1) runStage2DepthSeparatorAndMesh();
+    else buildAuto3dTemplate();
+  });
+}
+
+function applyDepthSpreadPctLive(nextPct, announce = false) {
+  const clamped = Math.max(20, Math.min(250, Math.round(Number(nextPct) || 100)));
+  state.depthSpreadPct = clamped;
+  const sl = document.getElementById("depthSepSlider");
+  const rd = document.getElementById("depthSepReadout");
+  if (sl && Number(sl.value) !== clamped) sl.value = String(clamped);
+  if (rd) rd.textContent = clamped + "%";
+  scheduleStage2Refresh();
+  if (announce) {
+    const tag = clamped <= 55
+      ? `🪶 Slight Depth Separation (${clamped}%) — shallowest & deepest areas pulled close`
+      : (clamped >= 155
+        ? `🌋 Extreme Varied Depth (${clamped}%) — peaks & deep valleys pushed far apart`
+        : `↕ Natural Depth Separation (${clamped}%)`);
+    showToast(tag);
+  }
+}
+
+function applyDepthRecogLive(nextVal, announce = false) {
+  const rawNum = Number(nextVal);
+  const clamped = Math.max(-50, Math.min(50, Math.round(Number.isFinite(rawNum) ? rawNum : 0)));
+  state.depthRecog = clamped;
+  const sl = document.getElementById("depthRecogSlider");
+  const rd = document.getElementById("depthRecogReadout");
+  if (sl && Number(sl.value) !== clamped) sl.value = String(clamped);
+  if (rd) rd.textContent = clamped > 0 ? `+${clamped}` : String(clamped);
+  scheduleStage2Refresh();
+  if (announce) {
+    const tag = clamped <= -8
+      ? `☀️ More Shallow (${clamped}) — wider raised raw-wood peaks & lighter contours`
+      : (clamped >= 8
+        ? `🕳️ More Deep (+${clamped}) — thicker carved valleys & deeper groove recognition`
+        : `🔍 Balanced Depth Recognition (0)`);
+    showToast(tag);
+  }
+}
+
+document.getElementById("depthSepSlider")?.addEventListener("input", e => applyDepthSpreadPctLive(e.target.value, false));
+document.getElementById("depthSepSlider")?.addEventListener("change", e => applyDepthSpreadPctLive(e.target.value, true));
+document.getElementById("depthSepSlightBtn")?.addEventListener("click", () => applyDepthSpreadPctLive(40, true));
+document.getElementById("depthSepExtremeBtn")?.addEventListener("click", () => applyDepthSpreadPctLive(200, true));
+document.getElementById("depthSepReadout")?.addEventListener("click", () => applyDepthSpreadPctLive(100, true));
+
+document.getElementById("depthRecogSlider")?.addEventListener("input", e => applyDepthRecogLive(e.target.value, false));
+document.getElementById("depthRecogSlider")?.addEventListener("change", e => applyDepthRecogLive(e.target.value, true));
+document.getElementById("depthRecogShallowBtn")?.addEventListener("click", () => applyDepthRecogLive(-28, true));
+document.getElementById("depthRecogDeepBtn")?.addEventListener("click", () => applyDepthRecogLive(28, true));
+document.getElementById("depthRecogReadout")?.addEventListener("click", () => applyDepthRecogLive(0, true));
+
+/* ============================================================================
+   7B. SPOT RAISE / SINK SCULPT BRUSH + 1-TAP CONNECTED COLOR-AREA SELECTOR
+       (Works directly on 3D Wood Carving via UV Raycast AND on Color/Original!)
+   ============================================================================ */
+const _sculptRaycaster = new THREE.Raycaster();
+const _sculptNdc = new THREE.Vector2();
+
+function syncSculptToolbarUI() {
+  document.querySelectorAll("[data-sculpt]").forEach(b => {
+    b.classList.toggle("active", b.dataset.sculpt === state.sculptMode);
+  });
+  const tapBtn = document.getElementById("sculptTapFillBtn");
+  if (tapBtn) {
+    tapBtn.classList.toggle("on", state.sculptTapFill);
+    tapBtn.textContent = state.sculptTapFill ? "🪄 Tap+Brush" : "🖌️ Brush Only";
+  }
+  const edgeBtn = document.getElementById("sculptEdgeLockBtn");
+  if (edgeBtn) {
+    edgeBtn.classList.toggle("on", state.sculptEdgeLock);
+    edgeBtn.textContent = state.sculptEdgeLock ? "🎯 Smart Edge" : "◯ Round Brush";
+  }
+  const uBtn = document.getElementById("sculptUndoBtn");
+  const cBtn = document.getElementById("sculptClearBtn");
+  if (uBtn) uBtn.disabled = state.sculptUndoStack.length === 0;
+  if (cBtn) cBtn.disabled = !state._hasSculptEdits;
+  const ring = document.getElementById("sculptCursorRing");
+  if (ring) {
+    ring.classList.toggle("sink-ring", state.sculptMode === "sink");
+    if (state.sculptMode === "spin") ring.style.display = "none";
+  }
+  const stgEl = document.querySelector(".stage");
+  if (stgEl) stgEl.classList.toggle("sculpt-active", state.sculptMode !== "spin");
+  if (controls) controls.enabled = (state.sculptMode === "spin");
+}
+
+function ensureSculptOffsetMap() {
+  const N = (state.w || 0) * (state.h || 0);
+  if (!N) return null;
+  if (!state.sculptOffsetMap || state.sculptOffsetMap.length !== N) {
+    state.sculptOffsetMap = new Float32Array(N);
+  }
+  return state.sculptOffsetMap;
+}
+
+function pushSculptUndoSnapshot() {
+  const cur = ensureSculptOffsetMap();
+  if (!cur) return;
+  state.sculptUndoStack.push(Float32Array.from(cur));
+  if (state.sculptUndoStack.length > 12) state.sculptUndoStack.shift();
+}
+
+function samplePhotoColor3x3(px, py) {
+  const { w, h, origRGBA } = state;
+  if (!origRGBA || !w || !h) return [128, 128, 128];
+  let sr = 0, sg = 0, sb = 0, cnt = 0;
+  for (let dy = -1; dy <= 1; dy++) {
+    const yy = Math.max(0, Math.min(h - 1, py + dy));
+    for (let dx = -1; dx <= 1; dx++) {
+      const xx = Math.max(0, Math.min(w - 1, px + dx));
+      const i4 = (yy * w + xx) * 4;
+      sr += origRGBA[i4];
+      sg += origRGBA[i4 + 1];
+      sb += origRGBA[i4 + 2];
+      cnt++;
+    }
+  }
+  return [sr / cnt, sg / cnt, sb / cnt];
+}
+
+function clientPointToImagePixel(clientX, clientY) {
+  if (!state.hasPhoto || !state.w || !state.h) return null;
+  if (state.view === "3d") {
+    if (!renderer || !camera || !reliefMesh) return null;
+    const rect = renderer.domElement.getBoundingClientRect();
+    if (rect.width < 4 || rect.height < 4) return null;
+    if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) return null;
+    _sculptNdc.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+    _sculptNdc.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+    _sculptRaycaster.setFromCamera(_sculptNdc, camera);
+    const hits = _sculptRaycaster.intersectObject(reliefMesh, false);
+    if (!hits.length || !hits[0].uv) return null;
+    const uv = hits[0].uv;
+    const px = Math.max(0, Math.min(state.w - 1, Math.round(uv.x * (state.w - 1))));
+    const py = Math.max(0, Math.min(state.h - 1, Math.round((1.0 - uv.y) * (state.h - 1))));
+    return { px, py };
+  } else {
+    const c2d = document.getElementById("templateCanvas");
+    if (!c2d) return null;
+    const rect = c2d.getBoundingClientRect();
+    if (rect.width < 4 || rect.height < 4) return null;
+    if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) return null;
+    const px = Math.max(0, Math.min(state.w - 1, Math.round(((clientX - rect.left) / rect.width) * (state.w - 1))));
+    const py = Math.max(0, Math.min(state.h - 1, Math.round(((clientY - rect.top) / rect.height) * (state.h - 1))));
+    return { px, py };
+  }
+}
+
+function applySculptBrushDab(cx, cy, dirSign, anchorRGB, strength = 0.22) {
+  const sm = ensureSculptOffsetMap();
+  if (!sm) return false;
+  const { w, h, origRGBA, alphaMask } = state;
+  const resScale = Math.max(0.75, Math.max(w, h) / 680);
+  const rad = Math.max(5, Math.round((Number(state.sculptBrushSize) || 44) * 0.65 * resScale));
+  const radSq = rad * rad;
+  const useEdge = Boolean(state.sculptEdgeLock) && origRGBA && anchorRGB;
+  const invColorSigmaSq = 1.0 / (52 * 52 * 3);
+
+  const x0 = Math.max(0, cx - rad), x1 = Math.min(w - 1, cx + rad);
+  const y0 = Math.max(0, cy - rad), y1 = Math.min(h - 1, cy + rad);
+  let touched = false;
+
+  for (let y = y0; y <= y1; y++) {
+    const dy = y - cy;
+    const dySq = dy * dy;
+    const row = y * w;
+    for (let x = x0; x <= x1; x++) {
+      const dx = x - cx;
+      const dSq = dx * dx + dySq;
+      if (dSq >= radSq) continue;
+      const p = row + x;
+      if (alphaMask && !alphaMask[p]) continue;
+
+      const t = 1.0 - dSq / radSq;
+      let wgt = t * t;
+      if (useEdge) {
+        const i4 = p * 4;
+        const dr = origRGBA[i4] - anchorRGB[0];
+        const dg = origRGBA[i4 + 1] - anchorRGB[1];
+        const db = origRGBA[i4 + 2] - anchorRGB[2];
+        const cW = Math.exp(-(dr * dr + dg * dg + db * db) * invColorSigmaSq);
+        wgt *= cW;
+      }
+      if (wgt < 0.015) continue;
+      const next = Math.max(-0.95, Math.min(0.95, sm[p] + dirSign * strength * wgt));
+      if (next !== sm[p]) {
+        sm[p] = next;
+        touched = true;
+      }
+    }
+  }
+  if (touched) state._hasSculptEdits = true;
+  return touched;
+}
+
+function applySculptStrokeSegment(x0, y0, x1, y1, dirSign, anchorRGB) {
+  const dist = Math.hypot(x1 - x0, y1 - y0);
+  const stepPx = Math.max(3, Math.round((Number(state.sculptBrushSize) || 44) * 0.22));
+  const steps = Math.max(1, Math.ceil(dist / stepPx));
+  let any = false;
+  for (let s = 1; s <= steps; s++) {
+    const t = s / steps;
+    const ix = Math.round(x0 + (x1 - x0) * t);
+    const iy = Math.round(y0 + (y1 - y0) * t);
+    if (applySculptBrushDab(ix, iy, dirSign, anchorRGB, 0.16)) any = true;
+  }
+  return any;
+}
+
+// 1-Tap Connected Color-Area Magic Select: grabs the specific tapped object (turtle, palm tree, or sky) with smooth feathered edges!
+function applyConnectedAreaTapSculpt(seedX, seedY, dirSign) {
+  const sm = ensureSculptOffsetMap();
+  if (!sm) return 0;
+  const { w, h, origRGBA, alphaMask } = state;
+  if (!origRGBA) return 0;
+  const N = w * h;
+  const seedP = seedY * w + seedX;
+  if (alphaMask && !alphaMask[seedP]) return 0;
+
+  const anchor = samplePhotoColor3x3(seedX, seedY);
+  const maxAnchorDistSq = 46 * 46 * 3;
+  const maxStepDistSq = 24 * 24 * 3;
+  const maxReachSq = Math.pow(Math.max(w, h) * 0.45, 2);
+
+  const visited = new Uint8Array(N);
+  const region = new Float32Array(N);
+  const queue = new Int32Array(N);
+  let qHead = 0, qTail = 0;
+
+  visited[seedP] = 1;
+  queue[qTail++] = seedP;
+  let count = 0;
+
+  while (qHead < qTail) {
+    const p = queue[qHead++];
+    const py = Math.floor(p / w);
+    const px = p - py * w;
+    const p4 = p * 4;
+    const pr = origRGBA[p4], pg = origRGBA[p4 + 1], pb = origRGBA[p4 + 2];
+
+    const daR = pr - anchor[0], daG = pg - anchor[1], daB = pb - anchor[2];
+    const aDistSq = daR * daR + daG * daG + daB * daB;
+    region[p] = Math.max(0.25, 1.0 - (aDistSq / (maxAnchorDistSq * 1.25)) * 0.55);
+    count++;
+
+    const tryPush = (nx, ny) => {
+      if (nx < 0 || nx >= w || ny < 0 || ny >= h) return;
+      const np = ny * w + nx;
+      if (visited[np]) return;
+      if (alphaMask && !alphaMask[np]) { visited[np] = 1; return; }
+      const rdx = nx - seedX, rdy = ny - seedY;
+      if (rdx * rdx + rdy * rdy > maxReachSq) return;
+      const n4 = np * 4;
+      const nr = origRGBA[n4], ng = origRGBA[n4 + 1], nb = origRGBA[n4 + 2];
+      const sR = nr - pr, sG = ng - pg, sB = nb - pb;
+      if (sR * sR + sG * sG + sB * sB > maxStepDistSq) return;
+      const aR = nr - anchor[0], aG = ng - anchor[1], aB = nb - anchor[2];
+      if (aR * aR + aG * aG + aB * aB > maxAnchorDistSq) return;
+      visited[np] = 1;
+      queue[qTail++] = np;
+    };
+
+    tryPush(px - 1, py);
+    tryPush(px + 1, py);
+    tryPush(px, py - 1);
+    tryPush(px, py + 1);
+  }
+
+  if (count < 12) {
+    // Tiny speckle tapped: fall back to a generous smart brush dab
+    applySculptBrushDab(seedX, seedY, dirSign, anchor, 0.42);
+    return 1;
+  }
+
+  // Smoothly feather the selected object's border by 3px so it rises like natural 3D carved wood (zero cutout stair-steps!)
+  const feathered = boxMean(region, w, h, 3);
+  const deltaAmt = 0.40 * dirSign;
+  for (let p = 0; p < N; p++) {
+    const f = feathered[p];
+    if (f > 0.01) {
+      sm[p] = Math.max(-0.95, Math.min(0.95, sm[p] + deltaAmt * f));
+    }
+  }
+  state._hasSculptEdits = true;
+  return count;
+}
+
+document.querySelectorAll("[data-sculpt]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.sculptMode = btn.dataset.sculpt;
+    syncSculptToolbarUI();
+    if (state.sculptMode === "raise") {
+      showToast("⬆️ Raise Active: Tap an object (turtle / palm tree) or drag to lift it toward raw wood!");
+    } else if (state.sculptMode === "sink") {
+      showToast("⬇️ Sink Active: Tap or brush background areas (sky / water) to push them deeper!");
+    } else {
+      showToast("🔄 Spin 3D Mode: Drag to rotate & inspect your wood carving");
+    }
+  });
+});
+
+document.getElementById("sculptTapFillBtn")?.addEventListener("click", () => {
+  state.sculptTapFill = !state.sculptTapFill;
+  syncSculptToolbarUI();
+  showToast(state.sculptTapFill
+    ? "🪄 Tap+Brush ON: Quick tap lifts/sinks a connected colored area; drag to brush!"
+    : "🖌️ Brush Only ON: Tap or drag applies smooth brush strokes only");
+});
+
+document.getElementById("sculptEdgeLockBtn")?.addEventListener("click", () => {
+  state.sculptEdgeLock = !state.sculptEdgeLock;
+  syncSculptToolbarUI();
+  showToast(state.sculptEdgeLock
+    ? "🎯 Smart Edge ON: Brush stays locked to the touched object's color (won't spill into sky!)"
+    : "◯ Round Brush ON: Freehand sculpting across all colors");
+});
+
+document.getElementById("sculptSizeSlider")?.addEventListener("input", e => {
+  state.sculptBrushSize = Math.max(14, Math.min(130, Number(e.target.value) || 44));
+  const ring = document.getElementById("sculptCursorRing");
+  if (ring) {
+    ring.style.width = state.sculptBrushSize + "px";
+    ring.style.height = state.sculptBrushSize + "px";
+  }
+});
+
+document.getElementById("sculptUndoBtn")?.addEventListener("click", () => {
+  if (!state.sculptUndoStack.length) return;
+  state.sculptOffsetMap = state.sculptUndoStack.pop();
+  let anyNonZero = false;
+  if (state.sculptOffsetMap) {
+    for (let i = 0; i < state.sculptOffsetMap.length; i += 7) {
+      if (Math.abs(state.sculptOffsetMap[i]) > 0.005) { anyNonZero = true; break; }
+    }
+  }
+  state._hasSculptEdits = anyNonZero || state.sculptUndoStack.length > 0;
+  syncSculptToolbarUI();
+  if (state._cachedStage1) runStage2DepthSeparatorAndMesh(false);
+  showToast("↩ Undid last Raise / Sink edit");
+});
+
+document.getElementById("sculptClearBtn")?.addEventListener("click", () => {
+  if (!state._hasSculptEdits) return;
+  pushSculptUndoSnapshot();
+  state.sculptOffsetMap = new Float32Array((state.w || 1) * (state.h || 1));
+  state._hasSculptEdits = false;
+  syncSculptToolbarUI();
+  if (state._cachedStage1) runStage2DepthSeparatorAndMesh(false);
+  showToast("✖ Cleared all Raise / Sink area edits");
+});
+
+(function wireStageSculptPointerEvents() {
+  const stageEl = document.querySelector(".stage");
+  const ring = document.getElementById("sculptCursorRing");
+  if (!stageEl) return;
+
+  const activePointers = new Set();
+  let dragging = false;
+  let pointerId = null;
+  let startClientX = 0, startClientY = 0;
+  let movedDist = 0;
+  let strokeSnapshotTaken = false;
+  let lastImgPt = null;
+  let anchorRGB = null;
+  let lastFastRebuildTs = 0;
+  let fastRaf = 0;
+
+  function updateRingPos(e) {
+    if (!ring) return;
+    if (!state.hasPhoto || state.sculptMode === "spin") {
+      ring.style.display = "none";
+      return;
+    }
+    const sz = Number(state.sculptBrushSize) || 44;
+    ring.style.width = sz + "px";
+    ring.style.height = sz + "px";
+    ring.style.left = e.clientX + "px";
+    ring.style.top = e.clientY + "px";
+    ring.style.display = "block";
+  }
+
+  function requestFastDragPreview() {
+    if (fastRaf) return;
+    fastRaf = requestAnimationFrame(() => {
+      fastRaf = 0;
+      const now = performance.now();
+      if (now - lastFastRebuildTs < 38) {
+        requestFastDragPreview();
+        return;
+      }
+      lastFastRebuildTs = now;
+      if (state._cachedStage1) runStage2DepthSeparatorAndMesh(true);
+    });
+  }
+
+  stageEl.addEventListener("pointermove", e => {
+    updateRingPos(e);
+    if (!dragging || e.pointerId !== pointerId) return;
+    if (activePointers.size > 1) return;
+    movedDist = Math.max(movedDist, Math.hypot(e.clientX - startClientX, e.clientY - startClientY));
+    if (state.sculptTapFill && movedDist < 6) return;
+
+    const pt = clientPointToImagePixel(e.clientX, e.clientY);
+    if (!pt) return;
+    const dirSign = state.sculptMode === "sink" ? -1 : 1;
+
+    if (!strokeSnapshotTaken) {
+      pushSculptUndoSnapshot();
+      strokeSnapshotTaken = true;
+      if (lastImgPt) applySculptBrushDab(lastImgPt.px, lastImgPt.py, dirSign, anchorRGB, 0.24);
+    }
+    if (lastImgPt) {
+      applySculptStrokeSegment(lastImgPt.px, lastImgPt.py, pt.px, pt.py, dirSign, anchorRGB);
+    } else {
+      applySculptBrushDab(pt.px, pt.py, dirSign, anchorRGB, 0.24);
+    }
+    lastImgPt = pt;
+    requestFastDragPreview();
+  });
+
+  stageEl.addEventListener("pointerleave", () => {
+    if (ring && !dragging) ring.style.display = "none";
+  });
+
+  stageEl.addEventListener("pointerdown", e => {
+    activePointers.add(e.pointerId);
+    if (!state.hasPhoto || state.sculptMode === "spin") return;
+    if (e.button !== undefined && e.button !== 0) return;
+    if (e.target.closest && e.target.closest("#uploadHeroCard")) return;
+    if (activePointers.size > 1) {
+      // Two-finger pinch on touchscreens: cancel paint stroke & allow camera zoom
+      dragging = false;
+      if (controls) controls.enabled = true;
+      return;
+    }
+
+    const pt = clientPointToImagePixel(e.clientX, e.clientY);
+    if (!pt) return;
+
+    e.preventDefault();
+    updateRingPos(e);
+    dragging = true;
+    pointerId = e.pointerId;
+    startClientX = e.clientX;
+    startClientY = e.clientY;
+    movedDist = 0;
+    strokeSnapshotTaken = false;
+    lastImgPt = pt;
+    anchorRGB = samplePhotoColor3x3(pt.px, pt.py);
+    try { stageEl.setPointerCapture(e.pointerId); } catch (_) {}
+
+    if (!state.sculptTapFill) {
+      const dirSign = state.sculptMode === "sink" ? -1 : 1;
+      pushSculptUndoSnapshot();
+      strokeSnapshotTaken = true;
+      applySculptBrushDab(pt.px, pt.py, dirSign, anchorRGB, 0.26);
+      requestFastDragPreview();
+    }
+  });
+
+  function finishSculptPointer(e) {
+    activePointers.delete(e.pointerId);
+    if (controls) controls.enabled = (state.sculptMode === "spin");
+    if (!dragging || e.pointerId !== pointerId) return;
+    dragging = false;
+    pointerId = null;
+    try { stageEl.releasePointerCapture(e.pointerId); } catch (_) {}
+    if (fastRaf) { cancelAnimationFrame(fastRaf); fastRaf = 0; }
+
+    const dirSign = state.sculptMode === "sink" ? -1 : 1;
+    if (state.sculptTapFill && !strokeSnapshotTaken && movedDist < 6 && lastImgPt) {
+      pushSculptUndoSnapshot();
+      const pxCnt = applyConnectedAreaTapSculpt(lastImgPt.px, lastImgPt.py, dirSign);
+      syncSculptToolbarUI();
+      if (state._cachedStage1) runStage2DepthSeparatorAndMesh(false);
+      showToast(dirSign > 0
+        ? `⬆️ Raised tapped object (${pxCnt.toLocaleString()} px) — tap again to lift even higher!`
+        : `⬇️ Sunk tapped background area (${pxCnt.toLocaleString()} px)!`);
+    } else if (strokeSnapshotTaken) {
+      syncSculptToolbarUI();
+      if (state._cachedStage1) runStage2DepthSeparatorAndMesh(false);
+    }
+    lastImgPt = null;
+    anchorRGB = null;
+  }
+
+  stageEl.addEventListener("pointerup", finishSculptPointer);
+  stageEl.addEventListener("pointercancel", finishSculptPointer);
+})();
+
+document.getElementById("heroHibiscusDemoBtn")?.addEventListener("click", async e => {
+  e.stopPropagation();
+  const sz = 640;
+  const c = document.createElement("canvas");
+  c.width = sz; c.height = sz;
+  const g = c.getContext("2d");
+  const imgD = g.createImageData(sz, sz);
+  const d = imgD.data;
+  const cx = sz * 0.5, cy = sz * 0.5;
+  for (let y = 0; y < sz; y++) {
+    for (let x = 0; x < sz; x++) {
+      const dx = (x - cx) / (sz * 0.44);
+      const dy = (y - cy) / (sz * 0.44);
+      const r = Math.hypot(dx, dy);
+      const ang = Math.atan2(dy, dx);
+      let hVal = 0;
+      let alpha = 0;
+      // Sculpted 5-petal Hawaiian hibiscus + veined leaves + raised stamen column
+      for (let k = 0; k < 5; k++) {
+        const a0 = -Math.PI * 0.5 + (k * Math.PI * 2) / 5;
+        let da = ang - a0;
+        while (da > Math.PI) da -= Math.PI * 2;
+        while (da < -Math.PI) da += Math.PI * 2;
+        const ruffle = 1.0 + 0.045 * Math.cos(da * 18) + 0.025 * Math.sin(r * 22);
+        const pWidth = 0.46 + 0.28 * Math.min(1, r * 1.4);
+        const lobe = Math.exp(-Math.pow(da / pWidth, 2)) * ruffle;
+        const radEnv = Math.sin(Math.min(1, Math.max(0, (r - 0.06) / 0.86)) * Math.PI);
+        if (r > 0.05 && r < 0.92 * lobe + 0.14) {
+          const cup = 0.30 + 0.66 * Math.pow(Math.max(0, lobe * radEnv), 0.72);
+          const vein = 0.085 * Math.pow(Math.abs(Math.sin(da * 15 + Math.sin(r * 8) * 0.35)), 0.55) * radEnv;
+          const v = Math.max(0.08, cup - vein - (0.22 * Math.exp(-r * 5.2)));
+          if (v > hVal) { hVal = v; alpha = 255; }
+        }
+      }
+      // Central hibiscus stamen column & pollen tips
+      const stDx = dx - 0.12 * Math.cos(-0.65) * Math.min(1, r * 2.5);
+      const stDy = dy - 0.12 * Math.sin(-0.65) * Math.min(1, r * 2.5);
+      const stAng = -0.62;
+      const along = dx * Math.cos(stAng) + dy * Math.sin(stAng);
+      const perp = Math.abs(-dx * Math.sin(stAng) + dy * Math.cos(stAng));
+      if (along > -0.04 && along < 0.56 && perp < 0.055 * (1 - along * 0.45)) {
+        const tube = 0.82 + 0.16 * Math.sqrt(Math.max(0, 1 - Math.pow(perp / 0.055, 2)));
+        hVal = Math.max(hVal, tube); alpha = 255;
+      }
+      for (let t = 0; t < 9; t++) {
+        const ta = stAng + (t - 4) * 0.24;
+        const tx = 0.46 * Math.cos(stAng) + 0.11 * Math.cos(ta);
+        const ty = 0.46 * Math.sin(stAng) + 0.11 * Math.sin(ta);
+        const td = Math.hypot(dx - tx, dy - ty);
+        if (td < 0.042) {
+          hVal = Math.max(hVal, 0.88 + 0.12 * (1 - td / 0.042)); alpha = 255;
+        }
+      }
+      const i4 = (y * sz + x) * 4;
+      const lum = Math.max(0, Math.min(255, Math.round(hVal * 255)));
+      d[i4] = lum; d[i4 + 1] = lum; d[i4 + 2] = lum; d[i4 + 3] = alpha;
+    }
+  }
+  g.putImageData(imgD, 0, 0);
+  c.toBlob(blob => {
+    if (blob) loadUserPictureFile(new File([blob], "Hawaiian_Hibiscus_3D.png", { type: "image/png" }));
+  }, "image/png");
 });
 
 document.querySelectorAll("#materialStrip .mat-pill").forEach(btn => {
@@ -2359,7 +3328,9 @@ document.getElementById("saveColorPngBtn").addEventListener("click", downloadCol
 
 const syncInp3d = document.getElementById("syncRoom3dInput");
 if (syncInp3d) {
-  syncInp3d.value = localStorage.getItem("laserpaint_sync_room") || "drdirt";
+  let savedRoom = "drdirt";
+  try { savedRoom = localStorage.getItem("laserpaint_sync_room") || "drdirt"; } catch (_) {}
+  syncInp3d.value = savedRoom;
   syncInp3d.addEventListener("change", () => {
     const r = getSharedSyncRoom3d();
     showToast(`☁️ Sync Word set to "${r}"`);
@@ -2436,5 +3407,6 @@ if (window.parent && window.parent !== window) {
   window.parent.postMessage({ type: "OURLIGHT_3D_READY" }, "*");
 }
 </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"d6a534cf1a574ac5a2b15089c022040f","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

@@ -9,11 +9,11 @@
 <meta name="apple-mobile-web-app-title" content="ourBeam" />
 <meta name="application-name" content="ourBeam" />
 <meta name="theme-color" content="#0a1222" />
-<link rel="icon" type="image/x-icon" href="favicon.ico?v=45" />
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=45" />
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=45" />
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=45" />
-<link rel="manifest" href="manifest.json?v=45" />
+<link rel="icon" type="image/x-icon" href="favicon.ico?v=49" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=49" />
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=49" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=49" />
+<link rel="manifest" href="manifest.json?v=49" />
 <title>index</title>
 <style>
  :root {
@@ -424,6 +424,18 @@
  .depth-name { font-size: 12.5px; font-weight: 800; color: #fff; line-height: 1.1; }
  .depth-sub { font-size: 10.5px; color: var(--text-muted); line-height: 1.15; }
  .depth-speed-tag { font-size: 10px; color: #7dd3fc; font-weight: 700; line-height: 1.1; }
+ .depth-enable-chk {
+ width: 15px; height: 15px; margin: 0; cursor: pointer; flex-shrink: 0;
+ accent-color: #22c55e;
+ }
+ .depth-chip.depth-off {
+ opacity: 0.5;
+ background: rgba(15, 23, 42, 0.55);
+ border-style: dashed;
+ }
+ .depth-chip.depth-off .depth-enable-chk {
+ opacity: 1;
+ }
 
  /* V15 SPEED & TUNE ROWS + START CONFIRMATION */
  .tune-row {
@@ -2821,6 +2833,7 @@
  <input type="range" id="masterSpeedScaleSlider" min="25" max="400" step="5" value="100" style="width:74px;vertical-align:middle;accent-color:#38bdf8;" />
  <span id="masterSpeedScaleVal" style="color:#bae6fd;font-weight:800;min-width:36px;text-align:center;">100%</span>
  </span>
+ <button type="button" class="pill-btn" id="fastRowsToggleBtn" style="border-color:#f59e0b;color:#fde68a;" title="Switch between Fine Detail (14 rows/mm) and Fast Rows (9.5 rows/mm — cuts ~35% of back-and-forth trips on wood with zero stripes!)">🔍 Fine Detail</button>
  <span style="display:inline-flex;align-items:center;gap:4px;background:rgba(34,197,94,0.11);border:1px solid rgba(34,197,94,0.42);padding:2px 7px;border-radius:8px;" title="Scale Beam Power % up or down across all 6 depths without slowing travel speed! Tap 🔥 Power to reset to 100%.">
  <button type="button" class="pill-btn" id="masterLinkSpeedToggle" style="padding:2px 6px;font-size:11px;border-color:#22c55e;color:#bbf7d0;" title="Tap to reset Beam Power slider back to 100%">🔥 Power</button>
  <input type="range" id="masterDepthScaleSlider" min="35" max="150" step="5" value="100" style="width:68px;vertical-align:middle;accent-color:#22c55e;" />
@@ -3474,7 +3487,7 @@ Tap <strong>◍ Quick Area</strong> on the left and <strong>brush across any obj
 <div class="toast" id="toastEl">Saved!</div>
 
 <script>
-document.title = "ourBeam v45 — Family & Shop Laser Studio (ourbeam.alongwithyou.app)";
+document.title = "ourBeam v49 — Family & Shop Laser Studio (ourbeam.alongwithyou.app)";
 /* =========================================================================
  LASERPAINT STUDIO v4 — UPGRADED FOR JOSHUA
  1. Custom Cut Area W × H mm Grid + Restored Top/Left X & Y Rulers + Live X/Y Boxes
@@ -3560,6 +3573,7 @@ function clonePresetDepths(presetKey = "pencil", strengthMult = 1.0, speedMult =
  const spMult = Number(speedMult) > 0 ? Number(speedMult) : 1.0;
  return base.depths.map(d => ({
  ...d,
+ enabled: d.enabled !== false,
  speed: Math.min(10000, Math.max(60, Math.round(d.speed * spMult))),
  power: Math.min(100, Math.max(4, Math.round(d.power * strengthMult)))
  }));
@@ -3619,6 +3633,7 @@ crosshair: { x: 20.0, y: 25.0 },
  masterScalePct: 100,
  masterSpeedPct: 100,
  masterLinkSpeed: false,
+ fastRowsMode: localStorage.getItem("ourbeam_fast_rows_v47") === "1",
  clipboardItem: null,
  lassoDraftPts: null, // [[mx, my], ...] while dragging lasso
  boxAreaRect: null, // { x, y, w, h } live resizable Pick Area frame in mm
@@ -3686,6 +3701,7 @@ function pushUndo() {
  materialPreset: state.materialPreset,
  strengthMult: state.strengthMult,
  speedMult: state.speedMult,
+ fastRowsMode: Boolean(state.fastRowsMode),
  customDepthTuned: state.customDepthTuned,
  depths: state.depths,
  selectedId: state.selectedId
@@ -4390,7 +4406,10 @@ function getProcessedImageCanvas(item, renderKey, colorHexOverride = null, speci
  const lineThick = Math.round(Number(item.lineThickSteps) || 0);
  const zoneStamp = (item.zoneOverlayStamp || 0) + (item.isSticker ? 100000 : 0);
  const pairTag = mode === "mono2" ? `${item.depth || 2}` : "";
- const fullKey = `${renderKey}|${mode}|${pairTag}|${specific3dSlice}|${colorHexOverride}|${maskMode}|${thresh}|${invert}|${inv3D}|${whiteClr}|${lineThick}|${remBg}|${bgTol}|${bgSeedsKey}|${keepCount}|${eraseCount}|${zoneStamp}`;
+ const depthVisKey = (!specific3dSlice && renderKey !== "wand_mask" && renderKey !== "bw_compile" && renderKey !== "vec_src")
+ ? state.depths.map(x => x.enabled === false ? "0" : "1").join("")
+ : "all";
+ const fullKey = `${renderKey}|${mode}|${pairTag}|${depthVisKey}|${specific3dSlice}|${colorHexOverride}|${maskMode}|${thresh}|${invert}|${inv3D}|${whiteClr}|${lineThick}|${remBg}|${bgTol}|${bgSeedsKey}|${keepCount}|${eraseCount}|${zoneStamp}`;
 
  if (entry.cacheMap.has(fullKey)) return entry.cacheMap.get(fullKey);
  if (entry.cacheMap.size > 16) entry.cacheMap.clear();
@@ -4598,6 +4617,8 @@ function getProcessedImageCanvas(item, renderKey, colorHexOverride = null, speci
  } else {
  d[i + 3] = 0;
  }
+ } else if (getDepthObj(band)?.enabled === false) {
+ d[i + 3] = 0;
  } else {
  const rgb = dCols[band];
  d[i] = rgb[0]; d[i + 1] = rgb[1]; d[i + 2] = rgb[2]; d[i + 3] = 255;
@@ -4674,6 +4695,8 @@ function getProcessedImageCanvas(item, renderKey, colorHexOverride = null, speci
  } else if (renderKey === "slice") {
  if (specific3dSlice === zDepth) { od[i4] = 0; od[i4 + 1] = 0; od[i4 + 2] = 0; od[i4 + 3] = 255; }
  else { od[i4 + 3] = 0; }
+ } else if (getDepthObj(zDepth)?.enabled === false) {
+ od[i4 + 3] = 0;
  } else {
  const rgb = depthHexMap[zDepth] || [22, 163, 74];
  od[i4] = rgb[0]; od[i4 + 1] = rgb[1]; od[i4 + 2] = rgb[2]; od[i4 + 3] = 255;
@@ -6755,10 +6778,17 @@ function grabOuterPerimeterLayer(fromPartSelection = false) {
  showToast("⭕ Grabbed exact drawing perimeter (0.0mm, Depth 4)! Tap Depth 1–6 to darken/cut, or slide Cushion for an outer border.");
 }
 
+function isItemMultiDepthComposite(item) {
+ if (!item || item.type !== "image") return false;
+ const m = getImgMode(item);
+ return m === "3d" || m === "mono2" || Boolean(item.zoneOverlayDataUrl);
+}
+
 function drawItemOnContext(g, item, pxPerMm, offsetXpx, offsetYpx, compileDepthSlice = null) {
  if (item.hidden || (!compileDepthSlice && item._peelingOffPreview)) return;
  const safeDepthId = (Number(item.depth) === 6 && (item.type === "image" || item.type === "text" || item.filled)) ? 2 : Number(item.depth || 2);
  const dObj = getDepthObj(safeDepthId);
+ if (!compileDepthSlice && dObj && dObj.enabled === false && !isItemMultiDepthComposite(item)) return;
  const col = compileDepthSlice ? "#000000" : dObj.color;
  g.save();
 
@@ -8511,6 +8541,7 @@ function compileCutFile() {
  const allBounds = getAllArtworkBounds();
 
  for (const dCfg of state.depths) {
+ if (dCfg.enabled === false) continue;
  const layerItems = state.items.filter(i => {
  if (i.hidden) return false;
  if (i.type === "image" && getImgMode(i) === "3d") return dCfg.id >= 1 && dCfg.id <= 4;
@@ -8559,7 +8590,8 @@ function compileCutFile() {
  }
  const bw = Math.max(0.5, maxX - minX), bh = Math.max(0.5, maxY - minY);
  const hasSolidText = subItems.some(i => i.type === "text" && !i.outlineOnly);
- const lpm = hasSolidText ? Math.max(dCfg.lpm || 10, 12) : (dCfg.lpm || 10);
+ const baseLpm = hasSolidText ? Math.max(dCfg.lpm || 10, 12) : (dCfg.lpm || 10);
+ const lpm = state.fastRowsMode ? Math.min(baseLpm, hasSolidText ? 10.5 : 9.5) : baseLpm;
  const pxW = Math.min(1900, Math.max(4, Math.ceil(bw * lpm)));
  const pxH = Math.min(1900, Math.max(4, Math.ceil(bh * lpm)));
  const effLpmX = pxW / bw, effLpmY = pxH / bh;
@@ -8581,26 +8613,53 @@ function compileCutFile() {
  let leftToRight = true;
  for (let row = pxH - 1; row >= 0; row--) {
  const sheetY = minY + (row + 0.5) / effLpmY;
- const spans = [];
+ const rawSpans = [];
  let inSpan = false, spanStart = 0;
  for (let col = 0; col < pxW; col++) {
  const on = alphaData[(row * pxW + col) * 4 + 3] > 90;
  if (on && !inSpan) { inSpan = true; spanStart = col; }
- else if (!on && inSpan) { inSpan = false; spans.push([spanStart, col]); }
+ else if (!on && inSpan) { inSpan = false; rawSpans.push([spanStart, col]); }
  }
- if (inSpan) spans.push([spanStart, pxW]);
- if (!spans.length) continue;
+ if (inSpan) rawSpans.push([spanStart, pxW]);
+ if (!rawSpans.length) continue;
 
- // Smooth 1.2mm coasting lead-in & lead-out + continuous G1 row sweep (zero gantry stutter or edge scorch dots!)
+ // Merge microscopic sub-spot (<0.085mm) 1-pixel pinholes on non-dither fills so petals sweep smoothly without micro-stops
+ const hasDitherItem = subItems.some(it => it.type === "image" && getImgMode(it) === "dither");
+ const minGapCols = hasDitherItem ? 0 : Math.max(1, Math.round(0.085 * effLpmX));
+ const spans = [rawSpans[0].slice()];
+ for (let si = 1; si < rawSpans.length; si++) {
+ const prevS = spans[spans.length - 1];
+ const curS = rawSpans[si];
+ if (minGapCols > 0 && (curS[0] - prevS[1]) <= minGapCols) {
+ prevS[1] = curS[1];
+ } else {
+ spans.push(curS.slice());
+ }
+ }
+
+ // Smooth 1.2mm coasting lead-in & lead-out + fast skip across wide (>=8mm) blank gaps!
  const firstStartMm = minX + spans[0][0] / effLpmX;
  const lastEndMm = minX + spans[spans.length - 1][1] / effLpmX;
  const overscanMm = Math.max(0.2, Math.min(1.2, firstStartMm, Math.max(0.2, state.sheetW - lastEndMm)));
+ const fastGapMinMm = 8.0;
  if (leftToRight) {
  const [leadX, leadY] = toLaserRel(firstStartMm - overscanMm, sheetY);
  moveRapidTo(leadX, leadY);
- for (const [c0, c1] of spans) {
- const [rx0, ry0] = toLaserRel(minX + c0 / effLpmX, sheetY);
- const [rx1, ry1] = toLaserRel(minX + c1 / effLpmX, sheetY);
+ for (let si = 0; si < spans.length; si++) {
+ const [c0, c1] = spans[si];
+ const s0Mm = minX + c0 / effLpmX;
+ const s1Mm = minX + c1 / effLpmX;
+ if (si > 0) {
+ const prevEndMm = minX + spans[si - 1][1] / effLpmX;
+ if ((s0Mm - prevEndMm) >= fastGapMinMm) {
+ const [coX, coY] = toLaserRel(prevEndMm + 1.0, sheetY);
+ const [ciX, ciY] = toLaserRel(s0Mm - 1.0, sheetY);
+ moveCoastTo(coX, coY, speed);
+ moveRapidTo(ciX, ciY);
+ }
+ }
+ const [rx0, ry0] = toLaserRel(s0Mm, sheetY);
+ const [rx1, ry1] = toLaserRel(s1Mm, sheetY);
  moveCoastTo(rx0, ry0, speed);
  moveBurnTo(rx1, ry1, sMax, speed);
  }
@@ -8611,8 +8670,19 @@ function compileCutFile() {
  moveRapidTo(leadX, leadY);
  for (let s = spans.length - 1; s >= 0; s--) {
  const [c0, c1] = spans[s];
- const [rx1, ry1] = toLaserRel(minX + c1 / effLpmX, sheetY);
- const [rx0, ry0] = toLaserRel(minX + c0 / effLpmX, sheetY);
+ const s1Mm = minX + c1 / effLpmX;
+ const s0Mm = minX + c0 / effLpmX;
+ if (s < spans.length - 1) {
+ const prevStartMm = minX + spans[s + 1][0] / effLpmX;
+ if ((prevStartMm - s1Mm) >= fastGapMinMm) {
+ const [coX, coY] = toLaserRel(prevStartMm - 1.0, sheetY);
+ const [ciX, ciY] = toLaserRel(s1Mm + 1.0, sheetY);
+ moveCoastTo(coX, coY, speed);
+ moveRapidTo(ciX, ciY);
+ }
+ }
+ const [rx1, ry1] = toLaserRel(s1Mm, sheetY);
+ const [rx0, ry0] = toLaserRel(s0Mm, sheetY);
  moveCoastTo(rx1, ry1, speed);
  moveBurnTo(rx0, ry0, sMax, speed);
  }
@@ -9260,6 +9330,36 @@ function syncPresetDropdownsUI() {
  const pwrLbl = document.getElementById("masterDepthScaleVal");
  if (pwrSlider) pwrSlider.value = String(state.masterScalePct || 100);
  if (pwrLbl) pwrLbl.textContent = (state.masterScalePct || 100) + "%";
+
+ const fastBtn = document.getElementById("fastRowsToggleBtn");
+ if (fastBtn) {
+ const on = Boolean(state.fastRowsMode);
+ fastBtn.classList.toggle("active", on);
+ fastBtn.textContent = on ? "🚀 Fast Rows" : "🔍 Fine Detail";
+ fastBtn.style.background = on ? "rgba(245, 158, 11, 0.24)" : "";
+ fastBtn.style.borderColor = on ? "#fbbf24" : "#64748b";
+ fastBtn.style.color = on ? "#fef3c7" : "#e2e8f0";
+ }
+}
+
+function toggleFastRowsMode() {
+ pushUndo();
+ state.fastRowsMode = !state.fastRowsMode;
+ try { localStorage.setItem("ourbeam_fast_rows_v47", state.fastRowsMode ? "1" : "0"); } catch (_) {}
+ syncPresetDropdownsUI();
+ if (state.kidsMode && typeof renderKidsDynamicPresetBar === "function") renderKidsDynamicPresetBar();
+ if (typeof serial !== "undefined" && serial.runningJob && typeof activeRunner !== "undefined" && activeRunner.active) {
+ state._compileNeededAfterRun = true;
+ showToast(state.fastRowsMode
+ ? "🚀 Fast Rows ON for your next ▶ START (current active scan keeps its existing rows)"
+ : "🔍 Fine Detail ON for your next ▶ START");
+ return;
+ }
+ compileCutFile();
+ const estTxt = document.getElementById("estTimeBadge")?.textContent || "";
+ showToast(state.fastRowsMode
+ ? `🚀 Fast Rows ON (9.5 rows/mm — ~35% fewer passes! ${estTxt})`
+ : `🔍 Fine Detail ON (14 rows/mm — ${estTxt})`);
 }
 
 function openSpeedTuneForDepth(targetDepthId = null) {
@@ -9282,22 +9382,45 @@ function openSpeedTuneForDepth(targetDepthId = null) {
  }
 }
 
+function toggleDepthEnabledById(depthId, nextEnabled) {
+ const d = getDepthObj(depthId);
+ if (!d) return;
+ pushUndo();
+ d.enabled = Boolean(nextEnabled);
+ renderDepthPalette();
+ renderSpeedTuneRows();
+ if (state.kidsMode && typeof renderKidsDynamicPresetBar === "function") renderKidsDynamicPresetBar();
+ renderLayersDrawer();
+ requestRender();
+ scheduleCompile();
+ showToast(d.enabled ? `☑ Turned ON ${d.name} (${d.label})` : `☐ Turned OFF ${d.name} (${d.label}) — skipped when burning`);
+}
+
 function renderDepthPalette() {
  const wrap = document.getElementById("depthSwatches");
  wrap.innerHTML = "";
  for (const d of state.depths) {
+ const isOn = d.enabled !== false;
  const chip = document.createElement("div");
- chip.className = "depth-chip" + (state.activeDepth === d.id ? " selected" : "");
+ chip.className = "depth-chip" + (state.activeDepth === d.id ? " selected" : "") + (isOn ? "" : " depth-off");
  const passTxt = (d.passes && d.passes > 1) ? ` ×${d.passes}` : "";
- chip.title = `${d.name} (${d.label}): ${d.speed} speed • ${d.power}%${passTxt} — Click speed line or double-click to edit`;
+ chip.title = `${d.name} (${d.label}) [${isOn ? "ON" : "OFF"}]: ${d.speed} speed • ${d.power}%${passTxt} — Uncheck box to skip this color, or click speed line to tune`;
  chip.innerHTML = `
+ <input type="checkbox" class="depth-enable-chk" data-enable-depth="${d.id}" ${isOn ? "checked" : ""} title="Check ON to burn ${d.name}, or uncheck to turn OFF this color" />
  <span class="swatch-dot" style="background:${d.color};"></span>
  <div class="depth-meta">
- <span class="depth-name">${d.name}</span>
+ <span class="depth-name">${d.name}${isOn ? "" : ' <span style="color:#fca5a5;font-size:9.5px;">(OFF)</span>'}</span>
  <span class="depth-sub">${d.label}</span>
- <span class="depth-speed-tag" data-tune-depth="${d.id}" style="cursor:pointer;text-decoration:underline dotted rgba(125,211,252,0.75);" title="Click to change ${d.name} speed &amp; power">⚙ ${d.speed} spd • ${d.power}%${passTxt}</span>
+ <span class="depth-speed-tag" data-tune-depth="${d.id}" style="cursor:pointer;text-decoration:${isOn ? "underline dotted rgba(125,211,252,0.75)" : "line-through"};" title="Click to change ${d.name} speed &amp; power">⚙ ${d.speed} spd • ${d.power}%${passTxt}</span>
  </div>
  `;
+ const enableChk = chip.querySelector("[data-enable-depth]");
+ if (enableChk) {
+ enableChk.addEventListener("click", ev => {
+ ev.stopPropagation();
+ toggleDepthEnabledById(d.id, enableChk.checked);
+ });
+ }
  const tuneTag = chip.querySelector("[data-tune-depth]");
  if (tuneTag) {
  tuneTag.addEventListener("click", ev => {
@@ -9344,8 +9467,13 @@ function applyPresetCombo(newMat, newStrength, newSpeed) {
  state.masterScalePct = 100;
  masterSpeedBaselineDepths = null;
  masterBaselineDepths = null;
+ const prevEnabledById = {};
+ (state.depths || []).forEach(od => { prevEnabledById[od.id] = od.enabled !== false; });
  state.customDepthTuned = false;
- state.depths = clonePresetDepths(state.materialPreset, state.strengthMult, state.speedMult);
+ state.depths = clonePresetDepths(state.materialPreset, state.strengthMult, state.speedMult).map(nd => ({
+ ...nd,
+ enabled: prevEnabledById[nd.id] !== undefined ? prevEnabledById[nd.id] : true
+ }));
  syncPresetDropdownsUI();
  renderDepthPalette();
  renderSpeedTuneRows();
@@ -9415,14 +9543,17 @@ function renderSpeedTuneRows() {
  wrap.innerHTML = "";
  syncPresetDropdownsUI();
  for (const d of state.depths) {
+ const isOn = d.enabled !== false;
  const row = document.createElement("div");
  row.className = "tune-row";
  row.dataset.depthId = String(d.id);
+ if (!isOn) row.style.opacity = "0.56";
  row.innerHTML = `
- <div style="display:flex;align-items:center;gap:9px;">
- <span class="swatch-dot" style="background:${d.color};width:26px;height:26px;"></span>
+ <div style="display:flex;align-items:center;gap:8px;">
+ <input type="checkbox" class="depth-enable-chk" data-tact="enableChk" ${isOn ? "checked" : ""} style="width:18px;height:18px;" title="Check ON to burn ${d.name}, or uncheck to turn OFF this color" />
+ <span class="swatch-dot" style="background:${d.color};width:24px;height:24px;"></span>
  <div>
- <div style="font-weight:800;font-size:13.5px;color:#fff;">${d.name}</div>
+ <div style="font-weight:800;font-size:13.5px;color:#fff;">${d.name}${isOn ? "" : ' <span style="color:#fca5a5;font-size:11px;">(OFF)</span>'}</div>
  <div style="font-size:11.5px;color:var(--text-muted);">${d.label} (${d.mode === "line" ? "Outline/Cut" : "Shade/Carve"})</div>
  </div>
  </div>
@@ -9452,6 +9583,12 @@ function renderSpeedTuneRows() {
  const pwrRange = row.querySelector('[data-tact="pwrRange"]');
  const pwrNum = row.querySelector('[data-tact="pwrNum"]');
  const passesSel = row.querySelector('[data-tact="passesSel"]');
+ const enableChk = row.querySelector('[data-tact="enableChk"]');
+ if (enableChk) {
+ enableChk.addEventListener("change", () => {
+ toggleDepthEnabledById(d.id, enableChk.checked);
+ });
+ }
 
  let pushedThisDrag = false;
  const ensureDragUndo = () => {
@@ -10686,26 +10823,23 @@ function stopWifiBridgePolling() {
  }
 }
 
-function startWifiBridgePolling() {
- stopWifiBridgePolling();
- let pollInFlight = false;
- let falseCount = 0;
- wifi.pollTimer = setInterval(async () => {
- if (!wifi.connected || wifi.mode !== "bridge" || pollInFlight) return;
- pollInFlight = true;
+let _wifiBridgeFalseCount = 0;
+async function pollWifiBridgeOnce() {
+ if (!wifi.connected || wifi.mode !== "bridge" || wifi._pollInFlight) return;
+ wifi._pollInFlight = true;
  try {
  const res = await fetch(`${wifi.bridgeBase || LOCAL_WIFI_BRIDGE_URL}/api/wifi/poll`);
  if (!res.ok) throw new Error("bridge lost");
  const data = await res.json();
  if (data && data.rx) {
- falseCount = 0;
+ _wifiBridgeFalseCount = 0;
  wifi.verifiedReply = true;
  processIncoming(String(data.rx));
  checkIncomingForAssignedIp(String(data.rx));
  }
  if (data && data.connected === false) {
- falseCount++;
- if (falseCount >= 3) {
+ _wifiBridgeFalseCount++;
+ if (_wifiBridgeFalseCount >= 3) {
  const droppedHost = wifi.host || "laser";
  await disconnectLaserWifi(true);
  wifi.lastDropReason = `Laser at ${droppedHost} closed the Wi-Fi socket. Close LaserBurn (on your phone) or LightBurn if open—Longer lasers only allow 1 Wi-Fi app at a time!`;
@@ -10713,14 +10847,25 @@ function startWifiBridgePolling() {
  logActivity("⚠️ Laser Wi-Fi connection closed.", "err");
  }
  } else {
- falseCount = 0;
+ _wifiBridgeFalseCount = 0;
  }
  } catch (_) {
  // Transient poll hiccup
  } finally {
- pollInFlight = false;
+ wifi._pollInFlight = false;
  }
- }, 15);
+}
+
+function startWifiBridgePolling() {
+ stopWifiBridgePolling();
+ _wifiBridgeFalseCount = 0;
+ wifi._pollInFlight = false;
+ wifi.pollTimer = setInterval(() => {
+ if (!wifi.connected || wifi.mode !== "bridge") return;
+ if (!serial.runningJob && !serial.jogBusy && (performance.now() - (wifi._lastIdlePollTs || 0) < 24)) return;
+ wifi._lastIdlePollTs = performance.now();
+ pollWifiBridgeOnce();
+ }, 8);
 }
 
 function checkIncomingForAssignedIp(chunkText) {
@@ -11400,8 +11545,6 @@ function processIncoming(chunk) {
  }
 }
 
-let _transportWriteChain = Promise.resolve();
-
 async function _writeTransportImmediate(str) {
  if (serial.connected && serial.writer) {
  await serial.writer.write(new TextEncoder().encode(str));
@@ -11415,15 +11558,57 @@ async function _writeTransportImmediate(str) {
  if (!res.ok || (d && d.ok === false)) {
  throw new Error("wifi_send_failed");
  }
+ pollWifiBridgeOnce();
  } else if (wifi.connected && wifi.ws && wifi.ws.readyState === 1) {
  wifi.ws.send(str);
  }
 }
 
+const _txBatchQueue = [];
+let _txBatchScheduled = false;
+let _txBatchRunning = false;
+
+async function _drainTxBatchQueue() {
+ _txBatchScheduled = false;
+ if (_txBatchRunning) return;
+ _txBatchRunning = true;
+ try {
+ while (_txBatchQueue.length > 0) {
+ const first = _txBatchQueue.shift();
+ const batch = [first];
+ if (first.str !== "\x18") {
+ let totalLen = first.str.length;
+ while (_txBatchQueue.length > 0 && _txBatchQueue[0].str !== "\x18" && (totalLen + _txBatchQueue[0].str.length) <= 512) {
+ const nxt = _txBatchQueue.shift();
+ batch.push(nxt);
+ totalLen += nxt.str.length;
+ }
+ }
+ const combined = batch.length === 1 ? first.str : batch.map(b => b.str).join("");
+ try {
+ await _writeTransportImmediate(combined);
+ for (const item of batch) item.resolve();
+ } catch (err) {
+ for (const item of batch) item.reject(err);
+ }
+ }
+ } finally {
+ _txBatchRunning = false;
+ if (_txBatchQueue.length > 0) _scheduleTxBatchDrain();
+ }
+}
+
+function _scheduleTxBatchDrain() {
+ if (_txBatchScheduled || _txBatchRunning) return;
+ _txBatchScheduled = true;
+ Promise.resolve().then(_drainTxBatchQueue);
+}
+
 function writeTransport(str) {
- const next = _transportWriteChain.then(() => _writeTransportImmediate(str));
- _transportWriteChain = next.catch(() => {});
- return next;
+ return new Promise((resolve, reject) => {
+ _txBatchQueue.push({ str: String(str), resolve, reject });
+ _scheduleTxBatchDrain();
+ });
 }
 
 function sendCmdAndWait(cmd, timeoutMs = 15000) {
@@ -11456,8 +11641,9 @@ function sendCmdAndWait(cmd, timeoutMs = 15000) {
  });
 }
 
+const MAX_GRBL_RX_BYTES = 116;
 function getMaxInFlightCmds() {
- return 4;
+ return 10;
 }
 
 let _beamGlideRaf = 0;
@@ -12292,10 +12478,11 @@ async function executeCrosshairTraceWaypoints(loopsOrWaypoints, cx, cy, statusHe
  const pct = Math.min(100, Math.round((donePts / totalPts) * 100));
  const durMs = (Math.hypot(dx, dy) / 1100) * 60000;
  const segCmd = `G1 X${dx} Y${dy} S35 F1100`;
- const entry = { cmd: segCmd, prevSx, prevSy, nextSx, nextSy, durMs, pct, p: sendCmdAndWait(segCmd, 15000) };
+ const entry = { cmd: segCmd, byteLen: segCmd.length + 1, prevSx, prevSy, nextSx, nextSy, durMs, pct, p: sendCmdAndWait(segCmd, 15000) };
  qEntries.push(entry);
  startFrontTraceGlide(qEntries[0]);
- if (qEntries.length >= maxQ) {
+ const traceBytes = qEntries.reduce((s, e) => s + (e.byteLen || 24), 0);
+ if (qEntries.length >= maxQ || traceBytes >= MAX_GRBL_RX_BYTES) {
  const finished = qEntries.shift();
  const segRes = await finished.p;
  finishLiveCrosshairGlideAt(finished.nextSx, finished.nextSy);
@@ -12642,9 +12829,10 @@ function computeLiveRemainingSecForTable(tbl, fromIdx) {
  }
  let sec = (tbl.remOvhSec[idx] || 0) + ((tbl.remRapidDist[idx] || 0) / 60);
  for (let d = 1; d <= 6; d++) {
+ const dObj = getDepthObj(d);
+ if (dObj && dObj.enabled === false) continue;
  const distMm = tbl.remDepthDist[d][idx] || 0;
  if (distMm > 0) {
- const dObj = getDepthObj(d);
  const spd = Math.max(60, Math.min(10000, Number(dObj?.speed) || 1200));
  sec += distMm / (spd / 60);
  }
@@ -12680,7 +12868,10 @@ function openStartConfirmationModal(preferPreScan = false) {
  }
  compileCutFile();
  const visItems = state.items.filter(i => !i.hidden);
- if (!visItems.length) return alert("Canvas is empty — place an image or paint something first!");
+ if (!visItems.length) return showToast("Canvas is empty (or all layers are unchecked) — turn ON at least 1 layer first!");
+ if (!state.compiledStats || !state.compiledStats.activeDepths || !state.compiledStats.activeDepths.length) {
+ return showToast("All active colors are unchecked — check at least 1 Depth color ON at the bottom first!");
+ }
  updateLiveSafetyWarning();
 
  // If Laser Draw left the head offset from start, warn or remind!
@@ -13030,6 +13221,17 @@ async function launchLaserOrPreScanRun(startInDryRunMode = false) {
  let upper = execCmd.toUpperCase();
  const cmdDId = activeRunner.cmdDepthId ? activeRunner.cmdDepthId[idx] : 0;
  const cmdRapid = activeRunner.cmdIsRapid ? activeRunner.cmdIsRapid[idx] : 1;
+ if (cmdDId >= 1 && cmdDId <= 6 && getDepthObj(cmdDId)?.enabled === false) {
+ let skipTo = idx + 1;
+ while (skipTo < activeRunner.cmds.length && activeRunner.cmdDepthId && activeRunner.cmdDepthId[skipTo] === cmdDId) {
+ skipTo++;
+ }
+ activeRunner.cursorIdx = skipTo;
+ activeRunner.modeDirty = true;
+ syncMidScanScrubberUI(Math.min(activeRunner.cmds.length - 1, activeRunner.cursorIdx));
+ updateCountdownUI();
+ continue;
+ }
  if (cmdDId >= 1 && cmdDId <= 6 && upper.startsWith("G1")) {
  const liveDObj = getDepthObj(cmdDId);
  if (liveDObj) {
@@ -13094,23 +13296,20 @@ async function launchLaserOrPreScanRun(startInDryRunMode = false) {
  } else if (upper.startsWith("M3") || upper.startsWith("M4")) {
  hwLaserArmed = !activeRunner.dryRun && sNum > 0;
  } else if (isBurnMove && !hwLaserArmed) {
+ const armCmd = `M3 S${Math.max(1, Math.round(sNum))}`;
  activeRunner.inFlightQueue.push({
- cmd: `M3 S${Math.max(1, Math.round(sNum))}`, idx, x0, y0, x1: x0, y1: y0, durMs: 0, isBurn: true,
- p: sendCmdAndWait(`M3 S${Math.max(1, Math.round(sNum))}`, 2500)
+ cmd: armCmd, byteLen: armCmd.length + 1, idx, x0, y0, x1: x0, y1: y0, durMs: 0, isBurn: true,
+ p: sendCmdAndWait(armCmd, 2500)
  });
  hwLaserArmed = true;
  }
 
- activeRunner.headRelX = +(activeRunner.headRelX + stepDx).toFixed(3);
- activeRunner.headRelY = +(activeRunner.headRelY + stepDy).toFixed(3);
- const qEnt = {
- cmd: execCmd, idx, x0, y0, x1, y1, durMs: moveDurMs, isBurn: isBurnMove,
- p: sendCmdAndWait(execCmd, 45000)
- };
- activeRunner.inFlightQueue.push(qEnt);
- startFrontBurnGlide(activeRunner.inFlightQueue[0]);
-
- if (activeRunner.inFlightQueue.length >= maxQ || serial.paused || idx >= activeRunner.cmds.length - 1) {
+ const nextByteLen = execCmd.length + 1;
+ const getInFlightBytes = () => activeRunner.inFlightQueue.reduce((sum, item) => sum + (item.byteLen || (item.cmd.length + 1)), 0);
+ while (
+ activeRunner.inFlightQueue.length > 0 &&
+ ((getInFlightBytes() + nextByteLen) > MAX_GRBL_RX_BYTES || activeRunner.inFlightQueue.length >= maxQ)
+ ) {
  const doneItem = activeRunner.inFlightQueue.shift();
  const doneRes = await doneItem.p;
  finishLiveCrosshairGlideAt(doneItem.x1, doneItem.y1);
@@ -13134,6 +13333,24 @@ async function launchLaserOrPreScanRun(startInDryRunMode = false) {
  }
  }
  if (activeRunner.inFlightQueue.length) startFrontBurnGlide(activeRunner.inFlightQueue[0]);
+ }
+
+ activeRunner.headRelX = +(activeRunner.headRelX + stepDx).toFixed(3);
+ activeRunner.headRelY = +(activeRunner.headRelY + stepDy).toFixed(3);
+ const qEnt = {
+ cmd: execCmd, byteLen: nextByteLen, idx, x0, y0, x1, y1, durMs: moveDurMs, isBurn: isBurnMove,
+ p: sendCmdAndWait(execCmd, 45000)
+ };
+ activeRunner.inFlightQueue.push(qEnt);
+ startFrontBurnGlide(activeRunner.inFlightQueue[0]);
+
+ if (serial.paused || idx >= activeRunner.cmds.length - 1) {
+ const doneItem = activeRunner.inFlightQueue.shift();
+ if (doneItem) {
+ await doneItem.p;
+ finishLiveCrosshairGlideAt(doneItem.x1, doneItem.y1);
+ if (activeRunner.inFlightQueue.length) startFrontBurnGlide(activeRunner.inFlightQueue[0]);
+ }
  }
  } else {
  activeRunner.headRelX = afterX;
@@ -13162,7 +13379,9 @@ async function launchLaserOrPreScanRun(startInDryRunMode = false) {
  }
  }
 
- if (idx % 6 === 0 || activeRunner.cursorIdx >= activeRunner.cmds.length) {
+ const nowUiTs = performance.now();
+ if (nowUiTs - (activeRunner._lastUiSyncTs || 0) >= 55 || activeRunner.cursorIdx >= activeRunner.cmds.length) {
+ activeRunner._lastUiSyncTs = nowUiTs;
  syncMidScanScrubberUI(Math.min(activeRunner.cmds.length - 1, activeRunner.cursorIdx));
  updateCountdownUI();
  }
@@ -13583,6 +13802,7 @@ function buildCurrentJobRecord(customId = null, customTitle = null) {
  materialPreset: state.materialPreset,
  strengthMult: state.strengthMult,
  speedMult: state.speedMult,
+ fastRowsMode: Boolean(state.fastRowsMode),
  customDepthTuned: state.customDepthTuned,
  sheetW: state.sheetW, sheetH: state.sheetH,
  crosshair: { ...state.crosshair },
@@ -13611,6 +13831,10 @@ async function loadJobRecordIntoStudio(rec) {
  state.speedMult = rec.speedMult || 1.0;
  state.masterSpeedPct = 100;
  state.masterScalePct = 100;
+ if (typeof rec.fastRowsMode === "boolean") {
+ state.fastRowsMode = rec.fastRowsMode;
+ try { localStorage.setItem("ourbeam_fast_rows_v47", state.fastRowsMode ? "1" : "0"); } catch (_) {}
+ }
  masterSpeedBaselineDepths = null;
  masterBaselineDepths = null;
  state.customDepthTuned = !!rec.customDepthTuned;
@@ -15295,6 +15519,9 @@ document.getElementById("masterSpeedResetBtn").addEventListener("click", () => {
  applyMasterSpeedScalePct(100, true);
  showToast("⚡ Speed scale reset to 100%");
 });
+document.getElementById("fastRowsToggleBtn").addEventListener("click", () => {
+ toggleFastRowsMode();
+});
 
 document.getElementById("masterDepthScaleSlider").addEventListener("pointerdown", () => {
  pushUndo();
@@ -16394,12 +16621,20 @@ function renderKidsDynamicPresetBar() {
  <span style="font-weight:800;color:#bae6fd;font-size:13px;">⚡ Speed</span>
  <input type="range" id="kidsSpeedScaleSlider" min="25" max="350" step="5" value="${Math.min(350, curSpdPct)}" style="width:92px;accent-color:#38bdf8;cursor:pointer;" />
  <span id="kidsSpeedScaleLbl" style="font-weight:800;color:#e0f2fe;font-size:12.5px;min-width:42px;">${curSpdPct}%</span>
+ <button type="button" class="pill-btn" id="kidsFastRowsToggleBtn" style="border-color:${state.fastRowsMode ? "#fbbf24" : "#64748b"};background:${state.fastRowsMode ? "rgba(245,158,11,0.24)" : ""};color:${state.fastRowsMode ? "#fef3c7" : "#e2e8f0"};padding:4px 9px;font-size:12px;" title="Toggle Fast Rows (9.5 rows/mm) vs Fine Detail (14 rows/mm)">${state.fastRowsMode ? "🚀 Fast Rows" : "🔍 Fine"}</button>
  <button type="button" class="pill-btn" id="kidsOpenSpeedTuneBtn" style="border-color:#22c55e;color:#bbf7d0;padding:4px 9px;font-size:12px;" title="Fine-tune exact speed &amp; beam power">⚡ ${curDObj ? curDObj.speed : 1500}</button>
  </div>
  `;
  const kSpdSlider = bar.querySelector("#kidsSpeedScaleSlider");
  const kSpdLbl = bar.querySelector("#kidsSpeedScaleLbl");
  const kTuneBtn = bar.querySelector("#kidsOpenSpeedTuneBtn");
+ const kFastBtn = bar.querySelector("#kidsFastRowsToggleBtn");
+ if (kFastBtn) {
+ kFastBtn.addEventListener("click", () => {
+ if (document.body.classList.contains("kids-layout-edit")) return;
+ toggleFastRowsMode();
+ });
+ }
  if (kSpdSlider) {
  kSpdSlider.addEventListener("pointerdown", () => {
  pushUndo();
@@ -18923,6 +19158,8 @@ function applyTwoColorMonochromeBurn(d, w, h, item, thresh, invert, renderKey, s
  }
  } else if (renderKey === "wand_mask" || renderKey === "bw_compile" || renderKey === "vec_src") {
  d[i4] = 0; d[i4 + 1] = 0; d[i4 + 2] = 0; d[i4 + 3] = 255;
+ } else if (((band === 2) ? darkDepthObj : lightDepthObj)?.enabled === false) {
+ d[i4 + 3] = 0;
  } else {
  const rgb = (band === 2) ? darkRGB : lightRGB;
  d[i4] = rgb[0]; d[i4 + 1] = rgb[1]; d[i4 + 2] = rgb[2]; d[i4 + 3] = 255;
@@ -19705,7 +19942,7 @@ setTimeout(() => { autoResumeOrConnectWifiBridge(true); }, 280);
 
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
  window.addEventListener("load", () => {
- navigator.serviceWorker.register("sw.js?v=45").catch(() => {});
+ navigator.serviceWorker.register("sw.js?v=49").catch(() => {});
  });
 }
 </script>
@@ -20014,7 +20251,7 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
   if ("caches" in window) {
     caches.keys().then(keys => {
       keys.forEach(k => {
-        if ((k.startsWith("laserpaint-") || k.startsWith("ourbeam-")) && !k.endsWith("-v45")) caches.delete(k).catch(() => {});
+        if ((k.startsWith("laserpaint-") || k.startsWith("ourbeam-")) && !k.endsWith("-v49")) caches.delete(k).catch(() => {});
       });
     }).catch(() => {});
   }
@@ -20113,6 +20350,8 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
           else { d[i4 + 3] = 0; }
         } else if (renderKey === "wand_mask" || renderKey === "bw_compile" || renderKey === "vec_src") {
           d[i4] = 0; d[i4 + 1] = 0; d[i4 + 2] = 0; d[i4 + 3] = 255;
+        } else if (((band === 2) ? darkDepthObj : lightDepthObj)?.enabled === false) {
+          d[i4 + 3] = 0;
         } else {
           const rgb = (band === 2) ? darkRGB : lightRGB;
           d[i4] = rgb[0]; d[i4 + 1] = rgb[1]; d[i4 + 2] = rgb[2]; d[i4 + 3] = 255;
@@ -20377,6 +20616,7 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
 
     const safeDepthId = (Number(item.depth) === 6 && (item.type === "image" || item.type === "text" || item.filled)) ? 2 : Number(item.depth || 2);
     const dObj = getDepthObj(safeDepthId);
+    if (!compileDepthSlice && dObj && dObj.enabled === false && !isItemMultiDepthComposite(item)) return;
     const col = compileDepthSlice ? "#000000" : dObj.color;
     const x0 = Math.min(item.x, item.x + item.w), y0 = Math.min(item.y, item.y + item.h);
     const w0 = Math.max(0.2, Math.abs(item.w)), h0 = Math.max(0.2, Math.abs(item.h));
@@ -21359,17 +21599,37 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
         if (!it || row._v31Enhanced) return;
         row._v31Enhanced = true;
 
+        const dForRow = getDepthObj(it.depth);
+        const colorOff = Boolean(dForRow && dForRow.enabled === false && !isItemMultiDepthComposite(it));
+        const isLayerActive = !it.hidden && !colorOff;
+        if (colorOff) {
+          const infoEl = row.querySelector(".layer-info");
+          if (infoEl) {
+            infoEl.style.opacity = "0.42";
+            infoEl.style.textDecoration = "line-through";
+          }
+        }
         const chk = document.createElement("input");
         chk.type = "checkbox";
         chk.className = "layer-pick-chk";
-        chk.title = "Check layers to combine together with 🔗 Combine";
-        chk.checked = checkedLayerIds.has(it.id);
+        chk.style.accentColor = "#22c55e";
+        chk.title = "Check ON to burn & show this layer, or uncheck to turn it OFF";
+        chk.checked = isLayerActive;
         chk.addEventListener("click", ev => {
           ev.stopPropagation();
-          if (chk.checked) checkedLayerIds.add(it.id);
-          else checkedLayerIds.delete(it.id);
-          const cb = document.getElementById("drawerCombineLayersBtn");
-          if (cb) cb.textContent = checkedLayerIds.size >= 2 ? `🔗 Combine (${checkedLayerIds.size})` : "🔗 Combine";
+          pushUndo();
+          const turnOn = chk.checked;
+          it.hidden = !turnOn;
+          if (turnOn && dForRow && dForRow.enabled === false && !isItemMultiDepthComposite(it)) {
+            dForRow.enabled = true;
+          }
+          renderDepthPalette();
+          renderSpeedTuneRows();
+          window.renderLayersDrawer();
+          requestRender();
+          scheduleCompile();
+          const nm = it.name || `${dForRow?.name || "Layer"}`;
+          showToast(turnOn ? `☑ Turned ON "${nm}"` : `☐ Turned OFF "${nm}"`);
         });
         row.insertBefore(chk, row.firstChild);
 
@@ -23300,7 +23560,7 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
   if ("caches" in window) {
     caches.keys().then(keys => {
       keys.forEach(k => {
-        if ((k.startsWith("laserpaint-") || k.startsWith("ourlight-") || k.startsWith("ourbeam-")) && !k.endsWith("-v45")) {
+        if ((k.startsWith("laserpaint-") || k.startsWith("ourlight-") || k.startsWith("ourbeam-")) && !k.endsWith("-v49")) {
           caches.delete(k).catch(() => {});
         }
       });
@@ -23519,7 +23779,7 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
     if (!frameLoadedOnce || !frame.getAttribute("src")) {
       pendingAutoSculptOnReady = Boolean(autoSculptSelected);
       frameLoadedOnce = true;
-      frame.setAttribute("src", "3d.html?embed=1&v=45");
+      frame.setAttribute("src", "3d.html?embed=1&v=49");
     } else {
       postCanvasImageTo3dFrame(Boolean(autoSculptSelected));
     }

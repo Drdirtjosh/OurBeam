@@ -1,6 +1,6 @@
-const CACHE_NAME = "ourbeam-online-v45";
+const CACHE_NAME = "ourbeam-online-v49";
 const ASSETS = [
-  "/3d.html?embed=1&v=37",
+  "/3d.html?embed=1&v=49",
   "/manifest.json?v=37",
   "/apple-touch-icon.png?v=37",
   "/icon-192.png?v=37",
@@ -32,7 +32,7 @@ self.addEventListener("fetch", e => {
           caches.open(CACHE_NAME).then(c => c.put(e.request, cp)).catch(() => {});
         }
         return r;
-      }).catch(() => caches.match(e.request).then(m => m || (u.pathname.endsWith("3d.html") ? caches.match("/3d.html?embed=1&v=37") : (caches.match("/index.html") || caches.match("/")))))
+      }).catch(() => caches.match(e.request).then(m => m || (u.pathname.endsWith("3d.html") ? caches.match("/3d.html?embed=1&v=49") : (caches.match("/index.html") || caches.match("/")))))
     );
     return;
   }
